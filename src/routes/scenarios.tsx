@@ -36,8 +36,7 @@ export const Route = createFileRoute("/scenarios")({
 
 const STEPS = [
   { key: "record", title: "What the record shows", caption: "What the observer saw." },
-  { key: "answer", title: "What the checker answered", caption: "The answer, and why." },
-  { key: "compare", title: "What each approach would say", caption: "Three ways of looking at it." },
+  { key: "answer", title: "Answers compared", caption: "The checker’s answer alongside the other approaches." },
   { key: "point", title: "What this shows", caption: "" },
 ] as const;
 
@@ -142,12 +141,11 @@ function GuidedRun({ run }: { run: Run }) {
                 checker. We show it on purpose so the limits are visible.
               </Callout>
             )}
+            <BaselineCompare run={run} />
           </>
         )}
 
-        {step === 2 && <BaselineCompare run={run} />}
-
-        {step === 3 && (
+        {step === 2 && (
           <>
             {copy?.note && <p className="run-note">{copy.note}</p>}
             <Callout tone="info" title="The point of this example">

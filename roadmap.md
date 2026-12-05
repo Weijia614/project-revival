@@ -60,4 +60,5 @@
 - [x] Trust & limits: remove the Assumptions section and "A test environment is not production"; drop the stale About link to it
 - [x] Overview: move "The promise we check" before Practical applications
 - [x] About: remove the Data in this demo section
+- [x] Scenarios: combine the checker answer and approach comparison into one step
 - [ ] Scenarios crash ("This page could not be shown"): not reproducible in the current build — needs the user's console error or the exact scenario and browser state
