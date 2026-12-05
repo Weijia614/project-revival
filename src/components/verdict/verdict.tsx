@@ -53,9 +53,6 @@ export function ClaimCard() {
           <blockquote>{RESULTS.claim.plain_language}</blockquote>
           <div className="claim-bottom">
             <p>{RESULTS.claim.scope_note}</p>
-            <span className="mono">
-              {RESULTS.claim.claim_id} · v{RESULTS.claim.claim_version}
-            </span>
           </div>
         </>
       ) : (

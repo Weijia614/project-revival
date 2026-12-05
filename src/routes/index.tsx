@@ -158,7 +158,6 @@ function Overview() {
       <Section
         eyebrow="PRACTICAL APPLICATIONS"
         title="Where the promise matters"
-        lead="Two uses: keep data in assessed sustainable data centres, and catch vendor leaks or altered records."
       >
         <div className="application-grid">
           <div className="application-item">
