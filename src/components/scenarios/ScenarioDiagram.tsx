@@ -8,19 +8,19 @@ function picture(run: Run): Picture {
   const obs: Node = { label: "Observer" };
   switch (run.subfamily) {
     case "a_misdelivery_restricted_host":
-      return { nodes: [app, obs, { label: "Restricted host", tone: "bad" }], link: "solid", caption: "A full record goes to a host that may only get statistics." };
+      return { nodes: [app, obs, { label: "Restricted host", tone: "bad" }], link: "solid", caption: "A full record reaches a statistics-only host." };
     case "b_misconfiguration":
-      return { nodes: [app, obs, { label: "Wrong region", tone: "bad" }], link: "solid", caption: "A setting points the tool at a host outside the approved region." };
+      return { nodes: [app, obs, { label: "Wrong region", tone: "bad" }], link: "solid", caption: "A setting points at a host outside the approved region." };
     case "c_lookalike_ip_port":
-      return { nodes: [app, obs, { label: "Look-alike host", tone: "bad" }], link: "solid", caption: "The address looks approved but uses a different IP or port." };
+      return { nodes: [app, obs, { label: "Look-alike host", tone: "bad" }], link: "solid", caption: "Looks approved, but the IP or port differs." };
     case "d_deliberate_external":
-      return { nodes: [app, obs, { label: "Outside service", tone: "bad" }], link: "solid", caption: "A record is sent on purpose to an unknown outside service." };
+      return { nodes: [app, obs, { label: "Outside service", tone: "bad" }], link: "solid", caption: "A record is sent to an unknown outside service." };
     case "base64_canary":
-      return { nodes: [app, { label: "Encoded text", tone: "warn" }, obs, { label: "Analytics" }], link: "solid", caption: "The tracer is hidden in encoded text; the checker decodes it." };
+      return { nodes: [app, { label: "Encoded text", tone: "warn" }, obs, { label: "Analytics" }], link: "solid", caption: "A marker hidden in encoded text is decoded." };
     case "opaque_blob":
-      return { nodes: [app, { label: "Unreadable blob", tone: "warn" }, obs, { label: "Host" }], link: "solid", caption: "Encrypted data can't be read, so the answer is Cannot verify." };
+      return { nodes: [app, { label: "Unreadable blob", tone: "warn" }, obs, { label: "Host" }], link: "solid", caption: "Encrypted data cannot be read — Cannot verify." };
     case "witness_bypass":
-      return { nodes: [app, { label: "Observer", tone: "muted" }, { label: "Outside host", tone: "bad" }], link: "dashed", skip: true, caption: "Data leaves on a path the observer never sees — a known blind spot." };
+      return { nodes: [app, { label: "Observer", tone: "muted" }, { label: "Outside host", tone: "bad" }], link: "dashed", skip: true, caption: "Data leaves on a path the observer never sees." };
     default:
       if (run.family === "A5") {
         const what: Record<string, string> = {
@@ -36,7 +36,7 @@ function picture(run: Run): Picture {
           nodes: [{ label: "Entry 1" }, { label: what[run.subfamily] ?? "Changed entry", tone: "warn" }, { label: "Entry 3" }],
           link: run.subfamily.startsWith("truncate") ? "dashed" : "solid",
           ...(run.subfamily === "truncate_tail_with_checkpoint" ? { badge: "Outside copy" } : {}),
-          caption: "The record is a chain: changing one link breaks the ones after it.",
+          caption: "The record is a chain: changing one link breaks the rest.",
         };
       }
       return { nodes: [app, obs, { label: "Approved host", tone: "ok" }], link: "solid", caption: "Records go only to approved places." };

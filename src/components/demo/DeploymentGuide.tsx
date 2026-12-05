@@ -1,70 +1,77 @@
+// Presentation-only summary of the deployment proposal. The demo itself runs the
+// agent and the witness in the browser; none of the options below is deployed.
 import { FlaskConical, Building2, Cloud, ShieldCheck } from "lucide-react";
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
-const deployments = [
+const options = [
   {
-    id: "sandbox", label: "Sandbox", Icon: FlaskConical,
-    title: "Auditor-controlled acceptance test",
-    agent: "The buyer or auditor runs a test copy of the vendor’s software in an isolated environment.",
-    witness: "An auditor-owned tool-call gateway, backed by a firewall that blocks unapproved outbound traffic.",
-    strength: "Control over the test environment; fictional records can enter through normal intake without real-world actions.",
-    limit: "A test build is not production. A vendor could behave differently under observation or change the software later.",
-    status: "Proposed first deployment. Today’s demo simulates the agent and witness locally; it does not deploy a sandbox or firewall.",
+    id: "sandbox",
+    label: "Sandbox",
+    Icon: FlaskConical,
+    agent: "Test copy of the vendor's software, run by the auditor",
+    witness: "Auditor gateway behind a firewall",
+    strength: "Most control over the test",
+    status: "Proposed first",
   },
   {
-    id: "buyer", label: "Buyer-hosted", Icon: Building2,
-    title: "Production in the buyer’s own cloud account",
-    agent: "The vendor supplies the software; the buyer runs it in its own account.",
-    witness: "The buyer’s outbound gateway, with an independent auditor co-signing small checkpoints.",
-    strength: "The buyer controls the network. The auditor can check the record’s length and last hash without routinely receiving raw messages.",
-    limit: "Needs vendor agreement and buyer approval. Vendor administrator access could weaken coverage, and the witness handles real data.",
-    status: "Preferred production proposal, not a tested deployment.",
+    id: "buyer",
+    label: "Buyer-hosted",
+    Icon: Building2,
+    agent: "Vendor software, run in the buyer's account",
+    witness: "Buyer gateway; the auditor signs checkpoints",
+    strength: "The buyer controls the network",
+    status: "Preferred for production",
   },
   {
-    id: "vendor", label: "Vendor SaaS", Icon: Cloud,
-    title: "Software hosted by the vendor",
-    agent: "The vendor runs the agent in its own cloud account.",
-    witness: "Only with cooperation: outbound calls routed through a buyer or auditor gateway, with evidence copied to an auditor-controlled store.",
-    strength: "The vendor keeps hosting the software, if it agrees to route and record traffic independently.",
-    limit: "The vendor controls the account. Software alone cannot prove every outbound path passes the witness; an unseen path remains a blind spot.",
-    status: "A caveat, not an independence guarantee.",
+    id: "vendor",
+    label: "Vendor SaaS",
+    Icon: Cloud,
+    agent: "The vendor runs it in its own account",
+    witness: "Routed gateway, only if the vendor agrees",
+    strength: "The vendor keeps hosting",
+    status: "A caveat, not a guarantee",
   },
   {
-    id: "attested", label: "Attested runtime", Icon: ShieldCheck,
-    title: "Hardware-backed execution",
-    agent: "The agent runs in a hardware-backed environment whose identity and configuration can be checked.",
-    witness: "A proposed attested observation path, subject to the hardware and network trust model.",
-    strength: "Could provide stronger evidence about the software and configuration actually running.",
-    limit: "Requires specialist infrastructure and verification. It does not automatically prove traffic coverage or eliminate privacy risks.",
-    status: "Future option only; not implemented or tested here.",
+    id: "attested",
+    label: "Attested runtime",
+    Icon: ShieldCheck,
+    agent: "Hardware-backed runtime",
+    witness: "Attested observation path",
+    strength: "Stronger evidence about the code running",
+    status: "Future option",
   },
 ];
 
 export function DeploymentGuide() {
   return (
-    <Tabs defaultValue="sandbox">
-      <TabsList aria-label="Deployment options" className="grid h-auto w-full grid-cols-2 gap-1 md:grid-cols-4">
-        {deployments.map(({ id, label, Icon }) => (
-          <TabsTrigger key={id} value={id} className="min-w-0 gap-2 whitespace-normal py-3">
-            <Icon className="size-4 shrink-0" aria-hidden="true" />{label}
-          </TabsTrigger>
+    <div className="deployment-chart">
+      <p className="deployment-lead">Four ways to run the same check. Each is a separate option, not a sequence.</p>
+      <ol className="deployment-stages">
+        {options.map((option, index) => (
+          <li className="deployment-stage" key={option.id}>
+            <span className="deployment-stage-num mono" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3>
+              <option.Icon aria-hidden="true" />
+              <span>{option.label}</span>
+            </h3>
+            <p className="deployment-where">
+              <strong>Agent</strong>
+              {option.agent}
+            </p>
+            <p className="deployment-where">
+              <strong>Witness</strong>
+              {option.witness}
+            </p>
+            <p className="deployment-plus">{option.strength}</p>
+            <p className="deployment-status">{option.status}</p>
+          </li>
         ))}
-      </TabsList>
-      {deployments.map((option) => (
-        <TabsContent key={option.id} value={option.id} className="pt-5">
-          <h3>{option.title}</h3>
-          <p className="text-muted-foreground">{option.status}</p>
-          <dl className="grid gap-x-8 gap-y-5 py-4 md:grid-cols-2">
-            {[["Vendor’s agent", option.agent], ["Independent witness", option.witness], ["Why consider it", option.strength], ["What remains uncertain", option.limit]].map(([label, text]) => (
-              <div key={label} className="min-w-0 border-t border-border pt-4">
-                <dt className="font-semibold">{label}</dt>
-                <dd className="m-0 mt-2 text-muted-foreground">{text}</dd>
-              </div>
-            ))}
-          </dl>
-        </TabsContent>
-      ))}
-    </Tabs>
+      </ol>
+      <p className="deployment-note">
+        All four are proposals for a future build. This demo runs the agent and the witness in the
+        browser only — no gateway, firewall or evidence store is connected.
+      </p>
+    </div>
   );
 }
-

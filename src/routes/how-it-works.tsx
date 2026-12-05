@@ -1,6 +1,5 @@
 // OWNER: P4
 import { createFileRoute } from "@tanstack/react-router";
-import { Fingerprint, Eye, BookOpen } from "lucide-react";
 import { pageHead } from "@/config/app.config";
 import { PageHeader, Card, Section } from "@/components/demo/ui";
 import { FlowDiagram } from "@/components/demo/FlowDiagram";
@@ -22,37 +21,6 @@ function HowItWorks() {
         eyebrow="THE APPROACH"
       />
       <Section eyebrow="THE THREE PIECES" title="Trace, observe and seal the record">
-        <div className="three-grid">
-          <Card className="step-card">
-          <span className="step-number">01 / MARK THE RECORDS</span>
-          <Fingerprint aria-hidden="true" />
-          <h2>1. Tracer records</h2>
-          <p>
-            Made-up residents carry unique codes. If one turns up where it should not, there is
-            something to investigate.
-          </p>
-        </Card>
-        <Card className="step-card">
-          <span className="step-number">02 / WATCH THE JOURNEY</span>
-          <Eye aria-hidden="true" />
-          <h2>2. An outside observer</h2>
-          <p>
-            A camera on the loading dock, run by the inspector, not the company. Here the witness is
-            simulated.
-          </p>
-        </Card>
-        <Card className="step-card">
-          <span className="step-number">03 / KEEP THE EVIDENCE</span>
-          <BookOpen aria-hidden="true" />
-          <h2>3. A sealed record</h2>
-          <p>
-            A numbered ledger: tearing out a page leaves a visible gap. An outside copy shows whether
-            the end was cut off.
-          </p>
-          </Card>
-        </div>
-      </Section>
-      <Section eyebrow="THE FLOW" title="How the pieces fit">
         <FlowDiagram />
       </Section>
       <Section

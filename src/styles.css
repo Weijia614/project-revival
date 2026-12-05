@@ -848,6 +848,16 @@ td p + p {
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
+.scenario-story {
+  margin: 0.7rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--primary);
+  background: color-mix(in oklab, var(--primary) 7%, transparent);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
 .guided-body h2 {
   margin: 1.25rem 0 0.4rem;
   overflow-wrap: anywhere;
@@ -2038,3 +2048,148 @@ h1, h2, h3 { letter-spacing: 0; }
 .event-timeline { min-width: 0; }
 .event-timeline li { padding-inline: 0.8rem 1rem; }
 .event-timeline pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Overview layout brief: full-bleed hero, one-row actions, scroll hint, faint page gradient */
+body { overflow-x: clip; }
+.pitch-hero {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  border-radius: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  padding-inline: 0;
+  padding-block: clamp(2.5rem, 8vh, 5rem);
+  min-height: calc(100vh - var(--chrome-height, 0px));
+  min-height: calc(100svh - var(--chrome-height, 0px));
+}
+.main-content:has(.pitch-hero) { padding-block-start: 0; }
+.pitch-hero-inner {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.pitch-hero-actions { flex-wrap: wrap; }
+.hero-scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.1rem;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: hero-scroll-float 2s ease-in-out infinite;
+}
+.hero-scroll-hint svg { width: 0.95rem; height: 0.95rem; }
+@keyframes hero-scroll-float { 50% { transform: translate(-50%, 4px); } }
+@media (prefers-reduced-motion: reduce) { .hero-scroll-hint { animation: none; } }
+.main-content { background: linear-gradient(180deg, var(--background), hsl(210 65% 95%)); }
+.dark .main-content { background: linear-gradient(180deg, var(--background), hsl(222 40% 11%)); }
+@media (max-width: 1023px) {
+  .pitch-hero { min-height: 0; }
+}
+@media (min-width: 1024px) {
+  .pitch-hero { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
+  .pitch-hero-inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 3rem; padding-inline: 2.5rem; }
+  .pitch-hero-actions { flex-wrap: nowrap; }
+  .pitch-storyboard { padding: 1.75rem; }
+}
+@media (min-width: 1280px) {
+  .pitch-hero-inner { padding-inline: 3rem; }
+}
+
+/* One-chart summary of the deployment proposal */
+.deployment-stages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.deployment-stage {
+  position: relative;
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--card);
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+}
+.deployment-stage-num {
+  font-size: 0.7rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+.deployment-stage h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.2rem 0 0.7rem;
+  font-size: 1rem;
+}
+.deployment-stage h3 svg { width: 1.05rem; height: 1.05rem; color: var(--primary); flex: none; }
+.deployment-where {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: baseline;
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+}
+.deployment-where strong {
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.deployment-plus {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  padding-left: 0.95rem;
+  position: relative;
+}
+.deployment-plus::before { content: "+"; position: absolute; left: 0; color: var(--v-ok-fg); font-weight: 700; }
+.deployment-status {
+  margin: 0;
+  margin-top: auto;
+  padding-top: 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--eyebrow);
+}
+.deployment-lead {
+  margin: 0 0 0.9rem;
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+.deployment-note {
+  margin: 1rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+@media (min-width: 1024px) {
+  .deployment-stages { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; }
+  .deployment-stage:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.7rem;
+    right: -1.35rem;
+    width: 1.1rem;
+    border-top: 2px dashed var(--border);
+  }
+}

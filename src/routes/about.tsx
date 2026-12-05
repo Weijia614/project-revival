@@ -20,7 +20,6 @@ function About() {
       <div className="about-header">
         <PageHeader
           title="About"
-          lead="Claim Checker is a hackathon prototype. It is not a product."
           eyebrow="THE TEAM & THE DATA"
         />
       </div>

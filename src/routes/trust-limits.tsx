@@ -82,16 +82,15 @@ function TrustLimits() {
         <div className="limit-grid">
           <Card>
             <h3>Keep test cases from triggering real actions</h3>
-            <p>Start in an isolated sandbox. Production test records need buyer approval and quarantine so they cannot trigger payments, letters or notifications. Data-protection and legal review would be needed.</p>
+            <p>Run tests in an isolated sandbox, so marked records cannot trigger payments, letters or notifications.</p>
           </Card>
           <Card>
             <h3>A vendor could recognise the tracers</h3>
-            <p>The sample’s cnry_ codes, TST- IDs and synthetic labels are easy to spot. Canary-aware behaviour (A7) is untested and not included in the accuracy results. Never replace fictional records with real people’s data.</p>
-            <p>A future test could use approved fictional formats, vary insertion times and compare traffic patterns for marked and unmarked cases. Suitable reserved ID ranges would need checking first.</p>
+            <p>The sample's tracer codes are easy to spot, and a vendor that spots them would behave differently. That case is untested.</p>
           </Card>
           <Card>
             <h3>Coverage needs independent evidence</h3>
-            <p>Vendor-hosted software cannot prove its own witness sees everything. The proposed gateway and firewall comparison has not been tested here; unseen routes and later software changes remain risks.</p>
+            <p>Vendor-hosted software cannot prove its own witness sees everything, so an outside copy of the evidence is needed.</p>
           </Card>
         </div>
       </Section>

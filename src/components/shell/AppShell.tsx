@@ -173,6 +173,18 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   useReveal(mainRef, pathname);
+  useEffect(() => {
+    const measure = () => {
+      const header = document.querySelector(".app-header");
+      const banners = document.querySelector(".banners");
+      const height =
+        (header?.getBoundingClientRect().height ?? 0) + (banners?.getBoundingClientRect().height ?? 0);
+      document.documentElement.style.setProperty("--chrome-height", `${Math.round(height)}px`);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
   return (
     <>
       <a href="#content" className="skip-link">

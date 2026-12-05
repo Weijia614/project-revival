@@ -45,4 +45,15 @@
 - [x] How it works: summarize and shorten the sections
 - [x] Results: summarize the page text
 - [x] Trust & limits: summarize the assumptions text
+- [x] Scenarios: simplify the descriptions and make the cases read more realistically, still clearly fictional
+- [x] Overview: move the problem statement into one sentence replacing the "Follow the evidence…" lead
+- [x] Overview: apply the uploaded layout-change brief (keep all functionality)
+- [x] Trust & limits: simplify the "Before real use" section
+- [x] How it works: summarize the deployment proposal in one process chart
+- [x] About: remove the "Claim Checker is a hackathon prototype. It is not a product." line
+- [x] Scenarios: remove the promise step from every walkthrough
+- [x] Scenarios: delete the "Why it matters" line in the "What this shows" step
+- [x] How it works: combine "Trace, observe and seal the record" with "How the pieces fit"
+- [x] How it works: remove the disadvantages from the deployment proposal chart
+- [x] Overview: move "The promise we check" before Practical applications
 - [ ] Scenarios crash ("This page could not be shown"): not reproducible in the current build — needs the user's console error or the exact scenario and browser state

@@ -11,7 +11,7 @@ export function PageHeader({
   eyebrow = "THE DEMO",
 }: {
   title: string;
-  lead: string;
+  lead?: string;
   eyebrow?: string;
 }) {
   return (
@@ -21,7 +21,7 @@ export function PageHeader({
         {eyebrow}
       </p>
       <h1>{title}</h1>
-      <p className="page-lead">{lead}</p>
+      {lead && <p className="page-lead">{lead}</p>}
     </header>
   );
 }
@@ -34,15 +34,17 @@ export function Section({
   eyebrow,
   children,
   className = "",
+  id,
 }: {
   title: string;
   lead?: string;
   eyebrow?: string;
   children: ReactNode;
   className?: string;
+  id?: string;
 }) {
   return (
-    <section className={cn("page-section", className)}>
+    <section id={id} className={cn("page-section", className)}>
       <div className="section-heading">
         {eyebrow && <p className="section-eyebrow">{eyebrow}</p>}
         <h2>{title}</h2>

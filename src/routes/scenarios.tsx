@@ -8,6 +8,7 @@ import type { Run } from "@/data/types";
 import { ScenarioDiagram } from "@/components/scenarios/ScenarioDiagram";
 import { familyName, reasonName } from "@/lib/format";
 import { GUIDED_RUN_ID, guidedRun, sampleRuns } from "@/lib/scenarios";
+import { scenarioCopy } from "@/lib/scenarioCopy";
 import {
   PageHeader,
   Card,
@@ -18,7 +19,6 @@ import {
 } from "@/components/demo/ui";
 import { Button } from "@/components/ui/button";
 import {
-  ClaimCard,
   VerdictBadge,
   BaselineCompare,
   EventTimeline,
@@ -29,33 +29,16 @@ export const Route = createFileRoute("/scenarios")({
   head: () =>
     pageHead(
       "Scenarios",
-      "Choose one example of each scenario type, then walk through the promise, events, checker's answer, and comparison step by step.",
+      "Pick a scenario and step through it: what the observer saw, what the checker answered, and what each approach would say.",
     ),
   component: Scenarios,
 });
 
 const STEPS = [
-  { key: "promise", title: "The promise", caption: "What the service said it would do." },
-  {
-    key: "record",
-    title: "What the record shows",
-    caption: "The events the observer wrote down, one at a time.",
-  },
-  {
-    key: "answer",
-    title: "What the checker answered",
-    caption: "The verdict and the reason behind it.",
-  },
-  {
-    key: "compare",
-    title: "What each approach would say",
-    caption: "The same run seen three ways.",
-  },
-  {
-    key: "point",
-    title: "What this shows",
-    caption: "The point of the example, and where the limits are.",
-  },
+  { key: "record", title: "What the record shows", caption: "What the observer saw." },
+  { key: "answer", title: "What the checker answered", caption: "The answer, and why." },
+  { key: "compare", title: "What each approach would say", caption: "Three ways of looking at it." },
+  { key: "point", title: "What this shows", caption: "" },
 ] as const;
 
 const FAMILY_ORDER = ["A0", "A1", "A4", "A5", "A6"];
@@ -63,25 +46,26 @@ const FAMILY_ORDER = ["A0", "A1", "A4", "A5", "A6"];
 function GuidedRun({ run }: { run: Run }) {
   const [step, setStep] = useState(0);
   const [visible, setVisible] = useState(1);
+  const copy = scenarioCopy(run);
   const timelineRef = useRef<HTMLDivElement>(null);
   const allEvents = visible >= run.events.length;
   const last = step === STEPS.length - 1;
 
   useEffect(() => {
-    if (step !== 1) return;
+    if (step !== 0) return;
     const items = timelineRef.current?.querySelectorAll("li");
     items?.[items.length - 1]?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, [step, visible]);
 
   function next() {
-    if (step === 1 && !allEvents) {
+    if (step === 0 && !allEvents) {
       setVisible((n) => Math.min(n + 1, run.events.length));
       return;
     }
     setStep((s) => Math.min(s + 1, STEPS.length - 1));
   }
   function back() {
-    if (step === 1 && visible > 1) {
+    if (step === 0 && visible > 1) {
       setVisible((n) => n - 1);
       return;
     }
@@ -121,12 +105,11 @@ function GuidedRun({ run }: { run: Run }) {
           <span className="mono">{run.run_id}</span>
         </p>
         <p className="guided-run-title">{run.title}</p>
+        {copy && <p className="scenario-story">{copy.story}</p>}
         <h2>{current.title}</h2>
-        <p className="run-note">{current.caption}</p>
+        {current.caption && <p className="run-note">{current.caption}</p>}
 
-        {step === 0 && <ClaimCard />}
-
-        {step === 1 && (
+        {step === 0 && (
           <>
             <ScenarioDiagram run={run} />
             <div ref={timelineRef}>
@@ -142,7 +125,7 @@ function GuidedRun({ run }: { run: Run }) {
           </>
         )}
 
-        {step === 2 && (
+        {step === 1 && (
           <>
             <VerdictBadge verdict={run.verdict} size="lg" />
             {reasonName(run.reason) && (
@@ -162,19 +145,15 @@ function GuidedRun({ run }: { run: Run }) {
           </>
         )}
 
-        {step === 3 && <BaselineCompare run={run} />}
+        {step === 2 && <BaselineCompare run={run} />}
 
-        {step === 4 && (
+        {step === 3 && (
           <>
-            {run.note && <p className="run-note">{run.note}</p>}
+            {copy?.note && <p className="run-note">{copy.note}</p>}
             <Callout tone="info" title="The point of this example">
               <p>
-                The checker tested the signed promise against the recorded events and answered
-                from the record itself — not from what the vendor said.
-              </p>
-              <p>
-                Every kind of case is counted on <Link to="/results">Results</Link>, and the
-                limits this example cannot see are listed on{" "}
+                The checker answered from the record, not from what the vendor said. All runs are
+                counted on <Link to="/results">Results</Link>; the limits are on{" "}
                 <Link to="/trust-limits">Trust &amp; limits</Link>.
               </p>
             </Callout>
@@ -193,11 +172,11 @@ function GuidedRun({ run }: { run: Run }) {
             </Button>
           ) : (
             <Button onClick={next}>
-              {step === 1 && !allEvents ? "Next event" : "Next"}
+              {step === 0 && !allEvents ? "Next event" : "Next"}
               <ChevronRight />
             </Button>
           )}
-          {step === 1 && !allEvents && (
+          {step === 0 && !allEvents && (
             <Button variant="ghost" onClick={() => setVisible(run.events.length)}>
               <Eye />
               Show all events
@@ -224,7 +203,7 @@ function Scenarios() {
     <>
       <PageHeader
         title="Scenarios"
-        lead="Choose one example of each scenario type, then walk through the promise, the events, the answer and what each approach would say."
+        lead="Pick a scenario and step through it: what the observer saw, what the checker answered, and what each approach would say."
         eyebrow="THE EVIDENCE"
       />
       {!run ? (
@@ -257,8 +236,8 @@ function Scenarios() {
               })}
             </select>
             <p>
-              {samples.length} scenario types · one sample run each · all {runs.length} runs remain
-              on <Link to="/results">Results</Link>
+              {samples.length} scenarios · one example each · all {runs.length} runs on{" "}
+              <Link to="/results">Results</Link>
             </p>
           </div>
           <GuidedRun key={run.run_id} run={run} />

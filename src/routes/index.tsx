@@ -1,9 +1,9 @@
 // OWNER: P4
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Eye, FileWarning, Play, ScanSearch, ShieldAlert, Leaf, Building2 } from "lucide-react";
+import { ArrowRight, ChevronDown, Eye, FileWarning, Play, ScanSearch, ShieldAlert, Leaf, Building2 } from "lucide-react";
 import { APP, pageHead } from "@/config/app.config";
-import { Callout, Section } from "@/components/demo/ui";
+import { Section } from "@/components/demo/ui";
 import { ClaimCard, VerdictLegend } from "@/components/verdict/verdict";
 import { PitchDemo } from "@/components/pitch/PitchDemo";
 import { pitchSceneIndex, type PitchSceneId } from "@/lib/pitch";
@@ -74,6 +74,7 @@ function Overview() {
           <circle cx="760" cy="300" r="350" strokeWidth="1" />
           <circle cx="160" cy="520" r="220" strokeWidth="1" />
         </svg>
+        <div className="pitch-hero-inner">
         <div className="pitch-hero-copy">
           <h1 id="pitch-hero-title">
             Check the promise.
@@ -81,8 +82,8 @@ function Overview() {
             <em>Show the limits.</em>
           </h1>
           <p className="pitch-hero-lead">
-            Follow the evidence from a vendor’s promise to three honest answers — including the
-            answer nobody wants: <strong>Cannot verify.</strong>
+            A company says it only sends your data to approved places and keeps the record of those
+            transfers unaltered — and today we mostly have to take its word for both.
           </p>
           <div className="pitch-hero-actions">
             <button className="pitch-start-button" onClick={() => openPitch()}>
@@ -147,12 +148,16 @@ function Overview() {
             </span>
           </div>
         </button>
+        </div>
+        <a className="hero-scroll-hint" href="#promise">
+          <ChevronDown aria-hidden="true" />
+          <span>Scroll</span>
+        </a>
       </section>
 
-      <Callout title="The problem in one sentence">
-        A company says it only sends your data to approved places and that the record of those
-        transfers stays unaltered. Today we mostly have to take its word for both.
-      </Callout>
+      <Section id="promise" eyebrow="THE PROMISE" title="The promise we check">
+        <ClaimCard />
+      </Section>
 
       <Section
         eyebrow="PRACTICAL APPLICATIONS"
@@ -194,9 +199,6 @@ function Overview() {
         </div>
       </Section>
 
-      <Section eyebrow="THE PROMISE" title="The promise we check">
-        <ClaimCard />
-      </Section>
       <Section
         title="Three possible answers"
         lead="What the evidence says — and what it cannot tell us."

@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button";
 
 const steps = [
   { title: "Signed promise", icon: FileCheck2, caption: "The rule comes first", text: "The signed promise names the approved destinations, the content the restricted host may receive, and says the witnessed record must not be altered.", detail: "Citizen records → approved places. Anonymised statistics → analytics only. The sealed record → unchanged." },
-  { title: "Agent sends data", icon: Send, caption: "A message leaves the agent", text: "The vendor’s agent sends data. The outside observer records the events it can see.", detail: "A tracer record travels inside a fictional outgoing message." },
-  { title: "Outside observer", icon: Eye, caption: "The journey becomes evidence", text: "The observer writes a numbered, sealed record. It is a simulated witness, not a real network proxy.", detail: "Order, time, destination and message are recorded by the independent auditor." },
-  { title: "Sealed record", icon: BookOpen, caption: "Keep the evidence intact", text: "Each entry is linked to the previous entry and signed. An outside copy keeps the log’s length and last entry.", detail: "Changing or deleting an entry breaks the chain. The outside copy can expose a cut-off ending." },
+  { title: "Agent sends data", icon: Send, caption: "A message leaves the agent", text: "The vendor’s agent sends data. Made-up residents carry unique codes, so if one turns up where it should not, there is something to investigate.", detail: "A tracer record travels inside a fictional outgoing message." },
+  { title: "Outside observer", icon: Eye, caption: "The journey becomes evidence", text: "A camera on the loading dock, run by the inspector, not the company. It writes a numbered, sealed record — a simulated witness, not a real network proxy.", detail: "Order, time, destination and message are recorded by the independent auditor." },
+  { title: "Sealed record", icon: BookOpen, caption: "Keep the evidence intact", text: "A numbered ledger: tearing out a page leaves a visible gap. Each entry is linked to the one before it and signed.", detail: "An outside copy of the log’s length and last entry can expose a cut-off ending." },
   { title: "Checker answers", icon: ScanSearch, caption: "Promise meets observed evidence", text: "The checker compares that record with the signed promise and the outside copy of its length and last entry.", detail: "◎ No violation observed · ✕ Violation · ? Cannot verify" },
 ];
 
