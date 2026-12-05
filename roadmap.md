@@ -31,3 +31,18 @@
 - [x] Header: use the supplied transparent logo with no logo or container background
 - [x] About: remove the logo
 - [x] How it works: remove From evidence to an answer
+- [x] How it works: remove How the fake records get in
+- [x] About: remove the what each kind of data is section
+- [x] About: remove the what the simulation produces section
+- [x] Footer: small inline logo beside the Claim Checker text, no floating corner watermark
+- [x] Overview: remove the logo above Check the promise
+- [x] Overview: remove the background grid
+- [x] All pages: use one consistent background colour from the theme
+- [x] How it works: subtle scan/sweep animation on the "Checker answers" step icon
+- [x] Scenarios: stop the diagram and event timeline being clipped on the right
+- [x] Results: thinner, calmer progress bars
+- [x] Overview: simplify and summarize the practical applications section
+- [x] How it works: summarize and shorten the sections
+- [x] Results: summarize the page text
+- [x] Trust & limits: summarize the assumptions text
+- [ ] Scenarios crash ("This page could not be shown"): not reproducible in the current build — needs the user's console error or the exact scenario and browser state

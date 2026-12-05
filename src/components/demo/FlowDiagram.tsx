@@ -39,7 +39,7 @@ export function FlowDiagram() {
           <p>{current.text}</p>
           <p className="process-detail">{current.detail}</p>
         </div>
-        <div className="process-visual" aria-hidden="true">
+        <div className="process-visual" aria-hidden="true" data-scan={step === steps.length - 1 ? "true" : undefined}>
           <span className="process-evidence-icon"><Icon /></span>
           <div className="process-record-lines"><span /><span /><span /></div>
           <div className="process-evidence-label">{step === 0 ? "Signed rule" : step === 1 ? "Outgoing message" : step === 2 ? "Witnessed event" : step === 3 ? "1 → 2 → 3 → …" : "Evidence → answer"}</div>

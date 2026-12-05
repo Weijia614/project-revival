@@ -40,4 +40,4 @@ use the editor.
 - Keep the Scenarios walkthrough's example run chosen by id in src/lib/scenarios.ts (guidedRun); page-level choices about which cases to show there must never change the counts on the Results page.
 - Per-scenario accuracy shares the verdict/ground-truth definition in metrics.ts; chart selections link to a sample run through validated route search, keeping aggregate data unchanged.
 - Use the uploaded logo as a bundled image, and AnimatedNumber/AnimatedProgress for one-time in-view numeric motion with exact accessible final values and reduced-motion support.
-- Keep deployment and synthetic-intake explanations in the shared DeploymentGuide module as presentation-only proposals; never imply that the static simulation deploys cloud gateways, firewalls or evidence stores.
+- Keep deployment explanations in the shared DeploymentGuide module as presentation-only proposals; never imply that the static simulation deploys cloud gateways, firewalls or evidence stores.

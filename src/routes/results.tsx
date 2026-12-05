@@ -153,7 +153,7 @@ function ResultsPage() {
     <>
       <PageHeader
         title="Results"
-        lead="Accuracy graphs from the simulated runs. All numbers describe our scenarios only, not real-world performance."
+        lead="Accuracy on the simulated runs — our scenarios only, not real-world performance."
         eyebrow="THE ACCURACY"
       />
       {IS_MOCK && (
@@ -171,7 +171,7 @@ function ResultsPage() {
           <Section
             eyebrow="AT A GLANCE"
             title="How often did the checker give the expected answer?"
-            lead="Expected means quiet for an everyday run, Violation for a readable real leak, and Cannot verify for unreadable evidence, noticed tampering or an innocent record gap. Appropriate uncertainty is not a confirmed leak detection."
+            lead="Expected means quiet for an everyday run, Violation for a readable leak, and Cannot verify for unreadable evidence, noticed tampering or an innocent gap."
           >
             <div className="accuracy-overview">
               <Card className="accuracy-summary">
@@ -182,8 +182,8 @@ function ResultsPage() {
                     {m.expectedAnswers} of {m.totalRuns} runs matched the expected answer
                   </h3>
                   <p>
-                    {hint} The remaining {m.totalRuns - m.expectedAnswers} runs include leaks or
-                    tampering that the checker did not identify.
+                    {hint} The other {m.totalRuns - m.expectedAnswers} runs were leaks or tampering
+                    the checker did not identify.
                   </p>
                 </div>
               </Card>
@@ -220,7 +220,7 @@ function ResultsPage() {
           </Section>
           <Section
             title="Accuracy for each scenario"
-            lead="The share of runs receiving the appropriate answer, on the same 0–100% scale. For unreadable evidence, Cannot verify is the expected answer. It is not a detected leak; leak detection and tampering remain separate."
+            lead="The share of runs that got the appropriate answer, on one 0–100% scale. Cannot verify is expected for unreadable evidence — not a detected leak."
           >
             <CaseBarChart groups={m.groups} />
           </Section>

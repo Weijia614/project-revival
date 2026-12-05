@@ -7,7 +7,7 @@ import { Callout, Section } from "@/components/demo/ui";
 import { ClaimCard, VerdictLegend } from "@/components/verdict/verdict";
 import { PitchDemo } from "@/components/pitch/PitchDemo";
 import { pitchSceneIndex, type PitchSceneId } from "@/lib/pitch";
-import { Logo } from "@/components/shell/Logo";
+
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -75,7 +75,6 @@ function Overview() {
           <circle cx="160" cy="520" r="220" strokeWidth="1" />
         </svg>
         <div className="pitch-hero-copy">
-          <Logo variant="full" className="pitch-hero-logo" />
           <h1 id="pitch-hero-title">
             Check the promise.
             <br />
@@ -155,19 +154,23 @@ function Overview() {
         transfers stays unaltered. Today we mostly have to take its word for both.
       </Callout>
 
-      <Section eyebrow="PRACTICAL APPLICATIONS" title="Where the promise matters">
+      <Section
+        eyebrow="PRACTICAL APPLICATIONS"
+        title="Where the promise matters"
+        lead="Two uses: keep data in assessed sustainable data centres, and catch vendor leaks or altered records."
+      >
         <div className="application-grid">
           <div className="application-item">
             <Leaf aria-hidden="true" />
             <h3>Sustainable data centres</h3>
-            <p>An organisation could restrict data transfers to a list of data centres independently assessed for energy sourcing and efficiency. The checker could flag observed traffic sent outside that approved list.</p>
-            <p className="application-limit">A destination address alone cannot prove sustainability or that data stays there. Energy evidence, facility checks and ongoing storage monitoring would still be needed; this demo does not provide them.</p>
+            <p>Flag transfers sent outside a list of data centres assessed for energy and efficiency.</p>
+            <p className="application-limit">An address alone cannot prove sustainability.</p>
           </div>
           <div className="application-item">
             <Building2 aria-hidden="true" />
             <h3>Vendor leaks and altered records</h3>
-            <p>Compare a vendor’s data-handling promise with independently observed transfers. Look for records sent to unapproved places, forbidden content sent to a restricted service, and changes to the signed evidence.</p>
-            <p className="application-limit">The demo checks leaks and modification of witnessed records, not every change to data held by a vendor. Traffic outside the observer and unreadable messages remain limits.</p>
+            <p>Compare a vendor’s promise with observed transfers: wrong places, forbidden content, edited evidence.</p>
+            <p className="application-limit">It sees witnessed traffic only, not every change to vendor-held data.</p>
           </div>
         </div>
       </Section>

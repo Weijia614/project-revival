@@ -125,7 +125,10 @@ export function Footer() {
   return (
     <footer className="app-footer content-width">
       <div>
-        <span className="footer-brand">{APP.name}</span>
+        <span className="footer-brand-line">
+          <Logo className="footer-logo" />
+          <span className="footer-brand">{APP.name}</span>
+        </span>
         <p>prototype built for a hackathon · synthetic data only</p>
       </div>
       <p className="mono">
@@ -186,9 +189,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         </PageErrorBoundary>
       </main>
       <Footer />
-      <span className="corner-logo" aria-hidden="true">
-        <Logo />
-      </span>
     </>
   );
 }

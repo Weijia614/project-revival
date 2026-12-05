@@ -59,7 +59,7 @@ export function ScenarioDiagram({ run }: { run: Run }) {
   const y = 40;
   return (
     <figure className="scenario-diagram">
-      <svg viewBox={`0 0 ${w} 130`} role="img" aria-label={p.caption}>
+      <svg viewBox={`-10 -6 ${w + 20} 142`} role="img" aria-label={p.caption}>
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
             <path d="M0 0L10 5L0 10z" fill="currentColor" />

@@ -1039,17 +1039,17 @@ td p + p {
   white-space: nowrap;
 }
 .accuracy-track {
-  height: 0.8rem;
+  height: 7px;
   margin-top: 1.2rem;
   overflow: hidden;
   border-radius: 999px;
-  background: var(--muted);
+  background: color-mix(in oklab, var(--muted) 70%, transparent);
 }
 .accuracy-track > span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--primary);
+  background: color-mix(in oklab, var(--primary) 60%, transparent);
 }
 .accuracy-count {
   margin-top: 0.75rem;
@@ -1544,8 +1544,8 @@ h1, h2 { letter-spacing: -0.02em; }
 .data-example .data-example-note { font-size: 0.85rem; color: var(--muted-foreground); margin-bottom: 0; }
 
 /* Light-blue refresh */
-body { background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 48px 48px; background-attachment: fixed; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent 0%, var(--background) 85%); }
+/* One flat background from the theme on every page. */
+body { background: var(--background); }
 body::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 4px; background: var(--primary); z-index: 100; pointer-events: none; }
 h1, h2, h3 { color: var(--foreground); font-weight: 600; letter-spacing: -0.015em; }
 .eyebrow, .section-eyebrow, .pitch-hero-eyebrow { border: 1px solid var(--border); border-radius: 999px; font-weight: 500; }
@@ -1903,7 +1903,7 @@ html {
 .accuracy-ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.3rem; }
 .accuracy-ring-caption { font-size: 0.65rem; }
 .animated-number { font-variant-numeric: tabular-nums; }
-.animated-progress { display: block; height: 100%; background: var(--primary); border-radius: inherit; }
+.animated-progress { display: block; height: 100%; background: color-mix(in oklab, var(--primary) 60%, transparent); border-radius: inherit; }
 .accuracy-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 1rem; align-items: end; }
 .accuracy-toolbar label { min-width: 0; display: grid; gap: 0.45rem; font-size: 0.75rem; font-weight: 600; }
 .accuracy-toolbar select { min-width: 0; width: 100%; min-height: 2.5rem; padding: 0.5rem 1.75rem 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; color: var(--foreground); background: var(--card); }
@@ -1919,7 +1919,7 @@ html {
 .scenario-accuracy-heading > strong { color: var(--primary); font-size: 1.1rem; }
 .scenario-accuracy-heading > svg { color: var(--muted-foreground); transition: transform 150ms; }
 .accuracy-chevron-open { transform: rotate(180deg); }
-.scenario-accuracy-track { display: block; height: 0.8rem; width: 100%; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; background: repeating-linear-gradient(90deg, var(--muted) 0 calc(25% - 1px), var(--border) calc(25% - 1px) 25%); }
+.scenario-accuracy-track { display: block; height: 7px; width: 100%; border-radius: 999px; overflow: hidden; background: color-mix(in oklab, var(--muted) 70%, transparent); }
 .scenario-accuracy-count { font-size: 0.72rem; color: var(--muted-foreground); }
 .scenario-accuracy-detail { border-top: 1px solid var(--border); padding: 1rem; display: grid; gap: 0.8rem; font-size: 0.85rem; }
 .scenario-accuracy-detail > button, .scenario-accuracy-detail > a { justify-self: start; }
@@ -1989,19 +1989,52 @@ h1, h2, h3 { letter-spacing: 0; }
   .about-logo { width: 200px; flex-basis: auto; }
 }
 
-/* Logo watermark in the bottom-right corner. */
-.corner-logo {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.9;
+/* The footer carries a small inline copy of the header logo. */
+.footer-brand-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
-.corner-logo .logo { width: 92px; height: auto; }
-.app-footer { padding-block-end: 4rem; }
+.footer-logo {
+  height: 28px;
+  width: auto;
+}
 @media (max-width: 700px) {
-  .corner-logo { right: 0.75rem; bottom: 0.75rem; }
-  .corner-logo .logo { width: 64px; }
-  .app-footer { padding-block-end: 3.25rem; }
+  .footer-logo { height: 24px; }
 }
+
+/* The checker's own step: a soft highlight sweeps across its icon. */
+.process-visual[data-scan="true"] .process-evidence-icon {
+  position: relative;
+  overflow: hidden;
+}
+.process-visual[data-scan="true"] .process-evidence-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    color-mix(in oklab, var(--primary) 22%, transparent) 50%,
+    transparent 62%
+  );
+  transform: translateX(-115%);
+  animation: process-scan 2.6s ease-in-out infinite;
+}
+@keyframes process-scan {
+  0% { transform: translateX(-115%); }
+  65%, 100% { transform: translateX(115%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-visual[data-scan="true"] .process-evidence-icon::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Keep the event timeline inside its card at every width. */
+.guided-body { min-width: 0; }
+.event-timeline { min-width: 0; }
+.event-timeline li { padding-inline: 0.8rem 1rem; }
+.event-timeline pre { white-space: pre-wrap; overflow-wrap: anywhere; }

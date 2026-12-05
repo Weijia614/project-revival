@@ -1,6 +1,5 @@
-import { FlaskConical, Building2, Cloud, ShieldCheck, Database, Send, Eye, ScanSearch } from "lucide-react";
+import { FlaskConical, Building2, Cloud, ShieldCheck } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Callout } from "@/components/demo/ui";
 
 const deployments = [
   {
@@ -41,13 +40,6 @@ const deployments = [
   },
 ];
 
-const intake = [
-  { title: "Fictional cases", Icon: Database, text: "The simulator reads D1: ordinary fictional residents alongside tracer records. The auditor’s separate registry identifies the tracer values." },
-  { title: "Agent’s work", Icon: Send, text: "Scripted behaviours fill message templates from those records. In a deployed test, cases would enter through the same intake as normal work." },
-  { title: "Witnessed transfers", Icon: Eye, text: "The simulated observer records outgoing events and seals the log. A separate bypass path deliberately leaves traffic outside its view." },
-  { title: "Evidence check", Icon: ScanSearch, text: "The checker compares the signed promise, logged messages, tracer registry and available checkpoint. The site displays the saved simulation results." },
-];
-
 export function DeploymentGuide() {
   return (
     <Tabs defaultValue="sandbox">
@@ -76,21 +68,3 @@ export function DeploymentGuide() {
   );
 }
 
-export function SyntheticIntake() {
-  return (
-    <>
-      <ol className="m-0 grid list-none gap-6 p-0 md:grid-cols-4">
-        {intake.map(({ title, Icon, text }, index) => (
-          <li key={title} className="min-w-0 border-t-2 border-primary pt-4">
-            <div className="flex items-center gap-3 text-primary"><Icon aria-hidden="true" /><span className="font-mono">0{index + 1}</span></div>
-            <h3 className="mt-3">{title}</h3>
-            <p className="text-muted-foreground">{text}</p>
-          </li>
-        ))}
-      </ol>
-      <Callout title="Proposed gateway, not a live integration">
-        A tool-call gateway could read structured requests before encryption. A network firewall would record destinations, ports and byte counts as a backstop. Comparing both records could reveal some skipped gateway calls, but only within their coverage. Neither is running in this demo.
-      </Callout>
-    </>
-  );
-}
