@@ -93,9 +93,9 @@ describe("Counts on the supplied scenarios", () => {
     const m = metrics(RESULTS?.runs ?? []);
     expect([m.gapsReportedCannotVerify, m.gapRuns]).toEqual([6, 6]);
   });
-  it("reports 401 of 424 runs with the expected answer", () => {
+  it("reports 411 of 424 appropriate answers, including uncertainty for unreadable evidence", () => {
     const m = metrics(RESULTS?.runs ?? []);
-    expect([m.expectedAnswers, m.totalRuns]).toEqual([401, 424]);
+    expect([m.expectedAnswers, m.totalRuns]).toEqual([411, 424]);
   });
   it("counts all 300 everyday runs as correctly quiet", () => {
     const m = metrics(RESULTS?.runs ?? []);

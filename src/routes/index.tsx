@@ -1,20 +1,19 @@
 // OWNER: P4
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Eye, FileWarning, Play, ScanSearch, ShieldAlert } from "lucide-react";
+import { ArrowRight, Eye, FileWarning, Play, ScanSearch, ShieldAlert, Leaf, Building2 } from "lucide-react";
 import { APP, pageHead } from "@/config/app.config";
-import { RESULTS } from "@/data/results";
 import { Callout, Section } from "@/components/demo/ui";
 import { ClaimCard, VerdictLegend } from "@/components/verdict/verdict";
 import { PitchDemo } from "@/components/pitch/PitchDemo";
-import { PITCH_DURATION, pitchSceneIndex, type PitchSceneId } from "@/lib/pitch";
+import { pitchSceneIndex, type PitchSceneId } from "@/lib/pitch";
 import { Logo } from "@/components/shell/Logo";
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       APP.name,
-      "A 90-second interactive pitch about checking a vendor’s promise against fictional recorded evidence, with the limits in plain sight.",
+      "Check a vendor’s promise against fictional recorded evidence, with the limits in plain sight.",
     ),
   component: Overview,
 });
@@ -77,10 +76,6 @@ function Overview() {
         </svg>
         <div className="pitch-hero-copy">
           <Logo variant="full" className="pitch-hero-logo" />
-          <p className="pitch-hero-eyebrow">
-            <span className="small-ring" />
-            {APP.name.toUpperCase()} · {PITCH_DURATION}-SECOND INTERACTIVE PITCH
-          </p>
           <h1 id="pitch-hero-title">
             Check the promise.
             <br />
@@ -97,7 +92,6 @@ function Overview() {
               </span>
               <span>
                 <strong>Start the pitch</strong>
-                <small>90 seconds · pause or explore anytime</small>
               </span>
               <ArrowRight aria-hidden="true" />
             </button>
@@ -107,20 +101,6 @@ function Overview() {
             <Link to="/how-it-works" className="hero-secondary">
               How it works
             </Link>
-          </div>
-          <div className="pitch-hero-facts" aria-label="Pitch facts">
-            <div>
-              <strong>{RESULTS?.runs.length ?? 0}</strong>
-              <span>fictional scenarios</span>
-            </div>
-            <div>
-              <strong>3</strong>
-              <span>possible answers</span>
-            </div>
-            <div>
-              <strong>90</strong>
-              <span>seconds, presenter paced</span>
-            </div>
           </div>
         </div>
 
@@ -174,6 +154,23 @@ function Overview() {
         A company says it only sends your data to approved places. Today we mostly have to take its
         word for it.
       </Callout>
+
+      <Section eyebrow="PRACTICAL APPLICATIONS" title="Where the promise matters">
+        <div className="application-grid">
+          <div className="application-item">
+            <Leaf aria-hidden="true" />
+            <h3>Sustainable data centres</h3>
+            <p>An organisation could restrict data transfers to a list of data centres independently assessed for energy sourcing and efficiency. The checker could flag observed traffic sent outside that approved list.</p>
+            <p className="application-limit">A destination address alone cannot prove sustainability or that data stays there. Energy evidence, facility checks and ongoing storage monitoring would still be needed; this demo does not provide them.</p>
+          </div>
+          <div className="application-item">
+            <Building2 aria-hidden="true" />
+            <h3>Vendor leaks and altered records</h3>
+            <p>Compare a vendor’s data-handling promise with independently observed transfers. Look for records sent to unapproved places, forbidden content sent to a restricted service, and changes to the signed evidence.</p>
+            <p className="application-limit">The demo checks leaks and modification of witnessed records, not every change to data held by a vendor. Traffic outside the observer and unreadable messages remain limits.</p>
+          </div>
+        </div>
+      </Section>
 
       <Section
         title="One promise. Four revealing moments."

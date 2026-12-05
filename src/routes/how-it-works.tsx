@@ -2,7 +2,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Fingerprint, Eye, BookOpen } from "lucide-react";
 import { pageHead } from "@/config/app.config";
-import { PageHeader, Card, Callout, Section } from "@/components/demo/ui";
+import { PageHeader, Card, Section } from "@/components/demo/ui";
 import { FlowDiagram } from "@/components/demo/FlowDiagram";
 export const Route = createFileRoute("/how-it-works")({
   head: () =>
@@ -53,12 +53,6 @@ function HowItWorks() {
       </Section>
       <Section eyebrow="THE FLOW" title="How the pieces fit">
         <FlowDiagram />
-      </Section>
-      <Section eyebrow="THE ANSWER" title="From evidence to an answer">
-        <Callout title="Then the checker compares">
-          The signed promise is compared with the recorded evidence, giving one of three answers.
-          “Cannot verify” is never treated as a pass.
-        </Callout>
       </Section>
     </>
   );

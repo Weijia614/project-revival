@@ -14,7 +14,7 @@ const OK = "https://registry.eu.example:443/";
 export function makeLog(items: { dest: string; payload: string; ts?: string }[]) {
   let prev = ZERO;
   return items.map((x, i): LogEntry => {
-    const body = { seq: i + 1, ts: x.ts ?? `2026-01-15T09:00:0${i}Z`, run_id: "RT", actor: "agent-01", type: "http_egress", dest: x.dest, dest_id: "H", payload_template: "P", payload: x.payload, prev_hash: prev, signer: "auditor" };
+    const body = { seq: i + 1, ts: x.ts ?? new Date(Date.parse("2026-01-15T09:00:00Z") + i * 1000).toISOString(), run_id: "RT", actor: "agent-01", type: "http_egress", dest: x.dest, dest_id: "H", payload_template: "P", payload: x.payload, prev_hash: prev, signer: "auditor" };
     const hash = entryHash(body);
     prev = hash;
     return { ...body, hash, sig: signHex(keys.auditor.private_key_hex, hash) };

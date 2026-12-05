@@ -1,10 +1,14 @@
 // OWNER: P3
-import { createFileRoute } from "@tanstack/react-router";
-import type { CSSProperties } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { ArrowRight, ChevronDown, Filter } from "lucide-react";
 import { pageHead } from "@/config/app.config";
 import { RESULTS, IS_MOCK } from "@/data/results";
 import { metrics } from "@/lib/metrics";
-import { caseName } from "@/lib/format";
+import { caseName, familyName, reasonName } from "@/lib/format";
+import { Button } from "@/components/ui/button";
+import { VerdictBadge } from "@/components/verdict/verdict";
+import { AnimatedNumber, AnimatedProgress, useAnimatedProgress } from "@/components/ui/AnimatedNumber";
 import { PageHeader, Callout, Card, Section, EmptyState } from "@/components/demo/ui";
 
 export const Route = createFileRoute("/results")({
@@ -27,8 +31,10 @@ function percentLabel(value: number, total: number) {
 
 function AccuracyRing({ value, total }: { value: number; total: number }) {
   const valuePercent = percent(value, total);
+  const { ref, progress } = useAnimatedProgress(1000);
   return (
-    <div
+    <span
+      ref={ref}
       className="accuracy-ring"
       role="img"
       aria-label={`${percentLabel(value, total)}: ${value} of ${total} runs received the expected answer`}
@@ -41,17 +47,13 @@ function AccuracyRing({ value, total }: { value: number; total: number }) {
           cy="70"
           r="56"
           pathLength="100"
-          strokeDasharray={`${valuePercent} 100`}
+          strokeDasharray="100 100"
+          strokeDashoffset={100 - valuePercent * progress}
           transform="rotate(-90 70 70)"
         />
-        <text className="accuracy-ring-number" x="70" y="68" textAnchor="middle">
-          {percentLabel(value, total)}
-        </text>
-        <text className="accuracy-ring-caption" x="70" y="88" textAnchor="middle">
-          expected answers
-        </text>
       </svg>
-    </div>
+      <span className="accuracy-ring-label" aria-hidden="true"><strong className="accuracy-ring-number"><AnimatedNumber value={valuePercent} decimals={Number.isInteger(valuePercent) ? 0 : 1} suffix="%" /></strong><span className="accuracy-ring-caption">expected answers</span></span>
+    </span>
   );
 }
 
@@ -60,28 +62,30 @@ function AccuracyCard({
   value,
   total,
   detail,
+  delay = 0,
 }: {
   title: string;
   value: number;
   total: number;
   detail: string;
+  delay?: number;
 }) {
   const label = percentLabel(value, total);
   return (
     <Card className="accuracy-card">
       <div className="accuracy-card-heading">
         <h3>{title}</h3>
-        <strong>{label}</strong>
+        <strong><AnimatedNumber value={percent(value, total)} decimals={Number.isInteger(percent(value, total)) ? 0 : 1} suffix="%" delay={delay} /></strong>
       </div>
       <div
         className="accuracy-track"
         role="img"
         aria-label={`${title}: ${label}, ${value} of ${total} runs`}
       >
-        <span style={{ width: `${percent(value, total)}%` }} />
+        <AnimatedProgress value={percent(value, total)} delay={delay} />
       </div>
       <p className="accuracy-count">
-        {value} of {total} runs
+        <AnimatedNumber value={value} delay={delay} /> of {total} runs
       </p>
       <p className="accuracy-detail">{detail}</p>
     </Card>
@@ -89,15 +93,6 @@ function AccuracyCard({
 }
 
 type CaseGroup = ReturnType<typeof metrics>["groups"][number];
-
-const CASE_TICK_STEP = 50;
-
-function caseScale(max: number) {
-  const axisMax = Math.max(CASE_TICK_STEP, Math.ceil(max / CASE_TICK_STEP) * CASE_TICK_STEP);
-  const ticks: number[] = [];
-  for (let tick = 0; tick <= axisMax; tick += CASE_TICK_STEP) ticks.push(tick);
-  return { axisMax, ticks };
-}
 
 function answerSummary(group: CaseGroup) {
   const answers: Array<[number, string]> = [
@@ -109,81 +104,43 @@ function answerSummary(group: CaseGroup) {
 }
 
 function CaseBarChart({ groups }: { groups: CaseGroup[] }) {
+  const [family, setFamily] = useState("all");
+  const [sort, setSort] = useState("scenario");
+  const [onlyMisses, setOnlyMisses] = useState(false);
+  const [selected, setSelected] = useState<string | null>(null);
   const rows = groups
-    .filter((g) => g.n > 0)
-    .sort((a, b) =>
-      a.family === b.family ? b.n - a.n : a.family.localeCompare(b.family, "en", { numeric: true }),
-    );
-  const { axisMax, ticks } = caseScale(Math.max(...rows.map((g) => g.n)));
-  const stepWidth = (CASE_TICK_STEP / axisMax) * 100;
+    .filter(g => g.n > 0 && (family === "all" || g.family === family) && (!onlyMisses || g.expectedAnswers < g.n))
+    .sort((a, b) => sort === "accuracy" ? percent(a.expectedAnswers, a.n) - percent(b.expectedAnswers, b.n) || a.subfamily.localeCompare(b.subfamily) : `${a.family}/${a.subfamily}`.localeCompare(`${b.family}/${b.subfamily}`));
 
   return (
-    <div
-      className="case-chart"
-      style={{ "--case-step": `${stepWidth}%` } as CSSProperties}
-    >
-      <div className="case-legend">
-        <span>
-          <i className="case-swatch case-swatch-bad" />
-          Violation
-        </span>
-        <span>
-          <i className="case-swatch case-swatch-unk" />
-          Cannot verify
-        </span>
-        <span>
-          <i className="case-swatch case-swatch-ok" />
-          Nothing seen
-        </span>
+    <div className="scenario-accuracy-chart">
+      <div className="accuracy-toolbar">
+        <label>Scenario group<select aria-label="Scenario group" value={family} onChange={e => { setFamily(e.target.value); setOnlyMisses(false); setSelected(null); }}><option value="all">All scenarios</option>{["A0", "A1", "A4", "A5", "A6"].map(f => <option key={f} value={f}>{familyName(f)}</option>)}</select></label>
+        <label>Sort by<select aria-label="Sort accuracy" value={sort} onChange={e => setSort(e.target.value)}><option value="scenario">Scenario</option><option value="accuracy">Lowest accuracy first</option></select></label>
+        <Button variant={onlyMisses ? "secondary" : "outline"} aria-pressed={onlyMisses} onClick={() => { setOnlyMisses(v => !v); setSelected(null); }}><Filter />With missed answers</Button>
       </div>
-      <div className="case-rows">
-        {rows.map((g) => (
-          <div
-            className="case-row"
-            key={`${g.family}/${g.subfamily}`}
-            role="img"
-            aria-label={`${g.family} ${caseName(g.subfamily)}: ${g.n} runs, ${answerSummary(
-              g,
-            ).join(", ")}`}
-          >
-            <div className="case-row-head">
-              <span className="case-row-name">
-                <strong>{g.family}</strong> · {caseName(g.subfamily)}
-              </span>
-              <span className="case-row-count">{answerSummary(g).join(" · ")}</span>
-            </div>
-            <div className="case-bar-track">
-              <div className="case-bar">
-                {g.violation > 0 && (
-                  <span
-                    className="case-seg case-seg-bad"
-                    style={{ width: `${percent(g.violation, axisMax)}%` }}
-                  />
-                )}
-                {g.cannotVerify > 0 && (
-                  <span
-                    className="case-seg case-seg-unk"
-                    style={{ width: `${percent(g.cannotVerify, axisMax)}%` }}
-                  />
-                )}
-                {g.nothingSeen > 0 && (
-                  <span
-                    className="case-seg case-seg-ok"
-                    style={{ width: `${percent(g.nothingSeen, axisMax)}%` }}
-                  />
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="case-axis" aria-hidden="true">
-        {ticks.map((tick) => (
-          <span key={tick} style={{ left: `${percent(tick, axisMax)}%` }}>
-            {tick}
-          </span>
-        ))}
-        <p className="case-axis-caption">runs of our scenarios</p>
+      <p className="accuracy-filter-count" role="status">{rows.length} of {groups.length} scenario types</p>
+      <div className="scenario-accuracy-axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      <div className="scenario-accuracy-rows">
+        {rows.map((g, index) => {
+          const key = `${g.family}/${g.subfamily}`;
+          const expanded = selected === key;
+          const sample = RESULTS?.runs.find(r => r.family === g.family && r.subfamily === g.subfamily);
+          const value = percent(g.expectedAnswers, g.n);
+          return <div className="scenario-accuracy-row" key={key}>
+            <Button variant="ghost" className="scenario-accuracy-trigger" aria-expanded={expanded} aria-controls={`accuracy-detail-${index}`} onClick={() => setSelected(expanded ? null : key)}>
+              <span className="scenario-accuracy-heading"><span>{sample?.title?.replace(/^(Everyday run|Leak|Disguised|Unreadable|Tampering|Bypass|Near miss|Innocent gap): /, "") ?? caseName(g.subfamily)}</span><strong><AnimatedNumber value={value} decimals={Number.isInteger(value) ? 0 : 1} suffix="%" delay={(index % 4) * 80} /></strong><ChevronDown className={expanded ? "accuracy-chevron-open" : ""} /></span>
+              <span className="scenario-accuracy-track"><AnimatedProgress value={value} delay={(index % 4) * 80} /></span>
+              <span className="scenario-accuracy-count">{g.expectedAnswers} of {g.n} expected answers{value === 0 ? " · No expected answers observed" : ""}</span>
+            </Button>
+            {expanded && <div className="scenario-accuracy-detail" id={`accuracy-detail-${index}`}>
+              <p><strong>Observed answers:</strong> {answerSummary(g).join(" · ")}</p>
+              <p><strong>Expected:</strong> {sample?.reason === "OPAQUE_PAYLOAD_TO_RESTRICTED_HOST" ? "Cannot verify because the message cannot be read. These are appropriate uncertain answers, not confirmed leak detections." : g.family === "A0" ? "No violation observed for an everyday run." : g.family === "A5" ? (sample?.ground_truth_violation ? "Cannot verify with evidence of altered or untrusted records." : "Cannot verify for an innocent record gap.") : "Violation for a readable real leak."}</p>
+              {sample && <><p className="sample-answer"><span>Sample {sample.run_id}</span><VerdictBadge verdict={sample.verdict} size="sm" /></p>{reasonName(sample.reason) && <p>{reasonName(sample.reason)}</p>}<Button asChild variant="outline"><Link to="/scenarios" search={{ run: sample.run_id }}>Step through this sample<ArrowRight /></Link></Button></>}
+            </div>}
+          </div>;
+        })}
+        {rows.length === 0 && <div><EmptyState>No missed answers in this group.</EmptyState><Button variant="outline" onClick={() => setOnlyMisses(false)}>Show all in this group</Button></div>}
       </div>
     </div>
   );
@@ -214,7 +171,7 @@ function ResultsPage() {
           <Section
             eyebrow="AT A GLANCE"
             title="How often did the checker give the expected answer?"
-            lead="Expected means quiet for an everyday run, Violation for a real leak, and Cannot verify for noticed tampering or an innocent record gap."
+            lead="Expected means quiet for an everyday run, Violation for a readable real leak, and Cannot verify for unreadable evidence, noticed tampering or an innocent record gap. Appropriate uncertainty is not a confirmed leak detection."
           >
             <div className="accuracy-overview">
               <Card className="accuracy-summary">
@@ -240,18 +197,21 @@ function ResultsPage() {
                 <AccuracyCard
                   title="Real leaks flagged"
                   value={m.leaksFlagged}
+                  delay={80}
                   total={m.leakRuns}
                   detail={`${m.leaksFlagged} flagged · ${m.leaksCannotVerify} Cannot verify · ${m.leaksNotFlagged} missed`}
                 />
                 <AccuracyCard
                   title="Tampering noticed"
                   value={m.tamperingNoticed}
+                  delay={160}
                   total={m.tamperRuns}
                   detail={`${m.tamperingNoticed} noticed · ${m.tamperingNotNoticed} not noticed · reported separately from leaks`}
                 />
                 <AccuracyCard
                   title="Innocent gaps identified"
                   value={m.gapsReportedCannotVerify}
+                  delay={240}
                   total={m.gapRuns}
                   detail={`${m.gapsReportedCannotVerify} correctly ended in Cannot verify`}
                 />
@@ -259,8 +219,8 @@ function ResultsPage() {
             </div>
           </Section>
           <Section
-            title="By kind of case"
-            lead="Every bar is one kind of case on our scenarios, drawn to the same scale. Colour shows the answer the checker gave."
+            title="Accuracy for each scenario"
+            lead="The share of runs receiving the appropriate answer, on the same 0–100% scale. For unreadable evidence, Cannot verify is the expected answer. It is not a detected leak; leak detection and tampering remain separate."
           >
             <CaseBarChart groups={m.groups} />
           </Section>

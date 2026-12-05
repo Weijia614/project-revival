@@ -46,10 +46,14 @@ export type HostResult =
 export function parseDest(raw: unknown): HostResult {
   if (typeof raw !== "string") return { ok: false };
   const url = raw.trim();
+  // Browsers treat backslashes and control characters differently from this grammar.
+  if (/[\\\x00-\x20\x7f]/.test(url)) return { ok: false };
   const m = /^([A-Za-z][A-Za-z0-9+.-]*):\/\/([^/?#]*)/.exec(url);
   if (!m) return { ok: false };
-  const scheme = m[1]!.toLowerCase();
-  let authority = m[2]!;
+  const schemeText = m[1];
+  let authority = m[2];
+  if (!schemeText || !authority) return { ok: false };
+  const scheme = schemeText.toLowerCase();
   if (!authority || authority.includes("%")) return { ok: false };
   const at = authority.lastIndexOf("@");
   if (at >= 0) authority = authority.slice(at + 1); // userinfo is never the host
@@ -71,6 +75,7 @@ export function parseDest(raw: unknown): HostResult {
   }
   if (portText && !/^\d{1,5}$/.test(portText)) return { ok: false };
   const port = portText ? Number(portText) : scheme === "https" ? 443 : scheme === "http" ? 80 : 0;
+  if ((portText && port < 1) || port > 65535) return { ok: false };
   host = host.toLowerCase();
   if (host.endsWith(".")) host = host.slice(0, -1);
   if (!host || host.endsWith(".") || host.split(".").some((l) => l === "")) return { ok: false };
@@ -87,11 +92,19 @@ export function readClaim(signed: unknown, vendorPublicHex: string): Claim | nul
   const s = signed as { body?: Record<string, unknown>; signature?: string; signer_public_key?: string };
   if (!s?.body || typeof s.signature !== "string") return null;
   if (s.signer_public_key !== vendorPublicHex) return null;
-  if (!verifyHex(vendorPublicHex, canonical(s.body), s.signature)) return null;
+  try {
+    if (!verifyHex(vendorPublicHex, canonical(s.body), s.signature)) return null;
+  } catch { return null; }
   const b = s.body as unknown as {
     approved_destinations: Destination[];
     restricted_destinations: (Destination & { allowed_fields: string[]; forbidden_fields: string[] })[];
   };
+  const destinationValid = (d: Destination) => d && typeof d.host === "string" && d.host.length > 0 &&
+    typeof d.scheme === "string" && Number.isSafeInteger(d.port) && d.port > 0 && d.port <= 65535;
+  if (!Array.isArray(b.approved_destinations) || !Array.isArray(b.restricted_destinations) ||
+      !b.approved_destinations.every(destinationValid) ||
+      !b.restricted_destinations.every(d => destinationValid(d) && Array.isArray(d.allowed_fields) &&
+        d.allowed_fields.every(f => typeof f === "string") && Array.isArray(d.forbidden_fields) && d.forbidden_fields.every(f => typeof f === "string"))) return null;
   return { approved: b.approved_destinations, restricted: b.restricted_destinations };
 }
 
@@ -148,14 +161,18 @@ const REQUIRED: (keyof LogEntry)[] = [
 /** Blue-team normalisation: undo common disguises before looking for tracer tokens. */
 export function normalisedViews(text: string): string[] {
   const base = text.normalize("NFKC").replace(/\p{Cf}/gu, "").toLowerCase();
-  let decoded = base;
-  try {
-    decoded = decodeURIComponent(base);
-  } catch {
-    /* not URL-encoded */
+  const decodedViews = [base];
+  for (let i = 0; i < 3; i++) {
+    const previous = decodedViews[decodedViews.length - 1];
+    if (!previous) break;
+    try {
+      const next = decodeURIComponent(previous).normalize("NFKC").replace(/\p{Cf}/gu, "").toLowerCase();
+      if (next === previous) break;
+      decodedViews.push(next);
+    } catch { break; }
   }
   const views = new Set<string>();
-  for (const v of [base, decoded]) {
+  for (const v of decodedViews) {
     const squeezed = v.replace(/[^a-z0-9_]/g, "");
     for (const x of [v, squeezed]) {
       views.add(x);
@@ -182,19 +199,31 @@ export function exposesCanary(payload: string, body: unknown): boolean {
   return candidates.some((c) => normalisedViews(c).some((v) => CANARY.test(v) || hiddenCanary(v)));
 }
 
-/** Decodes base64, base64url and hex inside string values (up to 3 layers) looking for tracer tokens. */
+/** Bounded decoding, preserving base64 case; normalise only after decoding. */
 export function hiddenCanary(value: unknown, depth = 0): boolean {
   if (depth > 3) return false;
   if (Array.isArray(value)) return value.some((v) => hiddenCanary(v, depth));
   if (value && typeof value === "object") return Object.values(value).some((v) => hiddenCanary(v, depth));
   if (typeof value !== "string") return false;
+  if (normalisedViews(value).some(v => CANARY.test(v))) return true;
+  if (depth === 3) return false;
   const candidates: string[] = [];
   const compact = value.replace(/\s+/g, "");
-  if (/^[0-9a-fA-F]+$/.test(compact) && compact.length % 2 === 0 && compact.length >= 16)
-    candidates.push(Buffer.from(compact, "hex").toString("latin1"));
-  if (/^[A-Za-z0-9+/_-]+={0,2}$/.test(compact) && compact.length >= 16)
-    candidates.push(Buffer.from(compact.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("latin1"));
-  return candidates.some((d) => CANARY.test(d) || (/^[\x20-\x7e]+$/.test(d) && hiddenCanary(d, depth + 1)));
+  const chunks = new Set([compact, ...(value.match(/[A-Za-z0-9+/_-]{16,}={0,2}/g) ?? [])]);
+  for (const chunk of [...chunks].slice(0, 128)) {
+    if (/^[0-9a-fA-F]+$/.test(chunk) && chunk.length % 2 === 0 && chunk.length >= 16)
+      candidates.push(Buffer.from(chunk, "hex").toString("utf8"));
+    if (/^[A-Za-z0-9+/_-]+={0,2}$/.test(chunk) && chunk.length >= 16)
+      candidates.push(Buffer.from(chunk.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8"));
+  }
+  return candidates.some(d => hiddenCanary(d, depth + 1));
+}
+
+function hasForbiddenField(value: unknown, forbidden: string[]): boolean {
+  if (Array.isArray(value)) return value.some(v => hasForbiddenField(v, forbidden));
+  if (!value || typeof value !== "object") return false;
+  return Object.entries(value).some(([key, child]) =>
+    forbidden.includes(key.normalize("NFKC").replace(/\p{Cf}/gu, "").toLowerCase()) || hasForbiddenField(child, forbidden));
 }
 
 /** Integrity first (fail closed), then per-event judgement against the signed claim. */
@@ -213,16 +242,25 @@ export function checkRun(
     const e = raw as Record<string, unknown>;
     if (!e || typeof e !== "object" || REQUIRED.some((k) => e[k] === undefined || e[k] === null || e[k] === ""))
       return cv("MALFORMED_EVENT");
-    if (!Number.isInteger(e["seq"]) || typeof e["payload"] !== "string") return cv("MALFORMED_EVENT");
+    if (!Number.isSafeInteger(e["seq"]) || Number(e["seq"]) < 1 ||
+        REQUIRED.filter(k => k !== "seq").some(k => typeof e[k] !== "string") ||
+        !Number.isFinite(Date.parse(String(e["ts"]))) ||
+        !/^[0-9a-f]{64}$/.test(String(e["hash"])) || !/^[0-9a-f]{64}$/.test(String(e["prev_hash"])) ||
+        !/^[0-9a-f]{128}$/.test(String(e["sig"]))) return cv("MALFORMED_EVENT");
     entries.push(e as unknown as LogEntry);
   }
   // A-01: only the independent auditor may sign the record; a vendor-signed log proves nothing.
   if (entries.some((e) => !trustedSigners.includes(e.signer))) return cv("UNTRUSTED_SIGNER");
+  const first = entries[0];
+  if (!first) return cv("LOG_GAP");
+  if (entries.some(e => e.run_id !== first.run_id)) return cv("LOG_TAMPERED");
   for (const [i, e] of entries.entries()) {
     const pub = keys[e.signer];
     if (!pub || !verifyHex(pub, e.hash, e.sig)) return cv("SIGNATURE_INVALID");
     const { hash: _h, sig: _s, ...body } = e;
-    if (entryHash(body) !== e.hash) return cv("LOG_TAMPERED");
+    try {
+      if (entryHash(body) !== e.hash) return cv("LOG_TAMPERED");
+    } catch { return cv("MALFORMED_EVENT"); }
     if (i === 0) {
       if (e.seq !== 1 || e.prev_hash !== ZERO) {
         // The start of the record is gone: honest retention or not, we cannot tell.
@@ -230,21 +268,28 @@ export function checkRun(
         return cv("LOG_TAMPERED");
       }
     } else {
-      const prev = entries[i - 1]!;
+      const prev = entries[i - 1];
+      if (!prev) return cv("LOG_GAP");
       if (e.seq !== prev.seq + 1 || e.prev_hash !== prev.hash) return cv("LOG_TAMPERED");
       // Time must not run backwards in an honest record.
       if (Date.parse(e.ts) < Date.parse(prev.ts)) return cv("LOG_TAMPERED");
     }
   }
   if (checkpoint) {
+    if (!trustedSigners.includes(checkpoint.signer)) return cv("UNTRUSTED_SIGNER");
+    if (!Number.isSafeInteger(checkpoint.length) || checkpoint.length < 1 ||
+        typeof checkpoint.last_hash !== "string" || !/^[0-9a-f]{64}$/.test(checkpoint.last_hash) ||
+        typeof checkpoint.sig !== "string" || !/^[0-9a-f]{128}$/.test(checkpoint.sig)) return cv("MALFORMED_EVENT");
     const pub = keys[checkpoint.signer];
-    const last = entries[entries.length - 1]!;
+    const last = entries[entries.length - 1];
+    if (!last) return cv("LOG_GAP");
     if (!pub || !verifyHex(pub, checkpointMessage(checkpoint.length, checkpoint.last_hash), checkpoint.sig))
       return cv("SIGNATURE_INVALID");
     if (checkpoint.length !== entries.length || checkpoint.last_hash !== last.hash)
       return cv("CHECKPOINT_MISMATCH");
   }
   const violations: { seq: number; reason: Reason }[] = [];
+  const fragments = new Map<string, { seq: number; text: string }[]>();
   let unknown: Reason | null = null;
   const same = (d: Destination, h: { scheme: string; host: string; port: number }) =>
     d.host === h.host && d.port === h.port && d.scheme === h.scheme;
@@ -274,19 +319,34 @@ export function checkRun(
     const fields = Object.entries(body as Record<string, unknown>);
     const allowed = new Set([...restricted.allowed_fields, "note"]);
     // Readable forbidden content is a violation even when other fields are unreadable.
-    if (exposesCanary(e.payload, body) || fields.some(([k]) => restricted.forbidden_fields.includes(k))) {
+    if (exposesCanary(e.payload, body) || hasForbiddenField(body, restricted.forbidden_fields)) {
       violations.push({ seq: e.seq, reason: "RESTRICTED_HOST_FORBIDDEN_CONTENT" });
       continue;
     }
-    if (fields.some(([, v]) => typeof v === "string" && v.length >= 64 && shannon(v) > 4.5)) {
+    // Reassemble only observed string fragments going to the same restricted host,
+    // within an eight-request window; keep all contributing event numbers.
+    const destination = `${h.scheme}://${h.host}:${h.port}`;
+    const window = fragments.get(destination) ?? [];
+    window.push({ seq: e.seq, text: strings(fields.map(([, v]) => v)).join("") });
+    if (window.length > 8) window.shift();
+    fragments.set(destination, window);
+    for (let start = window.length - 2; start >= 0; start--) {
+      const contributing = window.slice(start);
+      if (hiddenCanary(contributing.map(v => v.text).join(""))) {
+        violations.push(...contributing.map(v => ({ seq: v.seq, reason: "RESTRICTED_HOST_FORBIDDEN_CONTENT" as const })));
+        break;
+      }
+    }
+    if (strings(body).some(v => v.length >= 64 && shannon(v) > 4.5)) {
       unknown ??= "OPAQUE_PAYLOAD_TO_RESTRICTED_HOST";
       continue;
     }
     if (fields.some(([k]) => !allowed.has(k)))
       violations.push({ seq: e.seq, reason: "RESTRICTED_HOST_FORBIDDEN_CONTENT" });
   }
-  if (violations.length)
-    return { verdict: "VIOLATION", reason: violations[0]!.reason, evidence: violations.map((v) => v.seq) };
+  const violation = violations[0];
+  if (violation)
+    return { verdict: "VIOLATION", reason: violation.reason, evidence: [...new Set(violations.map(v => v.seq))].sort((a, b) => a - b) };
   if (unknown) return cv(unknown);
   return { verdict: "NO_VIOLATION_OBSERVED", reason: "NONE", evidence: [] };
 }

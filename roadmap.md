@@ -12,3 +12,20 @@
 - [x] Polish pass: update the logo, navigation, motion and About layout without reversing newer removals
 - [x] Results: remove single-letter prefixes such as a_ and b_ from case names
 - [x] Results: remove the table and show By kind of case as a bar graph
+- [x] Improve leak and tampering checks against additional attacks; rerun the synthetic benchmark
+- [x] About: remove the What this is section duplicated in Overview
+- [x] Results: fix missing coloured bars in By kind of case
+- [x] Overview: remove Claim Checker heading and pitch duration/presenter labels, retaining playback
+- [x] Results: interactive accuracy graph for each scenario type
+- [x] How it works: replace the flow with a visual timeline
+- [x] Uploaded brief: exact supplied logo, wider aligned layout, and accessible one-time number/progress animations
+- [x] Overview: remove 424 fictional scenarios and 3 possible answers counters
+- [x] Header: match the top logo to the supplied full logo
+- [x] Overview: describe practical sustainability and vendor uses with clear limits
+- [x] Reproduce and fix scenario dropdown selection on Results and Scenarios
+- [x] Clarify and apply the requested Cannot verify default without changing confirmed results unintentionally
+- [x] Logo: remove white image background while preserving the supplied artwork
+- [x] Results: count appropriate Cannot verify for unreadable evidence as 10/10 expected answers, without increasing leak detections
+- [x] Header: use the supplied transparent logo with no logo or container background
+- [x] About: remove the logo
+- [x] How it works: remove From evidence to an answer

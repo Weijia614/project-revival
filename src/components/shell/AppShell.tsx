@@ -63,7 +63,6 @@ export function Header() {
       <div className="header-top content-width">
         <Link to="/" className="brand" aria-label="Claim Checker – home">
           <Logo />
-          <span>{APP.name}</span>
         </Link>
         <div className="header-tools">
           <Button

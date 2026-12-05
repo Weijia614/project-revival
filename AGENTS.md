@@ -36,4 +36,7 @@ use the editor.
 - Compute metrics in src/lib/metrics.ts from verdict, family and ground-truth fields, never outcome_class; the latter is display-only.
 - Use local browser storage only for theme and large-text preferences, after hydration; no application services or live data integrations belong in this static demo.
 - Generate src/data/results.json offline with `bun run simulate` (scripts/claim-checker, inputs in data/sample); the checker uses node:crypto and must never be imported by app code, so the static app only reads its output.
+- Leak reassembly is limited to eight observed requests per restricted destination; integrity validation precedes content checks and checkpoints require a trusted auditor, avoiding cross-host evidence and vendor self-attestation.
 - Keep the Scenarios walkthrough's example run chosen by id in src/lib/scenarios.ts (guidedRun); page-level choices about which cases to show there must never change the counts on the Results page.
+- Per-scenario accuracy shares the verdict/ground-truth definition in metrics.ts; chart selections link to a sample run through validated route search, keeping aggregate data unchanged.
+- Use the uploaded logo as a bundled image, and AnimatedNumber/AnimatedProgress for one-time in-view numeric motion with exact accessible final values and reduced-motion support.

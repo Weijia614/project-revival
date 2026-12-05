@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { ASSUMPTIONS } from "@/config/app.config";
 import { RESULTS, DATA_PROBLEMS } from "@/data/results";
 import { cn } from "@/lib/utils";
+import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 export function PageHeader({
   title,
   lead,
@@ -108,7 +109,7 @@ export function StatTile({
 }) {
   return (
     <Card className={cn("stat-tile", `stat-${tone}`)}>
-      <p className="stat-value">{value}</p>
+      <p className="stat-value">{value.split(/(\d+(?:\.\d+)?)/).map((part, index) => /^\d+(?:\.\d+)?$/.test(part) ? <AnimatedNumber key={index} value={Number(part)} decimals={part.includes(".") ? (part.split(".")[1]?.length ?? 0) : 0} /> : part)}</p>
       <h3>{label}</h3>
       <p className="stat-hint">{hint}</p>
     </Card>

@@ -25,6 +25,7 @@ import {
 } from "@/components/verdict/verdict";
 
 export const Route = createFileRoute("/scenarios")({
+  validateSearch: (search: Record<string, unknown>): { run?: string } => typeof search["run"] === "string" ? { run: search["run"] } : {},
   head: () =>
     pageHead(
       "Scenarios",
@@ -214,7 +215,9 @@ function GuidedRun({ run }: { run: Run }) {
 function Scenarios() {
   const runs = RESULTS?.runs ?? [];
   const samples = sampleRuns(runs);
-  const [selectedId, setSelectedId] = useState(GUIDED_RUN_ID);
+  const search = Route.useSearch();
+  const [selectedId, setSelectedId] = useState(search.run ?? GUIDED_RUN_ID);
+  useEffect(() => { if (search.run) setSelectedId(search.run); }, [search.run]);
   const run = samples.find((sample) => sample.run_id === selectedId) ?? guidedRun(samples);
 
   return (

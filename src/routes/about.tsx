@@ -4,8 +4,6 @@ import { CloudOff, Database, FileCheck2, PackageCheck } from "lucide-react";
 import { pageHead, TEAM } from "@/config/app.config";
 import { IS_MOCK } from "@/data/results";
 import { PageHeader, Card, Section, ToConfirm } from "@/components/demo/ui";
-import { Logo } from "@/components/shell/Logo";
-import { VerdictBadge } from "@/components/verdict/verdict";
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
@@ -118,25 +116,12 @@ function About() {
   return (
     <>
       <div className="about-header">
-        <Logo variant="full" className="about-logo" />
         <PageHeader
           title="About"
           lead="Claim Checker is a hackathon prototype. It is not a product."
           eyebrow="THE TEAM & THE DATA"
         />
       </div>
-      <Section eyebrow="THE PROTOTYPE" title="What this is">
-        <Card className="about-intro">
-          <p>A vendor promises that citizen data goes only to approved places.</p>
-          <p>An outside observer records where the data actually goes.</p>
-          <p>The checker gives one of three verdicts and shows what it cannot see.</p>
-          <div className="about-verdicts">
-            <VerdictBadge verdict="NO_VIOLATION_OBSERVED" size="sm" />
-            <VerdictBadge verdict="VIOLATION" size="sm" />
-            <VerdictBadge verdict="CANNOT_VERIFY" size="sm" />
-          </div>
-        </Card>
-      </Section>
       <Section
         eyebrow="FOUR PEOPLE"
         title="Team"
