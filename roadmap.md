@@ -74,7 +74,7 @@
 - [x] Remove Two uses lead on Overview
 - [x] Resend the female voiceover service approval (ElevenLabs enabled)
 - [x] Simplify the Overview interactive storyboard text
-- [ ] Two-minute narrated demo with quiet Clair de lune — approved; rendering with the live interactive demo where suitable, no replacement storyboard needed
-- [ ] Submission demo: 45–60 second narrated screen recording using the interactive pitch, showing how it works and its value for buyers/vendors, with quiet Clair de lune; deadline 5 Dec 2026 16:00 UTC
-- [ ] Submission deck: six separate Google Slides following the uploaded structure, named Team Shutdown_Claim Checker_Track3; recreate in the second Google account with light-blue backgrounds throughout, no red/yellow/brown or navy background panels, the website's fonts and light-blue/navy-text styling, plus the finished demo and prototype
+- [x] Two-minute narrated demo concept — superseded by the final 53.366-second submission cut using the live interactive pitch
+- [x] Submission demo: 53.366-second narrated screen recording using the interactive pitch, showing how it works and its value for buyers/vendors, with quiet Clair de lune
+- [x] Submission deck: six separate Google Slides named Team Shutdown_Claim Checker_Track3 in the second Google account, with light-blue backgrounds and panels, no red/yellow/brown, website typography, the embedded demo and prototype link
 - [ ] Submission extras: collect team photo and process photos from the team; individual feedback/reflections remain separate per participant
