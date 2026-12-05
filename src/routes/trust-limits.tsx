@@ -100,7 +100,7 @@ function TrustLimits() {
         lead="Checking moves trust to the observer. Here is who must be trusted and what this cannot catch."
         eyebrow="THE BOUNDARIES"
       />
-      <Section title="Who must be trusted">
+      <Section eyebrow="THE TRUST" title="Who must be trusted">
         <Callout tone="warn">
           {DECISIONS.find((d) => d.id === "D-01")?.value ?? <ToConfirm />}
         </Callout>
@@ -141,7 +141,7 @@ function TrustLimits() {
           ]}
         />
       </Section>
-      <Section title="Decisions" lead="Items marked TO CONFIRM are still open.">
+      <Section eyebrow="THE DECISIONS" title="Decisions" lead="Items marked TO CONFIRM are still open.">
         <DecisionsTable />
       </Section>
     </>

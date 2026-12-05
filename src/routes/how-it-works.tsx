@@ -49,10 +49,10 @@ function HowItWorks() {
           </p>
         </Card>
       </div>
-      <Section title="How the pieces fit">
+      <Section eyebrow="THE FLOW" title="How the pieces fit">
         <FlowDiagram />
       </Section>
-      <Section title="From evidence to an answer">
+      <Section eyebrow="THE ANSWER" title="From evidence to an answer">
         <Callout title="Then the checker compares">
           The signed promise is compared with the recorded evidence, giving one of three answers.
           “Cannot verify” is never treated as a pass.

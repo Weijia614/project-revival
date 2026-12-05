@@ -30,17 +30,20 @@ export function Card({ children, className = "" }: { children: ReactNode; classN
 export function Section({
   title,
   lead,
+  eyebrow,
   children,
   className = "",
 }: {
   title: string;
   lead?: string;
+  eyebrow?: string;
   children: ReactNode;
   className?: string;
 }) {
   return (
     <section className={cn("page-section", className)}>
       <div className="section-heading">
+        {eyebrow && <p className="section-eyebrow">{eyebrow}</p>}
         <h2>{title}</h2>
         {lead && <p>{lead}</p>}
       </div>

@@ -67,6 +67,12 @@ function Overview() {
   return (
     <>
       <section className="pitch-hero" aria-labelledby="pitch-hero-title">
+        <svg className="hero-rings" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="760" cy="300" r="140" strokeWidth="1.5" />
+          <circle cx="760" cy="300" r="240" strokeWidth="1.2" />
+          <circle cx="760" cy="300" r="350" strokeWidth="1" />
+          <circle cx="160" cy="520" r="220" strokeWidth="1" />
+        </svg>
         <div className="pitch-hero-copy">
           <p className="pitch-hero-eyebrow">
             <span className="small-ring" />
@@ -93,7 +99,10 @@ function Overview() {
               <ArrowRight aria-hidden="true" />
             </button>
             <Link to="/scenarios" className="pitch-text-link">
-              Explore freely <ArrowRight aria-hidden="true" />
+              See the scenarios <ArrowRight aria-hidden="true" />
+            </Link>
+            <Link to="/how-it-works" className="hero-secondary">
+              How it works
             </Link>
           </div>
           <div className="pitch-hero-facts" aria-label="Pitch facts">
@@ -182,7 +191,7 @@ function Overview() {
         </div>
       </Section>
 
-      <Section title="The promise we check">
+      <Section eyebrow="THE PROMISE" title="The promise we check">
         <ClaimCard />
       </Section>
       <Section
@@ -191,7 +200,7 @@ function Overview() {
       >
         <VerdictLegend />
       </Section>
-      <Section title="Keep exploring">
+      <Section eyebrow="NEXT" title="Keep exploring">
         <div className="three-grid">
           <NextLink
             to="/how-it-works"

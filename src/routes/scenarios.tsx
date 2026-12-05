@@ -107,7 +107,7 @@ function RunDetail({ run }: { run: Run }) {
         )}
       </Card>
       {revealed && <BaselineCompare run={run} />}
-      <Section title="Recorded events">
+      <Section eyebrow="THE EVIDENCE" title="Recorded events">
         <EventTimeline
           events={step ? run.events.slice(0, visible) : run.events}
           evidence={run.evidence_event_seqs}
@@ -130,7 +130,7 @@ function Scenarios() {
       />
       <ClaimCard />
       {!run ? (
-        <Section title="Run details">
+        <Section eyebrow="THE RUN" title="Run details">
           <EmptyState>No usable runs are available. Cannot verify.</EmptyState>
         </Section>
       ) : (
