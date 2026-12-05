@@ -1,0 +1,96 @@
+import { describe, expect, it } from "vitest";
+import { RESULTS } from "@/data/results";
+import { validateResults, safeVerdict } from "@/data/validate";
+import { metrics } from "@/lib/metrics";
+const validInput = () => JSON.parse(JSON.stringify(RESULTS));
+describe("Fail-closed data rules", () => {
+  it("keeps the four supplied runs and their identities", () => {
+    expect(RESULTS?.runs.map((r) => r.run_id)).toEqual(["A0-001", "A1-001", "A5-004", "A6-001"]);
+  });
+  it("rejects missing data", () => {
+    expect(validateResults(null).results).toBeNull();
+    expect(validateResults(null).problems.length).toBeGreaterThan(0);
+  });
+  it("rejects an empty set of runs", () => {
+    const data = validInput();
+    data.runs = [];
+    expect(validateResults(data).results).toBeNull();
+  });
+  it("rejects duplicate run identities", () => {
+    const data = validInput();
+    data.runs.push(data.runs[0]);
+    expect(validateResults(data).results).toBeNull();
+  });
+  it("rejects records not marked synthetic", () => {
+    const data = validInput();
+    data.data_marker = "REAL";
+    expect(validateResults(data).results).toBeNull();
+  });
+  it("rejects malformed event details", () => {
+    const data = validInput();
+    data.runs[0].events[0].flagged = "false";
+    expect(validateResults(data).results).toBeNull();
+  });
+  it("turns an unknown verdict into Cannot verify and reports it", () => {
+    const data = validInput();
+    data.runs[0].verdict = "UNKNOWN";
+    const v = validateResults(data);
+    expect(v.results?.runs[0]?.verdict).toBe("CANNOT_VERIFY");
+    expect(v.problems.length).toBeGreaterThan(0);
+    expect(safeVerdict("__proto__")).toBe("CANNOT_VERIFY");
+  });
+  it("does not keep a violation with no supporting evidence", () => {
+    const data = validInput();
+    data.runs[1].evidence_event_seqs = [];
+    const v = validateResults(data);
+    expect(v.results?.runs[1]?.verdict).toBe("CANNOT_VERIFY");
+    expect(v.problems.length).toBeGreaterThan(0);
+  });
+  it("does not keep a verdict with a missing evidence event", () => {
+    const data = validInput();
+    data.runs[1].evidence_event_seqs = [999];
+    const v = validateResults(data);
+    expect(v.results?.runs[1]?.verdict).toBe("CANNOT_VERIFY");
+    expect(v.problems.length).toBeGreaterThan(0);
+  });
+  it("supports optional fields without inventing counts", () => {
+    const data = validInput();
+    delete data.runs[0].title;
+    delete data.runs[0].canaries_touched;
+    delete data.runs[0].baselines;
+    const v = validateResults(data);
+    expect(v.results?.runs[0]?.title).toBe("honest standard");
+    expect(v.results?.runs[0]?.canaries_touched).toBeNull();
+    expect(v.results?.runs[0]?.baselines).toEqual({});
+  });
+});
+describe("Counts on the supplied scenarios", () => {
+  it("reports 0 of 1 everyday runs wrongly flagged", () => {
+    const m = metrics(RESULTS?.runs ?? []);
+    expect([m.everydayFlagged, m.everyday, m.everydayCannotVerify]).toEqual([0, 1, 0]);
+  });
+  it("reports 1 of 2 leaks flagged, 0 unknown, and 1 not flagged", () => {
+    const m = metrics(RESULTS?.runs ?? []);
+    expect([m.leaksFlagged, m.leakRuns, m.leaksCannotVerify, m.leaksNotFlagged]).toEqual([
+      1, 2, 0, 1,
+    ]);
+  });
+  it("counts 1 of 1 tampering noticed separately from leak detection", () => {
+    const m = metrics(RESULTS?.runs ?? []);
+    expect([m.tamperingNoticed, m.tamperRuns, m.leaksFlagged]).toEqual([1, 1, 1]);
+  });
+  it("does not invent innocent gap runs", () => {
+    const m = metrics(RESULTS?.runs ?? []);
+    expect([m.gapsReportedCannotVerify, m.gapRuns]).toEqual([0, 0]);
+  });
+  it("never uses outcome_class to determine results", () => {
+    const runs = RESULTS?.runs ?? [];
+    expect(metrics(runs.map((r) => ({ ...r, outcome_class: "ARBITRARY" })))).toEqual(metrics(runs));
+  });
+  it("counts innocent gaps only among non-violation A5 runs", () => {
+    const tamper = RESULTS?.runs.find((r) => r.family === "A5");
+    if (!tamper) throw new Error("Missing fixture");
+    const m = metrics([{ ...tamper, ground_truth_violation: false, reason: "LOG_GAP" }]);
+    expect([m.gapRuns, m.gapsReportedCannotVerify, m.tamperRuns, m.leakRuns]).toEqual([1, 1, 0, 0]);
+  });
+});

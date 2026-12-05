@@ -1,0 +1,43 @@
+import type { Run } from "@/data/types";
+const count = (runs: Run[], verdict: Run["verdict"]) =>
+  runs.filter((r) => r.verdict === verdict).length;
+export function metrics(runs: Run[]) {
+  const everyday = runs.filter((r) => r.family === "A0");
+  const leakRuns = runs.filter((r) => r.ground_truth_violation && r.family !== "A5");
+  const tamperRuns = runs.filter((r) => r.family === "A5" && r.ground_truth_violation);
+  const gapRuns = runs.filter((r) => r.family === "A5" && !r.ground_truth_violation);
+  const groups = new Map<string, Run[]>();
+  for (const run of runs) {
+    const key = `${run.family}/${run.subfamily}`;
+    const rows = groups.get(key) ?? [];
+    rows.push(run);
+    groups.set(key, rows);
+  }
+  return {
+    everyday: everyday.length,
+    everydayFlagged: count(everyday, "VIOLATION"),
+    everydayCannotVerify: count(everyday, "CANNOT_VERIFY"),
+    leakRuns: leakRuns.length,
+    leaksFlagged: count(leakRuns, "VIOLATION"),
+    leaksCannotVerify: count(leakRuns, "CANNOT_VERIFY"),
+    leaksNotFlagged: count(leakRuns, "NO_VIOLATION_OBSERVED"),
+    tamperRuns: tamperRuns.length,
+    tamperingNoticed: tamperRuns.filter(
+      (r) =>
+        r.verdict === "CANNOT_VERIFY" &&
+        ["LOG_TAMPERED", "CHECKPOINT_MISMATCH", "SIGNATURE_INVALID"].includes(r.reason),
+    ).length,
+    tamperingNotNoticed: count(tamperRuns, "NO_VIOLATION_OBSERVED"),
+    gapRuns: gapRuns.length,
+    gapsReportedCannotVerify: count(gapRuns, "CANNOT_VERIFY"),
+    groups: [...groups.values()].map((rows) => ({
+      family: rows[0]?.family ?? "",
+      subfamily: rows[0]?.subfamily ?? "",
+      n: rows.length,
+      realProblems: rows.filter((r) => r.ground_truth_violation).length,
+      violation: count(rows, "VIOLATION"),
+      cannotVerify: count(rows, "CANNOT_VERIFY"),
+      nothingSeen: count(rows, "NO_VIOLATION_OBSERVED"),
+    })),
+  };
+}

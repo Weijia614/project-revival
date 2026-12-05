@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Claim Checker architecture
+- Keep the target's pinned TanStack and Tailwind v4 setup; source routing and v3 styling conventions are adapted because the Lovable runtime requires this stack.
+- Use six file-based content routes and shared demo/shell/verdict modules; each route retains its page-owner comment so page work stays separate.
+- Load team-owned results only through src/data/results.ts as bundled raw text, then validate unknown input; malformed JSON must produce a visible error rather than a broken build or a clean result.
+- Compute metrics in src/lib/metrics.ts from verdict, family and ground-truth fields, never outcome_class; the latter is display-only.
+- Use local browser storage only for theme and large-text preferences, after hydration; no application services or live data integrations belong in this static demo.

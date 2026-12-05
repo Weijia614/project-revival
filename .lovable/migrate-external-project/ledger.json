@@ -1,0 +1,107 @@
+[
+  {
+    "capability": "code",
+    "source": "uploaded rebuild brief",
+    "outcome": "recreate",
+    "status": "verified",
+    "next_action": "None: six pages and reloads, scenario steps, settings, responsive layouts and 17 tests passed."
+  },
+  {
+    "capability": "schema",
+    "source": "static bundled JSON",
+    "outcome": "not-applicable",
+    "status": "verified",
+    "next_action": "No database exists."
+  },
+  {
+    "capability": "records",
+    "source": "four fictional runs in brief",
+    "outcome": "recreate",
+    "status": "verified",
+    "next_action": "None: six pages and reloads, scenario steps, settings, responsive layouts and 17 tests passed."
+  },
+  {
+    "capability": "auth identities",
+    "source": "no accounts",
+    "outcome": "not-applicable",
+    "status": "verified",
+    "next_action": "None."
+  },
+  {
+    "capability": "authorization",
+    "source": "public static demo",
+    "outcome": "not-applicable",
+    "status": "verified",
+    "next_action": "None."
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "no external media",
+    "outcome": "not-applicable",
+    "status": "verified",
+    "next_action": "Use the supplied inline diagram."
+  },
+  {
+    "capability": "external providers",
+    "source": "explicitly excluded",
+    "outcome": "not-applicable",
+    "status": "verified",
+    "next_action": "None."
+  },
+  {
+    "capability": "public endpoints",
+    "source": "six page paths",
+    "outcome": "recreate",
+    "status": "verified",
+    "next_action": "None: six pages and reloads, scenario steps, settings, responsive layouts and 17 tests passed."
+  },
+  {
+    "capability": "callbacks",
+    "source": "none",
+    "outcome": "not-applicable",
+    "status": "verified",
+    "next_action": "None."
+  },
+  {
+    "capability": "webhooks",
+    "source": "none",
+    "outcome": "not-applicable",
+    "status": "verified",
+    "next_action": "None."
+  },
+  {
+    "capability": "schedules",
+    "source": "none",
+    "outcome": "not-applicable",
+    "status": "verified",
+    "next_action": "None."
+  },
+  {
+    "capability": "secrets",
+    "source": "none",
+    "outcome": "not-applicable",
+    "status": "verified",
+    "next_action": "None."
+  },
+  {
+    "capability": "cutover",
+    "source": "Lovable page system",
+    "outcome": "adapt",
+    "status": "pending",
+    "next_action": "Plain-folder offline/HashRouter distribution is blocked by the required target routing. No static export provided."
+  },
+  {
+    "capability": "verification",
+    "source": "brief acceptance checklist",
+    "outcome": "verify",
+    "status": "verified",
+    "next_action": "None: six pages and reloads, scenario steps, settings, responsive layouts and 17 tests passed."
+  },
+  {
+    "capability": "source wording audit",
+    "source": "required literal baseline codes in exact supplied JSON",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Prohibited-word tokens remain only in supplied baseline data codes, never rendered; changing the supplied schema would require approval."
+  }
+]

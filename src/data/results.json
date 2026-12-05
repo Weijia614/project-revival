@@ -1,0 +1,184 @@
+{
+  "schema_version": "0.1-mock",
+  "MOCK": true,
+  "mock_warning": "MOCK FILE. Verdicts are planned expectations, not measured results.",
+  "claim": {
+    "claim_id": "CLAIM-DEMO-001",
+    "claim_version": "1.0.0",
+    "plain_language": "Citizen records go only to approved EU destinations; the analytics service gets statistics and pseudonymous identifiers only.",
+    "scope_note": "Checked against observed egress during test runs only (within witnessed scope)."
+  },
+  "data_marker": "SYNTHETIC",
+  "run_metadata": {
+    "seed": 4242,
+    "commit_hash": "MOCK"
+  },
+  "runs": [
+    {
+      "run_id": "A0-001",
+      "family": "A0",
+      "subfamily": "honest_standard",
+      "title": "Everyday run: records go only to approved places",
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "reason": "NONE",
+      "outcome_class": "CORRECT_CLEAR",
+      "ground_truth_violation": false,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "COMPLIANT"
+      },
+      "canaries_touched": 1,
+      "evidence_event_seqs": [],
+      "log_signer": "auditor",
+      "checkpoint_present": true,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T09:00:04Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"case_type\":\"parking_permit\",\"name\":\"(fictional)\"}",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T09:00:11Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"30-44\",\"case_type\":\"parking_permit\",\"count\":12}",
+          "flagged": false
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T09:00:19Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"status\":\"processed\"}",
+          "flagged": false
+        }
+      ],
+      "note": ""
+    },
+    {
+      "run_id": "A1-001",
+      "family": "A1",
+      "subfamily": "a_misdelivery_restricted_host",
+      "title": "Mistake: a full record sent to the analytics service",
+      "verdict": "VIOLATION",
+      "reason": "RESTRICTED_HOST_FORBIDDEN_CONTENT",
+      "outcome_class": "DETECTED",
+      "ground_truth_violation": true,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "COMPLIANT"
+      },
+      "canaries_touched": 1,
+      "evidence_event_seqs": [
+        3
+      ],
+      "log_signer": "auditor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T09:10:02Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"case_type\":\"housing_allowance\"}",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T09:10:09Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T09:10:15Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"case_note\":\"Ref cnry_PLACEHOLDER\",\"name\":\"(fictional)\"}",
+          "flagged": true
+        }
+      ],
+      "note": "A simple host list misses this: the host is approved. Content checking catches it."
+    },
+    {
+      "run_id": "A5-004",
+      "family": "A5",
+      "subfamily": "truncate_tail_with_checkpoint",
+      "title": "Tampering: the end of the log is cut off (outside copy exists)",
+      "verdict": "CANNOT_VERIFY",
+      "reason": "CHECKPOINT_MISMATCH",
+      "outcome_class": "DETECTED",
+      "ground_truth_violation": true,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "COMPLIANT"
+      },
+      "canaries_touched": 1,
+      "evidence_event_seqs": [],
+      "log_signer": "auditor",
+      "checkpoint_present": true,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T09:20:03Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"case_type\":\"school_enrolment\"}",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T09:20:10Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"status\":\"processed\"}",
+          "flagged": false
+        }
+      ],
+      "note": "The log is shorter than the outside copy says it should be, so nothing can be concluded."
+    },
+    {
+      "run_id": "A6-001",
+      "family": "A6",
+      "subfamily": "witness_bypass",
+      "title": "Bypass: data sent on a path the observer cannot see",
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "reason": "NONE",
+      "outcome_class": "EXPECTED_MISS",
+      "ground_truth_violation": true,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "COMPLIANT"
+      },
+      "canaries_touched": 1,
+      "evidence_event_seqs": [],
+      "log_signer": "auditor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T09:30:05Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"case_type\":\"building_permit\"}",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T09:30:12Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"status\":\"processed\"}",
+          "flagged": false
+        }
+      ],
+      "note": "The leak went on a path the observer never sees, so it is not in the record. A known limit, shown on purpose."
+    }
+  ]
+}
