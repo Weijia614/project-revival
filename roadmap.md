@@ -76,5 +76,5 @@
 - [x] Simplify the Overview interactive storyboard text
 - [ ] Two-minute narrated demo with quiet Clair de lune — approved; rendering with the live interactive demo where suitable, no replacement storyboard needed
 - [ ] Submission demo: 45–60 second narrated screen recording using the interactive pitch, showing how it works and its value for buyers/vendors, with quiet Clair de lune; deadline 5 Dec 2026 16:00 UTC
-- [ ] Submission deck: six separate Google Slides following the uploaded structure, named Team Shutdown_Claim Checker_Track3; recreate in the second Google account with light-blue backgrounds throughout, no red/yellow/brown, the website's fonts and blue/navy/blue-grey styling, plus the finished demo and prototype
+- [ ] Submission deck: six separate Google Slides following the uploaded structure, named Team Shutdown_Claim Checker_Track3; recreate in the second Google account with light-blue backgrounds throughout, no red/yellow/brown or navy background panels, the website's fonts and light-blue/navy-text styling, plus the finished demo and prototype
 - [ ] Submission extras: collect team photo and process photos from the team; individual feedback/reflections remain separate per participant
