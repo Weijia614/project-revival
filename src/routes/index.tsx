@@ -67,6 +67,7 @@ function Overview() {
   return (
     <>
       <section className="pitch-hero" aria-labelledby="pitch-hero-title">
+        <span className="hero-word" aria-hidden="true">CHECK</span>
         <svg className="hero-rings" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
           <circle cx="760" cy="300" r="140" strokeWidth="1.5" />
           <circle cx="760" cy="300" r="240" strokeWidth="1.2" />

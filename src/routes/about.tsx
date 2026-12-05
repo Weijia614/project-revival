@@ -1,7 +1,7 @@
 // OWNER: P4
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead, TEAM } from "@/config/app.config";
-import { RESULTS, IS_MOCK } from "@/data/results";
+import { IS_MOCK } from "@/data/results";
 import { PageHeader, Card, Section, DecisionsTable, ToConfirm } from "@/components/demo/ui";
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -57,24 +57,6 @@ function About() {
               : "Each run was simulated from the sample data and judged by the checker; the answers shown are its output on those simulated runs."}
           </p>
           <p>No live services are called. The demo reads its bundled data, not a live feed.</p>
-          <dl>
-            <div>
-              <dt>Data marker</dt>
-              <dd>SYNTHETIC</dd>
-            </div>
-            <div>
-              <dt>Schema</dt>
-              <dd>{RESULTS?.schema_version ?? <ToConfirm />}</dd>
-            </div>
-            <div>
-              <dt>Seed</dt>
-              <dd>{RESULTS?.run_metadata.seed ?? <ToConfirm />}</dd>
-            </div>
-            <div>
-              <dt>Build</dt>
-              <dd>{RESULTS?.run_metadata.commit_hash ?? <ToConfirm />}</dd>
-            </div>
-          </dl>
         </Card>
       </div>
       <Section
