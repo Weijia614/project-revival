@@ -1,7 +1,7 @@
 // OWNER: P4
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronDown, Eye, FileWarning, Play, ScanSearch, ShieldAlert, Leaf, Building2 } from "lucide-react";
+import { ArrowRight, Eye, FileWarning, Play, ScanSearch, ShieldAlert, Leaf, Building2 } from "lucide-react";
 import { APP, pageHead } from "@/config/app.config";
 import { Section } from "@/components/demo/ui";
 import { ClaimCard, VerdictLegend } from "@/components/verdict/verdict";
@@ -149,10 +149,6 @@ function Overview() {
           </div>
         </button>
         </div>
-        <a className="hero-scroll-hint" href="#promise">
-          <ChevronDown aria-hidden="true" />
-          <span>Scroll</span>
-        </a>
       </section>
 
       <Section id="promise" eyebrow="THE PROMISE" title="The promise we check">

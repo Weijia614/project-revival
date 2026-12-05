@@ -55,5 +55,7 @@
 - [x] Scenarios: delete the "Why it matters" line in the "What this shows" step
 - [x] How it works: combine "Trace, observe and seal the record" with "How the pieces fit"
 - [x] How it works: remove the disadvantages from the deployment proposal chart
+- [x] Overview: remove the Scroll hint from the hero
+- [x] How it works: remove the "Keep the evidence separate" section
 - [x] Overview: move "The promise we check" before Practical applications
 - [ ] Scenarios crash ("This page could not be shown"): not reproducible in the current build — needs the user's console error or the exact scenario and browser state
