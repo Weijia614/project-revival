@@ -6,7 +6,7 @@ import { pageHead, VERDICTS } from "@/config/app.config";
 import { RESULTS } from "@/data/results";
 import type { Run } from "@/data/types";
 import { familyName, reasonName } from "@/lib/format";
-import { sampleRuns, scenarioShortTitle, scenarioTitle } from "@/lib/scenarios";
+import { sampleRuns, scenarioTitle } from "@/lib/scenarios";
 import { PageHeader, Card, Callout, EmptyState, ToConfirm, Section } from "@/components/demo/ui";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,8 +15,6 @@ import {
   BaselineCompare,
   EventTimeline,
 } from "@/components/verdict/verdict";
-// The quiet group is picked from a dropdown: one example per everyday scenario.
-const EVERYDAY_FAMILY = "A0";
 
 export const Route = createFileRoute("/scenarios")({
   head: () =>
@@ -142,53 +140,27 @@ function Scenarios() {
           <nav className="run-list" aria-label="Choose a kind of case">
             {families.map((family) => {
               const samples = runs.filter((sample) => sample.family === family);
-              const first = samples[0];
-              const everydayPick =
-                family === EVERYDAY_FAMILY && first
-                  ? samples.find((sample) => sample.run_id === run.run_id) ?? first
-                  : undefined;
               return (
                 <div className="run-group" key={family}>
                   <h2>{familyName(family)}</h2>
-                  {everydayPick ? (
-                    <div className="run-select-label">
-                      <label className="run-select-field" htmlFor="everyday-run">
-                        <span className="eyebrow">One example per everyday scenario</span>
-                        <select
-                          id="everyday-run"
-                          className="run-select"
-                          value={everydayPick.run_id}
-                          onChange={(event) => setSelected(event.target.value)}
-                        >
-                          {samples.map((sample) => (
-                            <option key={sample.run_id} value={sample.run_id}>
-                              {scenarioShortTitle(sample)}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                      <p className="run-select-note">{scenarioTitle(everydayPick)}</p>
-                    </div>
-                  ) : (
-                    samples.map((sample) => {
-                      return (
-                        <Button
-                          variant="ghost"
-                          className="run-button"
-                          key={sample.run_id}
-                          aria-current={run.run_id === sample.run_id ? "true" : undefined}
-                          onClick={() => setSelected(sample.run_id)}
-                        >
-                          <span className="run-dot" aria-hidden="true">
-                            {VERDICTS[sample.verdict].symbol}
-                          </span>
-                          <span>
-                            {scenarioTitle(sample)}
-                          </span>
-                        </Button>
-                      );
-                    })
-                  )}
+                  {samples.map((sample) => {
+                    return (
+                      <Button
+                        variant="ghost"
+                        className="run-button"
+                        key={sample.run_id}
+                        aria-current={run.run_id === sample.run_id ? "true" : undefined}
+                        onClick={() => setSelected(sample.run_id)}
+                      >
+                        <span className="run-dot" aria-hidden="true">
+                          {VERDICTS[sample.verdict].symbol}
+                        </span>
+                        <span>
+                          {scenarioTitle(sample)}
+                        </span>
+                      </Button>
+                    );
+                  })}
                 </div>
               );
             })}

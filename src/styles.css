@@ -809,29 +809,6 @@ td p + p {
   font-size: 0.6rem;
   margin-top: 0.4rem;
 }
-.run-select-label {
-  display: grid;
-  gap: 0.6rem;
-}
-.run-select-label .eyebrow {
-  font-size: 0.68rem;
-  color: var(--eyebrow);
-}
-.run-select {
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 0.6rem;
-  background: var(--card);
-  color: var(--foreground);
-  padding: 0.6rem 0.75rem;
-  font: inherit;
-  font-size: 0.8rem;
-}
-.run-select-note {
-  font-size: 0.75rem;
-  color: var(--muted-foreground);
-  overflow-wrap: anywhere;
-}
 .run-detail > .demo-card {
   padding: 1.75rem;
 }
@@ -1244,9 +1221,6 @@ td p + p {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
-  }
-  .run-group:has(.run-select-label) {
-    grid-column: 1 / -1;
   }
   .run-group + .run-group {
     margin-top: 0;
