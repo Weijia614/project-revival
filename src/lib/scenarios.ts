@@ -4,6 +4,8 @@ import type { Run } from "@/data/types";
 // baseline, and the Results page already reports how all of them went
 // (user request, Dec 2026).
 const EVERYDAY_FAMILY = "A0";
+// Families left out of the scenario browser at the team's request.
+const HIDDEN_FAMILIES = new Set([EVERYDAY_FAMILY, "A1", "A4"]);
 
 // Wrong-place cases must stay distinct even when they share a subfamily.
 export function scenarioDestination(run: Run): string | undefined {
@@ -28,7 +30,7 @@ export function scenarioTitle(run: Run): string {
 export function sampleRuns(runs: readonly Run[]): Run[] {
   const seen = new Set<string>();
   return runs.filter((run) => {
-    if (run.family === EVERYDAY_FAMILY) return false;
+    if (HIDDEN_FAMILIES.has(run.family)) return false;
     const key = scenarioKey(run);
     if (seen.has(key)) return false;
     seen.add(key);

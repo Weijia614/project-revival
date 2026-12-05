@@ -92,7 +92,7 @@ function RunDetail({ run }: { run: Run }) {
               <Button
                 variant="outline"
                 onClick={() => setRevealed(true)}
-                disabled={!last || revealed}
+                disabled={revealed}
               >
                 <Eye />
                 Show the verdict

@@ -8,7 +8,7 @@ describe("Scenario samples", () => {
   it("shows exactly one original sample run for each shown scenario", () => {
     const runs = RESULTS?.runs ?? [];
     expect(runs).toHaveLength(424);
-    const shown = runs.filter((run) => run.family !== EVERYDAY_FAMILY);
+    const shown = runs.filter((run) => ["A5", "A6"].includes(run.family));
     const samples = sampleRuns(runs);
     const keys = new Set(shown.map(scenarioKey));
     expect(samples).toHaveLength(keys.size);
@@ -19,21 +19,15 @@ describe("Scenario samples", () => {
     }
     expect(runs).toHaveLength(424);
   });
-  it("leaves the everyday runs out of the scenario browser", () => {
+  it("leaves everyday, wrong-place and disguised runs out of the scenario browser", () => {
     const samples = sampleRuns(RESULTS?.runs ?? []);
     expect(samples.some((run) => run.family === EVERYDAY_FAMILY)).toBe(false);
     expect(new Set(samples.map((run) => run.family))).toEqual(
-      new Set(["A1", "A4", "A5", "A6"]),
+      new Set(["A5", "A6"]),
     );
   });
-  it("includes one sample for every observed wrong-place destination without duplicates", () => {
-    const runs = RESULTS?.runs ?? [];
-    const wrongPlace = runs.filter((run) => run.family === "A1");
-    const destinations = new Set(wrongPlace.map(scenarioDestination));
-    expect(destinations.size).toBe(23);
-    expect(destinations.has(undefined)).toBe(false);
-    const samples = sampleRuns(runs).filter((run) => run.family === "A1");
-    expect(samples).toHaveLength(23);
-    expect(new Set(samples.map(scenarioDestination))).toEqual(destinations);
+  it("keeps wrong-place destinations available for samples elsewhere", () => {
+    const wrongPlace = (RESULTS?.runs ?? []).filter((run) => run.family === "A1");
+    expect(new Set(wrongPlace.map(scenarioDestination)).size).toBe(23);
   });
 });
