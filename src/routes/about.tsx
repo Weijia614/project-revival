@@ -1,8 +1,11 @@
 // OWNER: P4
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { CloudOff, Database, FileCheck2, PackageCheck } from "lucide-react";
 import { pageHead, TEAM } from "@/config/app.config";
 import { IS_MOCK } from "@/data/results";
 import { PageHeader, Card, Section, ToConfirm } from "@/components/demo/ui";
+import { Logo } from "@/components/shell/Logo";
+import { VerdictBadge } from "@/components/verdict/verdict";
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
@@ -114,37 +117,69 @@ function SampleExample({ example }: { example: DataExample | undefined }) {
 function About() {
   return (
     <>
-      <PageHeader
-        title="About"
-        lead="Claim Checker is a hackathon prototype. It is not a product."
-        eyebrow="THE TEAM & THE DATA"
-      />
-      <div className="about-grid">
-        <Card>
-          <h2>Team</h2>
-          <p className="team-note">
-            Four people: two technical, one managerial &amp; legal, one design &amp; UI.
-          </p>
-          <ul className="team-list">
-            {TEAM.map((person) => (
-              <li key={person.role}>
-                {person.name ?? <ToConfirm>name</ToConfirm>}
-                <p>{person.role}</p>
-              </li>
-            ))}
-          </ul>
-        </Card>
-        <Card className="about-data">
-          <h2>Data in this demo</h2>
-          <p>
-            Every resident, host and log is fictional.{" "}
-            {IS_MOCK
-              ? "The verdicts in the mock file are planned expectations, not measured results."
-              : "Each run was simulated from the sample data and judged by the checker; the answers shown are its output on those simulated runs."}
-          </p>
-          <p>No live services are called. The demo reads its bundled data, not a live feed.</p>
-        </Card>
+      <div className="about-header">
+        <Logo variant="full" className="about-logo" />
+        <PageHeader
+          title="About"
+          lead="Claim Checker is a hackathon prototype. It is not a product."
+          eyebrow="THE TEAM & THE DATA"
+        />
       </div>
+      <Section eyebrow="THE PROTOTYPE" title="What this is">
+        <Card className="about-intro">
+          <p>A vendor promises that citizen data goes only to approved places.</p>
+          <p>An outside observer records where the data actually goes.</p>
+          <p>The checker gives one of three verdicts and shows what it cannot see.</p>
+          <div className="about-verdicts">
+            <VerdictBadge verdict="NO_VIOLATION_OBSERVED" size="sm" />
+            <VerdictBadge verdict="VIOLATION" size="sm" />
+            <VerdictBadge verdict="CANNOT_VERIFY" size="sm" />
+          </div>
+        </Card>
+      </Section>
+      <Section
+        eyebrow="FOUR PEOPLE"
+        title="Team"
+        lead="Two technical, one managerial & legal, one design & UI."
+      >
+        <div className="team-grid">
+          {TEAM.map((person, index) => (
+            <Card key={person.role} className="team-card">
+              <span className="team-role-number">P{index + 1}</span>
+              <div className="team-person-name">{person.name ?? <ToConfirm>name</ToConfirm>}</div>
+              <p>{person.role}</p>
+            </Card>
+          ))}
+        </div>
+      </Section>
+      <Section eyebrow="THE DATA" title="Data in this demo">
+        <div className="about-facts">
+          <Card className="about-fact">
+            <Database aria-hidden="true" />
+            <h3>All fictional</h3>
+            <p>Every resident, host and log.</p>
+          </Card>
+          <Card className="about-fact">
+            <FileCheck2 aria-hidden="true" />
+            <h3>Validated input</h3>
+            <p>Unreadable data fails closed.</p>
+          </Card>
+          <Card className="about-fact">
+            <CloudOff aria-hidden="true" />
+            <h3>No live services</h3>
+            <p>Nothing is called at runtime.</p>
+          </Card>
+          <Card className="about-fact">
+            <PackageCheck aria-hidden="true" />
+            <h3>Bundled data</h3>
+            <p>
+              {IS_MOCK
+                ? "The mock file contains planned expectations."
+                : "The page reads the saved simulation output."}
+            </p>
+          </Card>
+        </div>
+      </Section>
       <Section
         eyebrow="THE DATA, TYPE BY TYPE"
         title="What each kind of data is"

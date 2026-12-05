@@ -6,8 +6,8 @@ import { pageHead } from "@/config/app.config";
 import { RESULTS } from "@/data/results";
 import type { Run } from "@/data/types";
 import { ScenarioDiagram } from "@/components/scenarios/ScenarioDiagram";
-import { reasonName } from "@/lib/format";
-import { guidedRun } from "@/lib/scenarios";
+import { familyName, reasonName } from "@/lib/format";
+import { GUIDED_RUN_ID, guidedRun, sampleRuns } from "@/lib/scenarios";
 import {
   PageHeader,
   Card,
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/scenarios")({
   head: () =>
     pageHead(
       "Scenarios",
-      "Walk through one recorded run step by step: the promise, the events, the checker's answer, and what each approach would say.",
+      "Choose one example of each scenario type, then walk through the promise, events, checker's answer, and comparison step by step.",
     ),
   component: Scenarios,
 });
@@ -56,6 +56,8 @@ const STEPS = [
     caption: "The point of the example, and where the limits are.",
   },
 ] as const;
+
+const FAMILY_ORDER = ["A0", "A1", "A4", "A5", "A6"];
 
 function GuidedRun({ run }: { run: Run }) {
   const [step, setStep] = useState(0);
@@ -113,10 +115,11 @@ function GuidedRun({ run }: { run: Run }) {
         </ol>
       </nav>
 
-      <Card className="guided-body" >
+      <Card className="guided-body">
         <p className="eyebrow">
           <span className="mono">{run.run_id}</span>
         </p>
+        <p className="guided-run-title">{run.title}</p>
         <h2>{current.title}</h2>
         <p className="run-note">{current.caption}</p>
 
@@ -209,12 +212,16 @@ function GuidedRun({ run }: { run: Run }) {
 }
 
 function Scenarios() {
-  const run = guidedRun(RESULTS?.runs ?? []);
+  const runs = RESULTS?.runs ?? [];
+  const samples = sampleRuns(runs);
+  const [selectedId, setSelectedId] = useState(GUIDED_RUN_ID);
+  const run = samples.find((sample) => sample.run_id === selectedId) ?? guidedRun(samples);
+
   return (
     <>
       <PageHeader
         title="Scenarios"
-        lead="One recorded run, walked through step by step — the promise, the events, the answer and what each approach would say."
+        lead="Choose one example of each scenario type, then walk through the promise, the events, the answer and what each approach would say."
         eyebrow="THE EVIDENCE"
       />
       {!run ? (
@@ -225,7 +232,34 @@ function Scenarios() {
           </EmptyState>
         </Section>
       ) : (
-        <GuidedRun key={run.run_id} run={run} />
+        <>
+          <div className="scenario-picker">
+            <label htmlFor="scenario-select">Choose a scenario</label>
+            <select
+              id="scenario-select"
+              value={run.run_id}
+              onChange={(event) => setSelectedId(event.target.value)}
+            >
+              {FAMILY_ORDER.map((family) => {
+                const familyRuns = samples.filter((sample) => sample.family === family);
+                return familyRuns.length ? (
+                  <optgroup key={family} label={familyName(family)}>
+                    {familyRuns.map((sample) => (
+                      <option key={sample.run_id} value={sample.run_id}>
+                        {sample.run_id} — {sample.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                ) : null;
+              })}
+            </select>
+            <p>
+              {samples.length} scenario types · one sample run each · all {runs.length} runs remain
+              on <Link to="/results">Results</Link>
+            </p>
+          </div>
+          <GuidedRun key={run.run_id} run={run} />
+        </>
       )}
     </>
   );

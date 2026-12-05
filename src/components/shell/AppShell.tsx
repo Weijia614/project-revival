@@ -5,27 +5,9 @@ import { Button } from "@/components/ui/button";
 import { APP, BANNER, NAV } from "@/config/app.config";
 import { RESULTS, IS_MOCK } from "@/data/results";
 import { DataProblems } from "@/components/demo/ui";
-export function Logo() {
-  return (
-    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      {/* Two C-shaped eyes, each with its iris filled in on the left. */}
-      <path
-        d="M17.3 26.14A7.5 7.5 0 1 1 17.3 13.86"
-        stroke="currentColor"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M33.3 26.14A7.5 7.5 0 1 1 33.3 13.86"
-        stroke="currentColor"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-      <circle cx="10.2" cy="20" r="3" fill="currentColor" />
-      <circle cx="26.2" cy="20" r="3" fill="currentColor" />
-    </svg>
-  );
-}
+import { Logo } from "@/components/shell/Logo";
+import { useReveal } from "@/hooks/useReveal";
+
 export function Header() {
   const [dark, setDark] = useState(false);
   const [large, setLarge] = useState(false);
@@ -79,7 +61,7 @@ export function Header() {
   return (
     <header className="app-header">
       <div className="header-top content-width">
-        <Link to="/" className="brand" aria-label="Claim Checker home">
+        <Link to="/" className="brand" aria-label="Claim Checker – home">
           <Logo />
           <span>{APP.name}</span>
         </Link>
@@ -187,6 +169,8 @@ class PageErrorBoundary extends Component<{ children: ReactNode }, BoundaryState
 }
 export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
+  const mainRef = useRef<HTMLElement>(null);
+  useReveal(mainRef, pathname);
   return (
     <>
       <a href="#content" className="skip-link">
@@ -194,9 +178,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       <Header />
       <Banners />
-      <main id="content" tabIndex={-1} className="content-width main-content">
+      <main ref={mainRef} id="content" tabIndex={-1} className="content-width main-content">
         <DataProblems />
-        <PageErrorBoundary key={pathname}>{children}</PageErrorBoundary>
+        <PageErrorBoundary key={pathname}>
+          <div key={pathname} className="route-frame">
+            {children}
+          </div>
+        </PageErrorBoundary>
       </main>
       <Footer />
     </>

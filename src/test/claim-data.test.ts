@@ -93,6 +93,14 @@ describe("Counts on the supplied scenarios", () => {
     const m = metrics(RESULTS?.runs ?? []);
     expect([m.gapsReportedCannotVerify, m.gapRuns]).toEqual([6, 6]);
   });
+  it("reports 401 of 424 runs with the expected answer", () => {
+    const m = metrics(RESULTS?.runs ?? []);
+    expect([m.expectedAnswers, m.totalRuns]).toEqual([401, 424]);
+  });
+  it("counts all 300 everyday runs as correctly quiet", () => {
+    const m = metrics(RESULTS?.runs ?? []);
+    expect([m.everydayQuiet, m.everyday]).toEqual([300, 300]);
+  });
   it("never uses outcome_class to determine results", () => {
     const runs = RESULTS?.runs ?? [];
     expect(metrics(runs.map((r) => ({ ...r, outcome_class: "ARBITRARY" })))).toEqual(metrics(runs));

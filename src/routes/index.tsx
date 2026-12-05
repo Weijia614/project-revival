@@ -8,6 +8,7 @@ import { Callout, Section } from "@/components/demo/ui";
 import { ClaimCard, VerdictLegend } from "@/components/verdict/verdict";
 import { PitchDemo } from "@/components/pitch/PitchDemo";
 import { PITCH_DURATION, pitchSceneIndex, type PitchSceneId } from "@/lib/pitch";
+import { Logo } from "@/components/shell/Logo";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -75,6 +76,7 @@ function Overview() {
           <circle cx="160" cy="520" r="220" strokeWidth="1" />
         </svg>
         <div className="pitch-hero-copy">
+          <Logo variant="full" className="pitch-hero-logo" />
           <p className="pitch-hero-eyebrow">
             <span className="small-ring" />
             {APP.name.toUpperCase()} · {PITCH_DURATION}-SECOND INTERACTIVE PITCH

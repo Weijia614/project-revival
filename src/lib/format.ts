@@ -32,6 +32,7 @@ const reasons: Record<string, string> = {
   NONE: "",
 };
 export const familyName = (code: string) => families[code] ?? code;
+export const caseName = (code: string) => code.replace(/^[a-z]_/, "").replaceAll("_", " ");
 export const templateName = (code: string) => templates[code] ?? code;
 export const reasonName = (code: string) => reasons[code] ?? code;
 export const timeOf = (ts: string) => ts.slice(11, 19);

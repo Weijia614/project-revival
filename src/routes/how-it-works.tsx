@@ -20,8 +20,9 @@ function HowItWorks() {
         lead="A promise is only the start. We compare it with what an outside observer actually sees."
         eyebrow="THE APPROACH"
       />
-      <div className="three-grid">
-        <Card className="step-card">
+      <Section eyebrow="THE THREE PIECES" title="Trace, observe and seal the record">
+        <div className="three-grid">
+          <Card className="step-card">
           <span className="step-number">01 / MARK THE RECORDS</span>
           <Fingerprint aria-hidden="true" />
           <h2>1. Tracer records</h2>
@@ -47,8 +48,9 @@ function HowItWorks() {
             Like a numbered ledger: tearing out a page leaves a visible gap. An outside copy helps
             show whether the end of the record has been cut off.
           </p>
-        </Card>
-      </div>
+          </Card>
+        </div>
+      </Section>
       <Section eyebrow="THE FLOW" title="How the pieces fit">
         <FlowDiagram />
       </Section>

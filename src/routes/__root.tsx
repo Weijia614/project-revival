@@ -15,6 +15,9 @@ import { AppShell } from "@/components/shell/AppShell";
 import { Button } from "@/components/ui/button";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+const FAVICON =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%230b5cad' d='M6 52a26 26 0 0 1 52 0Z'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M12 52a20 20 0 0 1 40 0'/%3E%3Cpath d='M17 52a15 15 0 0 1 30 0'/%3E%3Cpath d='M22 52a10 10 0 0 1 20 0'/%3E%3Cpath d='M27 52a5 5 0 0 1 10 0'/%3E%3C/g%3E%3C/svg%3E";
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -102,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/svg+xml", href: FAVICON },
     ],
   }),
   shellComponent: RootShell,

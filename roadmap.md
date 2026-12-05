@@ -5,3 +5,9 @@
 - [x] Scenarios: everyday runs section as a dropdown, one example per scenario
 - [x] Scenarios: one guided walkthrough instead of a list of cases
 - [x] Overview: remove the Keep exploring section
+- [x] Scenarios: add one sample run for every distinct scenario type
+- [x] Results: present accuracy through clear graphs
+- [x] How it works: combine Trace records with the following two sections
+- [x] Trust & limits: remove the Bypass attempts section
+- [x] Polish pass: update the logo, navigation, motion and About layout without reversing newer removals
+- [x] Results: remove single-letter prefixes such as a_ and b_ from case names

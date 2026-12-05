@@ -11,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Logo } from "@/components/shell/AppShell";
+import { Logo } from "@/components/shell/Logo";
 import { RESULTS, IS_MOCK } from "@/data/results";
 import { PitchScene } from "./PitchScene";
 import {

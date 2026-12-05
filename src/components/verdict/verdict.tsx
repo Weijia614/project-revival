@@ -5,6 +5,7 @@ import type { Run, Event } from "@/data/types";
 import { baselineName, baselineText, templateName, timeOf } from "@/lib/format";
 import { Card, EmptyState } from "@/components/demo/ui";
 import { cn } from "@/lib/utils";
+import { Disclosure } from "@/components/ui/Disclosure";
 export function VerdictBadge({
   verdict,
   size = "md",
@@ -87,7 +88,9 @@ export function EventTimeline({ events, evidence = [] }: { events: Event[]; evid
                 <span aria-hidden="true">↗ </span>
                 <span className="mono">{event.dest}</span>
               </p>
-              <pre>{event.payload_preview}</pre>
+              <Disclosure title="Payload preview" defaultOpen={flagged}>
+                <pre>{event.payload_preview}</pre>
+              </Disclosure>
             </div>
           </li>
         );
