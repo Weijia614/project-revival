@@ -2,7 +2,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Route as RouteIcon, Binary, Scissors, FilePenLine, Eye, FlaskConical } from "lucide-react";
 import { pageHead, ASSUMPTIONS } from "@/config/app.config";
-import { PageHeader, Callout, Section, Card, ToConfirm } from "@/components/demo/ui";
+import { PageHeader, Section, Card, ToConfirm } from "@/components/demo/ui";
 import { Disclosure } from "@/components/ui/Disclosure";
 
 export const Route = createFileRoute("/trust-limits")({
@@ -56,9 +56,9 @@ function TrustLimits() {
         eyebrow="THE BOUNDARIES"
       />
       <Section eyebrow="THE TRUST" title="Who must be trusted">
-        <Callout tone="warn">
+        <p>
           {ASSUMPTIONS.find((a) => a.id === "A-01")?.text ?? <ToConfirm />}
-        </Callout>
+        </p>
       </Section>
       <Section title="What this cannot catch" lead="These cases are planned misses. We show them on purpose.">
         <div className="limit-grid">
