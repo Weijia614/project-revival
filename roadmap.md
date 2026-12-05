@@ -75,6 +75,6 @@
 - [x] Resend the female voiceover service approval (ElevenLabs enabled)
 - [x] Simplify the Overview interactive storyboard text
 - [ ] Two-minute narrated demo with quiet Clair de lune — approved; rendering with the live interactive demo where suitable, no replacement storyboard needed
-- [ ] Submission demo: 30–45 second narrated screen recording using the interactive pitch, with quiet Clair de lune; deadline 5 Dec 2026 16:00 UTC
-- [ ] Submission deck: six separate Google Slides following the uploaded structure, named Team Shutdown_Claim Checker_Track3; recreate in the second Google account and embed/link the finished demo and prototype
+- [ ] Submission demo: narrated screen recording up to 60 seconds using the interactive pitch, with quiet Clair de lune; deadline 5 Dec 2026 16:00 UTC
+- [ ] Submission deck: six separate Google Slides following the uploaded structure, named Team Shutdown_Claim Checker_Track3; recreate in the second Google account with the website's exact colours/fonts and embed/link the finished demo and prototype
 - [ ] Submission extras: collect team photo and process photos from the team; individual feedback/reflections remain separate per participant
