@@ -6,7 +6,7 @@ import { pageHead, VERDICTS } from "@/config/app.config";
 import { RESULTS } from "@/data/results";
 import type { Run } from "@/data/types";
 import { familyName, reasonName } from "@/lib/format";
-import { sampleRuns } from "@/lib/scenarios";
+import { sampleRuns, scenarioTitle } from "@/lib/scenarios";
 import { PageHeader, Card, Callout, EmptyState, ToConfirm, Section } from "@/components/demo/ui";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/scenarios")({
   head: () =>
     pageHead(
       "Scenarios",
-      "Explore one sample run for each scenario, compare the approaches, and step through the recorded evidence.",
+       "Explore sample runs for each scenario and destination-specific violation, compare approaches, and step through the recorded evidence.",
     ),
   component: Scenarios,
 });
@@ -46,7 +46,7 @@ function RunDetail({ run }: { run: Run }) {
           <span aria-hidden="true">/</span>
           {familyName(run.family)}
         </p>
-        <h2>{run.title}</h2>
+        <h2>{scenarioTitle(run)}</h2>
         {revealed ? (
           <VerdictBadge verdict={run.verdict} size="lg" />
         ) : (
@@ -155,7 +155,7 @@ function Scenarios() {
                           {VERDICTS[sample.verdict].symbol}
                         </span>
                         <span>
-                          {sample.title}
+                          {scenarioTitle(sample)}
                         </span>
                       </Button>
                     );

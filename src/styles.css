@@ -798,6 +798,10 @@ td p + p {
   margin-top: 0.1rem;
   font-size: 0.95rem;
 }
+.run-button > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .run-button small {
   display: block;
   color: var(--muted-foreground);
@@ -810,6 +814,7 @@ td p + p {
 }
 .run-detail h2 {
   margin: 0.6rem 0 1.4rem;
+  overflow-wrap: anywhere;
   font-size: 1.4rem;
   line-height: 1.5;
 }
