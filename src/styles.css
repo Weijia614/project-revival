@@ -1338,12 +1338,21 @@ h1, h2 { letter-spacing: -0.02em; }
 .run-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; font-size: 0.9rem; color: var(--muted-foreground); }
 .run-picker select { border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--foreground); padding: 0.45rem 1rem; font: inherit; }
 
-.data-catalogue { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.data-catalogue { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
 .data-item h3 { font-size: 1.1rem; font-weight: 700; margin: 0.25rem 0 0.5rem; }
 .data-item p { margin: 0 0 0.5rem; }
 .data-item-meta { font-size: 0.85rem; color: var(--muted-foreground); }
 .data-item-id { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--brand-soft); color: var(--foreground); font-weight: 700; margin-right: 0.35rem; }
 .data-item-detail { font-size: 0.9rem; color: var(--muted-foreground); }
+.data-item { min-width: 0; overflow-wrap: anywhere; }
+.data-example { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.data-example .data-example-label { color: var(--primary); font-size: 0.8rem; font-weight: 700; }
+.data-example .data-example-source { color: var(--muted-foreground); font-size: 0.8rem; }
+.data-example dl { margin: 0.85rem 0; }
+.data-example dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+.data-example dt { color: var(--muted-foreground); }
+.data-example dd { margin: 0; color: var(--foreground); overflow-wrap: anywhere; }
+.data-example .data-example-note { font-size: 0.85rem; color: var(--muted-foreground); margin-bottom: 0; }
 
 /* Light-blue refresh */
 body { background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px); background-size: 48px 48px; background-attachment: fixed; }
