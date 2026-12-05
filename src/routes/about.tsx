@@ -1,15 +1,13 @@
 // OWNER: P4
 import { createFileRoute } from "@tanstack/react-router";
-import { CloudOff, Database, FileCheck2, PackageCheck } from "lucide-react";
 import { pageHead, TEAM } from "@/config/app.config";
-import { IS_MOCK } from "@/data/results";
 import { PageHeader, Card, Section, ToConfirm } from "@/components/demo/ui";
 
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
       "About",
-      "Meet the Claim Checker team and the fictional data behind this hackathon prototype.",
+      "Meet the four-person Claim Checker team across technical, managerial, legal and design roles.",
     ),
   component: About,
 });
@@ -20,7 +18,7 @@ function About() {
       <div className="about-header">
         <PageHeader
           title="About"
-          eyebrow="THE TEAM & THE DATA"
+          eyebrow="THE TEAM"
         />
       </div>
       <Section
@@ -36,34 +34,6 @@ function About() {
               <p>{person.role}</p>
             </Card>
           ))}
-        </div>
-      </Section>
-      <Section eyebrow="THE DATA" title="Data in this demo">
-        <div className="about-facts">
-          <Card className="about-fact">
-            <Database aria-hidden="true" />
-            <h3>All fictional</h3>
-            <p>Every resident, host and log.</p>
-          </Card>
-          <Card className="about-fact">
-            <FileCheck2 aria-hidden="true" />
-            <h3>Validated input</h3>
-            <p>Unreadable data fails closed.</p>
-          </Card>
-          <Card className="about-fact">
-            <CloudOff aria-hidden="true" />
-            <h3>No live services</h3>
-            <p>Nothing is called at runtime.</p>
-          </Card>
-          <Card className="about-fact">
-            <PackageCheck aria-hidden="true" />
-            <h3>Bundled data</h3>
-            <p>
-              {IS_MOCK
-                ? "The mock file contains planned expectations."
-                : "The page reads the saved simulation output."}
-            </p>
-          </Card>
         </div>
       </Section>
     </>
