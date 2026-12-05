@@ -5,7 +5,7 @@ export function useReveal(ref: RefObject<HTMLElement | null>, routeKey: string) 
     const root = ref.current;
     if (!root) return;
     const elements = Array.from(
-      root.querySelectorAll<HTMLElement>(".page-section, .demo-card, .chart-row"),
+      root.querySelectorAll<HTMLElement>(".page-section, .demo-card, .case-row"),
     );
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       elements.forEach((element) => element.classList.add("reveal-visible"));

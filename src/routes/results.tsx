@@ -1,10 +1,11 @@
 // OWNER: P3
 import { createFileRoute } from "@tanstack/react-router";
+import type { CSSProperties } from "react";
 import { pageHead } from "@/config/app.config";
 import { RESULTS, IS_MOCK } from "@/data/results";
 import { metrics } from "@/lib/metrics";
-import { caseName, familyName } from "@/lib/format";
-import { PageHeader, Callout, Card, Section, DataTable, EmptyState } from "@/components/demo/ui";
+import { caseName } from "@/lib/format";
+import { PageHeader, Callout, Card, Section, EmptyState } from "@/components/demo/ui";
 
 export const Route = createFileRoute("/results")({
   head: () =>
@@ -87,6 +88,107 @@ function AccuracyCard({
   );
 }
 
+type CaseGroup = ReturnType<typeof metrics>["groups"][number];
+
+const CASE_TICK_STEP = 50;
+
+function caseScale(max: number) {
+  const axisMax = Math.max(CASE_TICK_STEP, Math.ceil(max / CASE_TICK_STEP) * CASE_TICK_STEP);
+  const ticks: number[] = [];
+  for (let tick = 0; tick <= axisMax; tick += CASE_TICK_STEP) ticks.push(tick);
+  return { axisMax, ticks };
+}
+
+function answerSummary(group: CaseGroup) {
+  const answers: Array<[number, string]> = [
+    [group.violation, "violation"],
+    [group.cannotVerify, "cannot verify"],
+    [group.nothingSeen, "nothing seen"],
+  ];
+  return answers.filter(([count]) => count > 0).map(([count, label]) => `${count} ${label}`);
+}
+
+function CaseBarChart({ groups }: { groups: CaseGroup[] }) {
+  const rows = groups
+    .filter((g) => g.n > 0)
+    .sort((a, b) =>
+      a.family === b.family ? b.n - a.n : a.family.localeCompare(b.family, "en", { numeric: true }),
+    );
+  const { axisMax, ticks } = caseScale(Math.max(...rows.map((g) => g.n)));
+  const stepWidth = (CASE_TICK_STEP / axisMax) * 100;
+
+  return (
+    <div
+      className="case-chart"
+      style={{ "--case-step": `${stepWidth}%` } as CSSProperties}
+    >
+      <div className="case-legend">
+        <span>
+          <i className="case-swatch case-swatch-bad" />
+          Violation
+        </span>
+        <span>
+          <i className="case-swatch case-swatch-unk" />
+          Cannot verify
+        </span>
+        <span>
+          <i className="case-swatch case-swatch-ok" />
+          Nothing seen
+        </span>
+      </div>
+      <div className="case-rows">
+        {rows.map((g) => (
+          <div
+            className="case-row"
+            key={`${g.family}/${g.subfamily}`}
+            role="img"
+            aria-label={`${g.family} ${caseName(g.subfamily)}: ${g.n} runs, ${answerSummary(
+              g,
+            ).join(", ")}`}
+          >
+            <div className="case-row-head">
+              <span className="case-row-name">
+                <strong>{g.family}</strong> · {caseName(g.subfamily)}
+              </span>
+              <span className="case-row-count">{answerSummary(g).join(" · ")}</span>
+            </div>
+            <div className="case-bar-track">
+              <div className="case-bar">
+                {g.violation > 0 && (
+                  <span
+                    className="case-seg case-seg-bad"
+                    style={{ width: `${percent(g.violation, axisMax)}%` }}
+                  />
+                )}
+                {g.cannotVerify > 0 && (
+                  <span
+                    className="case-seg case-seg-unk"
+                    style={{ width: `${percent(g.cannotVerify, axisMax)}%` }}
+                  />
+                )}
+                {g.nothingSeen > 0 && (
+                  <span
+                    className="case-seg case-seg-ok"
+                    style={{ width: `${percent(g.nothingSeen, axisMax)}%` }}
+                  />
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="case-axis" aria-hidden="true">
+        {ticks.map((tick) => (
+          <span key={tick} style={{ left: `${percent(tick, axisMax)}%` }}>
+            {tick}
+          </span>
+        ))}
+        <p className="case-axis-caption">runs of our scenarios</p>
+      </div>
+    </div>
+  );
+}
+
 function ResultsPage() {
   const m = RESULTS ? metrics(RESULTS.runs) : null;
   const hint = IS_MOCK ? "Planned on our scenarios." : "Observed on our scenarios.";
@@ -158,85 +260,9 @@ function ResultsPage() {
           </Section>
           <Section
             title="By kind of case"
-            lead="Each row is one kind of case on our scenarios. Symbols and patterns distinguish the answers."
+            lead="Every bar is one kind of case on our scenarios, drawn to the same scale. Colour shows the answer the checker gave."
           >
-            <div className="chart-legend">
-              <span>✕ Violation</span>
-              <span>? Cannot verify</span>
-              <span>◎ Nothing seen</span>
-            </div>
-            <div className="results-chart">
-              {m.groups
-                .filter((g) => g.n > 0)
-                .map((g) => (
-                  <div
-                    className="chart-row"
-                    key={`${g.family}/${g.subfamily}`}
-                    role="img"
-                    aria-label={`${g.family} ${caseName(g.subfamily)}: ${g.violation} violation, ${g.cannotVerify} cannot verify, ${g.nothingSeen} nothing seen, of ${g.n} runs`}
-                  >
-                    <span className="chart-row-label">
-                      {g.family} · {caseName(g.subfamily)}
-                    </span>
-                    <div className="chart-bar">
-                      {g.violation > 0 && (
-                        <span className="chart-segment chart-violation" style={{ flex: g.violation }}>
-                          ✕ {g.violation}
-                        </span>
-                      )}
-                      {g.cannotVerify > 0 && (
-                        <span className="chart-segment chart-unknown" style={{ flex: g.cannotVerify }}>
-                          ? {g.cannotVerify}
-                        </span>
-                      )}
-                      {g.nothingSeen > 0 && (
-                        <span className="chart-segment chart-clear" style={{ flex: g.nothingSeen }}>
-                          ◎ {g.nothingSeen}
-                        </span>
-                      )}
-                    </div>
-                    <span className="chart-total">of {g.n} runs</span>
-                  </div>
-                ))}
-            </div>
-            <DataTable
-              caption="Verdict counts by family and case on our scenarios"
-              rows={m.groups}
-              rowKey={(g) => `${g.family}/${g.subfamily}`}
-              columns={[
-                {
-                  key: "family",
-                  label: "Group",
-                  render: (g) => (
-                    <>
-                      <strong>{g.family}</strong>
-                      <p className="table-note">{familyName(g.family)}</p>
-                    </>
-                  ),
-                },
-                { key: "case", label: "Case", render: (g) => caseName(g.subfamily) },
-                { key: "n", label: "Runs", numeric: true, render: (g) => g.n },
-                {
-                  key: "real",
-                  label: "Real problems",
-                  numeric: true,
-                  render: (g) => g.realProblems,
-                },
-                { key: "violation", label: "Violation", numeric: true, render: (g) => g.violation },
-                {
-                  key: "unknown",
-                  label: "Cannot verify",
-                  numeric: true,
-                  render: (g) => g.cannotVerify,
-                },
-                {
-                  key: "clear",
-                  label: "Nothing seen",
-                  numeric: true,
-                  render: (g) => g.nothingSeen,
-                },
-              ]}
-            />
+            <CaseBarChart groups={m.groups} />
           </Section>
         </>
       )}

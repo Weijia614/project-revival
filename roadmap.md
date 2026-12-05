@@ -11,3 +11,4 @@
 - [x] Trust & limits: remove the Bypass attempts section
 - [x] Polish pass: update the logo, navigation, motion and About layout without reversing newer removals
 - [x] Results: remove single-letter prefixes such as a_ and b_ from case names
+- [x] Results: remove the table and show By kind of case as a bar graph
