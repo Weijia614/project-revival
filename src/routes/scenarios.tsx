@@ -1,7 +1,7 @@
 // OWNER: P1
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Play, ChevronRight, RotateCcw, Eye } from "lucide-react";
+import { Play, ChevronLeft, ChevronRight, RotateCcw, Eye } from "lucide-react";
 import { pageHead, VERDICTS } from "@/config/app.config";
 import { RESULTS } from "@/data/results";
 import type { Run } from "@/data/types";
@@ -123,6 +123,11 @@ function Scenarios() {
   const [selected, setSelected] = useState(runs[0]?.run_id ?? "");
   const run = runs.find((r) => r.run_id === selected);
   const families = [...new Set(runs.map((r) => r.family))];
+  const index = runs.findIndex((r) => r.run_id === selected);
+  function go(delta: number) {
+    const next = runs[index + delta];
+    if (next) setSelected(next.run_id);
+  }
   return (
     <>
       <PageHeader
@@ -166,6 +171,19 @@ function Scenarios() {
             })}
           </nav>
           <div>
+            <div className="sample-stepper" role="group" aria-label="Step through sample runs">
+              <Button variant="outline" onClick={() => go(-1)} disabled={index <= 0}>
+                <ChevronLeft />
+                Previous sample
+              </Button>
+              <span className="run-meta" role="status">
+                Sample {index + 1} of {runs.length}
+              </span>
+              <Button variant="outline" onClick={() => go(1)} disabled={index >= runs.length - 1}>
+                Next sample
+                <ChevronRight />
+              </Button>
+            </div>
             <RunDetail key={run.run_id} run={run} />
           </div>
         </div>
