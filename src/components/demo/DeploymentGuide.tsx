@@ -44,33 +44,24 @@ const options = [
 export function DeploymentGuide() {
   return (
     <div className="deployment-chart">
-      <p className="deployment-lead">Four ways to run the same check. Each is a separate option, not a sequence.</p>
-      <ol className="deployment-stages">
-        {options.map((option, index) => (
-          <li className="deployment-stage" key={option.id}>
-            <span className="deployment-stage-num mono" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <h3>
-              <option.Icon aria-hidden="true" />
-              <span>{option.label}</span>
-            </h3>
-            <p className="deployment-where">
-              <strong>Agent</strong>
-              {option.agent}
-            </p>
-            <p className="deployment-where">
-              <strong>Witness</strong>
-              {option.witness}
-            </p>
-            <p className="deployment-plus">{option.strength}</p>
-            <p className="deployment-status">{option.status}</p>
-          </li>
+      <div className="deployment-grid" role="table" aria-label="Where the agent and witness would run">
+        <div className="deployment-grid-row deployment-grid-head" role="row">
+          <span role="columnheader">Option</span>
+          <span role="columnheader">Agent</span>
+          <span role="columnheader">Witness</span>
+          <span role="columnheader">Status</span>
+        </div>
+        {options.map((option) => (
+          <div className="deployment-grid-row" role="row" key={option.id}>
+            <strong role="cell"><option.Icon aria-hidden="true" />{option.label}</strong>
+            <span role="cell" data-label="Agent">{option.agent}</span>
+            <span role="cell" data-label="Witness">{option.witness}</span>
+            <span role="cell" data-label="Status" className="deployment-grid-status">{option.status}</span>
+          </div>
         ))}
-      </ol>
+      </div>
       <p className="deployment-note">
-        All four are proposals for a future build. This demo runs the agent and the witness in the
-        browser only — no gateway, firewall or evidence store is connected.
+        All four are separate proposals, not steps. This demo runs only in the browser.
       </p>
     </div>
   );
