@@ -24,7 +24,7 @@ function About() {
       <div className="page-section">
         <div className="team-grid">
           {TEAM.map((person, index) => (
-            <Card key={person.role} className="team-card">
+            <Card key={`team-${index}`} className="team-card">
               <span className="team-role-number">P{index + 1}</span>
               <div className="team-person-name">{person.name ?? <ToConfirm>name</ToConfirm>}</div>
               <p>{person.role}</p>

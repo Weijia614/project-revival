@@ -29,8 +29,8 @@ export const BANNER = {
   mock: "MOCK DATA – the verdicts shown are planned expectations, not measured results.",
 };
 export const TEAM = [
-  { name: null, role: "Technical – witness, verifier and the checker" },
-  { name: null, role: "Technical – simulation, scenarios and results" },
+  { name: null, role: "Technical" },
+  { name: null, role: "Technical" },
   { name: null, role: "Managerial & legal – the promise, assumptions and limits" },
   { name: null, role: "Design & UI – shell, overview and story" },
 ];
