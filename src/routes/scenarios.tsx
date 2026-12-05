@@ -1,5 +1,5 @@
 // OWNER: P1
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Play, ChevronLeft, ChevronRight, RotateCcw, Eye } from "lucide-react";
 import { pageHead, VERDICTS } from "@/config/app.config";
@@ -29,6 +29,12 @@ function RunDetail({ run }: { run: Run }) {
   const [visible, setVisible] = useState(1);
   const [revealed, setRevealed] = useState(true);
   const last = visible >= run.events.length;
+  const timelineRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!step) return;
+    const items = timelineRef.current?.querySelectorAll("li");
+    items?.[items.length - 1]?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [step, visible]);
   function start() {
     setStep(true);
     setVisible(1);
@@ -110,10 +116,12 @@ function RunDetail({ run }: { run: Run }) {
       </Card>
       {revealed && <BaselineCompare run={run} />}
       <Section eyebrow="THE EVIDENCE" title="Recorded events">
+        <div ref={timelineRef}>
         <EventTimeline
           events={step ? run.events.slice(0, visible) : run.events}
           evidence={run.evidence_event_seqs}
         />
+        </div>
       </Section>
     </div>
   );
