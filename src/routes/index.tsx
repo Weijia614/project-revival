@@ -110,9 +110,9 @@ function Overview() {
           aria-label="Open the pitch at the approach chapter"
         >
           <div className="pitch-storyboard-top">
-            <span>INTERACTIVE STORYBOARD</span>
+            <span>THE STORY</span>
             <span className="pitch-storyboard-status">
-              <i /> READY TO PLAY
+              <i /> READY
             </span>
           </div>
           <div className="pitch-network" aria-hidden="true">
@@ -120,18 +120,18 @@ function Overview() {
             <div className="pitch-network-node pitch-node-vendor">
               <span>01</span>
               <strong>Promise</strong>
-              <small>Signed claim</small>
+              <small>Sign</small>
             </div>
             <div className="pitch-network-node pitch-node-witness">
               <span>02</span>
               <strong>Witness</strong>
-              <small>Observed events</small>
+              <small>Watch</small>
               <i className="pitch-observer-ring" />
             </div>
             <div className="pitch-network-node pitch-node-verdict">
               <span>03</span>
-              <strong>Verdict</strong>
-              <small>Evidence compared</small>
+              <strong>Answer</strong>
+              <small>Check</small>
             </div>
             <span className="pitch-network-line pitch-line-one">
               <i />
@@ -139,12 +139,11 @@ function Overview() {
             <span className="pitch-network-line pitch-line-two">
               <i />
             </span>
-            <div className="pitch-network-caption">PROMISE → EVIDENCE → ANSWER</div>
           </div>
           <div className="pitch-storyboard-bottom">
-            <span>8 guided chapters</span>
+            <span>8 chapters</span>
             <span>
-              <Play /> Play from the approach
+              <Play /> Play
             </span>
           </div>
         </button>

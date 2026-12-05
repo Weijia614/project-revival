@@ -72,3 +72,6 @@
 - [x] Logo: use the supplied white transparent logo only in dark mode
 - [x] Remove claim id/version from promise card
 - [x] Remove Two uses lead on Overview
+- [x] Resend the female voiceover service approval (ElevenLabs enabled)
+- [x] Simplify the Overview interactive storyboard text
+- [ ] Two-minute narrated demo with quiet Clair de lune — waiting for storyboard approval
