@@ -186,6 +186,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         </PageErrorBoundary>
       </main>
       <Footer />
+      <span className="corner-logo" aria-hidden="true">
+        <Logo />
+      </span>
     </>
   );
 }
