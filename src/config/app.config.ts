@@ -29,10 +29,10 @@ export const BANNER = {
   mock: "MOCK DATA – the verdicts shown are planned expectations, not measured results.",
 };
 export const TEAM = [
-  { name: null, role: "P1 – Witness, agents, scenarios page" },
-  { name: null, role: "P2 – Verifier, trust & limits page" },
-  { name: null, role: "P3 – Experiments, results page" },
-  { name: null, role: "P4 – Shell, overview, story" },
+  { name: null, role: "Technical – witness, verifier and the checker" },
+  { name: null, role: "Technical – simulation, scenarios and results" },
+  { name: null, role: "Managerial & legal – the promise, assumptions and limits" },
+  { name: null, role: "Design & UI – shell, overview and story" },
 ];
 export interface Assumption {
   id: string;

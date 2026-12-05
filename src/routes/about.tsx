@@ -39,6 +39,9 @@ function About() {
       <div className="about-grid">
         <Card>
           <h2>Team</h2>
+          <p className="team-note">
+            Four people: two technical, one managerial &amp; legal, one design &amp; UI.
+          </p>
           <ul className="team-list">
             {TEAM.map((person) => (
               <li key={person.role}>

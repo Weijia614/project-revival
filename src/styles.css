@@ -1039,6 +1039,11 @@ td p + p {
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
 }
+.team-note {
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+  margin-top: 0.6rem;
+}
 .team-list {
   padding: 0;
   list-style: none;
