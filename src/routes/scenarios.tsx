@@ -6,7 +6,7 @@ import { pageHead, VERDICTS } from "@/config/app.config";
 import { RESULTS } from "@/data/results";
 import type { Run } from "@/data/types";
 import { familyName, reasonName } from "@/lib/format";
-import { sampleRuns, scenarioRuns } from "@/lib/scenarios";
+import { sampleRuns } from "@/lib/scenarios";
 import { PageHeader, Card, Callout, EmptyState, ToConfirm, Section } from "@/components/demo/ui";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,24 +19,15 @@ export const Route = createFileRoute("/scenarios")({
   head: () =>
     pageHead(
       "Scenarios",
-      "Explore one sample run for each scenario, switch to the other runs in it, compare the approaches, and step through the recorded evidence.",
+      "Explore one sample run for each scenario, compare the approaches, and step through the recorded evidence.",
     ),
   component: Scenarios,
 });
-function RunDetail({
-  run,
-  siblings,
-  onSelect,
-}: {
-  run: Run;
-  siblings: Run[];
-  onSelect: (runId: string) => void;
-}) {
+function RunDetail({ run }: { run: Run }) {
   const [step, setStep] = useState(false);
   const [visible, setVisible] = useState(1);
   const [revealed, setRevealed] = useState(true);
   const last = visible >= run.events.length;
-  const position = siblings.findIndex((s) => s.run_id === run.run_id) + 1;
   function start() {
     setStep(true);
     setVisible(1);
@@ -70,23 +61,6 @@ function RunDetail({
         <p className="run-meta">
           Tracer records touched in this run: {run.canaries_touched ?? <ToConfirm />}
         </p>
-        {siblings.length > 1 && (
-          <div className="run-picker">
-            <label htmlFor="sibling-run">Other runs in this scenario</label>
-            <select
-              id="sibling-run"
-              value={run.run_id}
-              onChange={(event) => onSelect(event.target.value)}
-            >
-              {siblings.map((sibling, index) => (
-                <option key={sibling.run_id} value={sibling.run_id}>
-                  {index + 1}. {sibling.run_id} — {VERDICTS[sibling.verdict].short}
-                </option>
-              ))}
-            </select>
-            <span className="mono">Run {position} of {siblings.length}</span>
-          </div>
-        )}
         {revealed && run.outcome_class === "EXPECTED_MISS" && (
           <Callout tone="warn">
             A known limit, planned in advance: this kind of case is expected to slip past the
@@ -144,12 +118,9 @@ function RunDetail({
   );
 }
 function Scenarios() {
-  const allRuns = RESULTS?.runs ?? [];
-  const runs = sampleRuns(allRuns);
+  const runs = sampleRuns(RESULTS?.runs ?? []);
   const [selected, setSelected] = useState(runs[0]?.run_id ?? "");
-  const run = allRuns.find((r) => r.run_id === selected) ?? runs[0];
-  const siblings = run ? scenarioRuns(allRuns, run.family, run.subfamily) : [];
-  const activeKey = run ? JSON.stringify([run.family, run.subfamily]) : "";
+  const run = runs.find((r) => r.run_id === selected);
   const families = [...new Set(runs.map((r) => r.family))];
   return (
     <>
@@ -177,11 +148,7 @@ function Scenarios() {
                         variant="ghost"
                         className="run-button"
                         key={sample.run_id}
-                        aria-current={
-                          JSON.stringify([sample.family, sample.subfamily]) === activeKey
-                            ? "true"
-                            : undefined
-                        }
+                        aria-current={run.run_id === sample.run_id ? "true" : undefined}
                         onClick={() => setSelected(sample.run_id)}
                       >
                         <span className="run-dot" aria-hidden="true">
@@ -197,7 +164,7 @@ function Scenarios() {
             ))}
           </nav>
           <div>
-            <RunDetail key={run.run_id} run={run} siblings={siblings} onSelect={setSelected} />
+            <RunDetail key={run.run_id} run={run} />
           </div>
         </div>
       )}
