@@ -37,7 +37,7 @@ const limits = [
   },
   {
     title: "The observer sees real data",
-    text: "The auditor sees plaintext data — data it can read. It should see as little as possible.",
+    text: "The witness can read message content. In the proposed buyer-hosted model, the auditor would usually receive only small checkpoints, with raw messages shared only when needed. Access and retention still need review.",
     Icon: Eye,
   },
   {
@@ -76,6 +76,23 @@ function TrustLimits() {
               </Disclosure>
             </Card>
           ))}
+        </div>
+      </Section>
+      <Section eyebrow="BEFORE REAL USE" title="A test environment is not production">
+        <div className="limit-grid">
+          <Card>
+            <h3>Keep test cases from triggering real actions</h3>
+            <p>Start in an isolated sandbox. Production test records need buyer approval and quarantine so they cannot trigger payments, letters or notifications. Data-protection and legal review would be needed.</p>
+          </Card>
+          <Card>
+            <h3>A vendor could recognise the tracers</h3>
+            <p>The sample’s cnry_ codes, TST- IDs and synthetic labels are easy to spot. Canary-aware behaviour (A7) is untested and not included in the accuracy results. Never replace fictional records with real people’s data.</p>
+            <p>A future test could use approved fictional formats, vary insertion times and compare traffic patterns for marked and unmarked cases. Suitable reserved ID ranges would need checking first.</p>
+          </Card>
+          <Card>
+            <h3>Coverage needs independent evidence</h3>
+            <p>Vendor-hosted software cannot prove its own witness sees everything. The proposed gateway and firewall comparison has not been tested here; unseen routes and later software changes remain risks.</p>
+          </Card>
         </div>
       </Section>
       <Section

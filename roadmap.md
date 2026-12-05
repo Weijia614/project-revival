@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Overview: add tampering to the problem statement
+- [x] Uploaded deployment brief: explain synthetic intake, compare four proposed deployments, and disclose production/privacy/canary-awareness limits without changing simulation results
 - [x] Light-blue visual refresh (brief from Brianna)
 - [x] About page: remove seed, build and schema details
 - [x] About page: show fictional examples for all input and produced data types

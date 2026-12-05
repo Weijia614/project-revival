@@ -151,8 +151,8 @@ function Overview() {
       </section>
 
       <Callout title="The problem in one sentence">
-        A company says it only sends your data to approved places. Today we mostly have to take its
-        word for it.
+        A company says it only sends your data to approved places and that the record of those
+        transfers stays unaltered. Today we mostly have to take its word for both.
       </Callout>
 
       <Section eyebrow="PRACTICAL APPLICATIONS" title="Where the promise matters">
