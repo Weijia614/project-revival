@@ -1327,3 +1327,5 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ring); outline-
 @media (prefers-reduced-motion: reduce) { .hero-rings circle { animation: none; } }
 .section-heading > p.section-eyebrow { font-size: 0.72rem; color: var(--eyebrow); max-width: none; }
 h1, h2 { letter-spacing: -0.02em; }
+.run-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; font-size: 0.9rem; color: var(--muted-foreground); }
+.run-picker select { border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--foreground); padding: 0.45rem 1rem; font: inherit; }

@@ -35,3 +35,4 @@ use the editor.
 - Load team-owned results only through src/data/results.ts as bundled raw text, then validate unknown input; malformed JSON must produce a visible error rather than a broken build or a clean result.
 - Compute metrics in src/lib/metrics.ts from verdict, family and ground-truth fields, never outcome_class; the latter is display-only.
 - Use local browser storage only for theme and large-text preferences, after hydration; no application services or live data integrations belong in this static demo.
+- Generate src/data/results.json offline with `bun run simulate` (scripts/claim-checker, inputs in data/sample); the checker uses node:crypto and must never be imported by app code, so the static app only reads its output.

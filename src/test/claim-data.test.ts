@@ -6,8 +6,11 @@ const validInput = () => JSON.parse(JSON.stringify(RESULTS));
 const violationIndex = (data: ReturnType<typeof validInput>) =>
   data.runs.findIndex((run: { verdict: string }) => run.verdict === "VIOLATION");
 describe("Fail-closed data rules", () => {
-  it("keeps all 17 supplied runs and their identities", () => {
-    expect(RESULTS?.runs).toHaveLength(17);
+  it("holds real simulated results, not the mock file", () => {
+    expect(RESULTS?.MOCK).toBe(false);
+  });
+  it("keeps all 424 simulated runs and their identities", () => {
+    expect(RESULTS?.runs).toHaveLength(424);
     expect(RESULTS?.runs.map((r) => r.run_id)).toEqual(
       expect.arrayContaining(["A0-001", "A1-001", "A5-010", "A6-001"]),
     );
@@ -72,23 +75,23 @@ describe("Fail-closed data rules", () => {
   });
 });
 describe("Counts on the supplied scenarios", () => {
-  it("reports 0 of 3 everyday runs wrongly flagged", () => {
+  it("reports 0 of 300 everyday runs wrongly flagged", () => {
     const m = metrics(RESULTS?.runs ?? []);
-    expect([m.everydayFlagged, m.everyday, m.everydayCannotVerify]).toEqual([0, 3, 0]);
+    expect([m.everydayFlagged, m.everyday, m.everydayCannotVerify]).toEqual([0, 300, 0]);
   });
-  it("reports 4 of 7 leaks flagged, 1 unknown, and 2 not flagged", () => {
+  it("reports 70 of 100 leaks flagged, 10 unknown, and 20 not flagged", () => {
     const m = metrics(RESULTS?.runs ?? []);
     expect([m.leaksFlagged, m.leakRuns, m.leaksCannotVerify, m.leaksNotFlagged]).toEqual([
-      4, 7, 1, 2,
+      70, 100, 10, 20,
     ]);
   });
-  it("counts 4 of 6 tampering attempts noticed separately from leak detection", () => {
+  it("counts 12 of 18 tampering attempts noticed separately from leak detection", () => {
     const m = metrics(RESULTS?.runs ?? []);
-    expect([m.tamperingNoticed, m.tamperRuns, m.leaksFlagged]).toEqual([4, 6, 4]);
+    expect([m.tamperingNoticed, m.tamperRuns, m.leaksFlagged]).toEqual([12, 18, 70]);
   });
-  it("reports the 1 innocent record gap as Cannot verify", () => {
+  it("reports all 6 innocent record gaps as Cannot verify", () => {
     const m = metrics(RESULTS?.runs ?? []);
-    expect([m.gapsReportedCannotVerify, m.gapRuns]).toEqual([1, 1]);
+    expect([m.gapsReportedCannotVerify, m.gapRuns]).toEqual([6, 6]);
   });
   it("never uses outcome_class to determine results", () => {
     const runs = RESULTS?.runs ?? [];

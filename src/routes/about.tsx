@@ -1,7 +1,7 @@
 // OWNER: P4
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead, TEAM } from "@/config/app.config";
-import { RESULTS } from "@/data/results";
+import { RESULTS, IS_MOCK } from "@/data/results";
 import { PageHeader, Card, Section, DecisionsTable, ToConfirm } from "@/components/demo/ui";
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -34,8 +34,10 @@ function About() {
         <Card className="about-data">
           <h2>Data in this demo</h2>
           <p>
-            Every resident, host and log is fictional. The verdicts in the mock file are planned
-            expectations, not measured results.
+            Every resident, host and log is fictional.{" "}
+            {IS_MOCK
+              ? "The verdicts in the mock file are planned expectations, not measured results."
+              : "Each run was simulated from the sample data and judged by the checker; the answers shown are its output on those simulated runs."}
           </p>
           <p>No live services are called. The demo reads its bundled data, not a live feed.</p>
           <dl>

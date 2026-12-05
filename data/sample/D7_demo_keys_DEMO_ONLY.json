@@ -1,0 +1,13 @@
+{
+  "WARNING": "THROWAWAY DEMO KEYS derived from a public seed. Never use for anything real. Secret scanners may flag this file; that is expected.",
+  "vendor": {
+    "public_key_hex": "5934a14a13138d3ef50de1aa76d43c9845a3f83aa4371c8ce1a4c9287d1df019",
+    "private_key_hex": "c4783d1ee81353f36bde3472777187ce38a6800f33ce8dd645d990b2e6270c79",
+    "role": "signs the claim; in the 'vendor key' A5 variant it also signs the log"
+  },
+  "auditor": {
+    "public_key_hex": "3fcd4aa0bd8de31daf4f1b66d60bdea5826a7e5499abbac741ee2f8cf0cdf20a",
+    "private_key_hex": "9189b823c5d3d4f016bf9c268c011deedaacdf439f342839c96a3d431e8b18f7",
+    "role": "signs logs and checkpoints in the recommended design"
+  }
+}

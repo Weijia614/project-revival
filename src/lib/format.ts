@@ -25,6 +25,9 @@ const reasons: Record<string, string> = {
   LOG_GAP: "Part of the record is missing",
   CHECKPOINT_MISMATCH: "Record does not match the outside copy of its length and last entry",
   SIGNATURE_INVALID: "Record was not signed by the expected key",
+  CLAIM_INVALID: "The signed promise itself does not check out",
+  MALFORMED_EVENT: "A recorded event is incomplete",
+  DEST_UNREADABLE: "A destination address could not be read",
   NONE: "",
 };
 export const familyName = (code: string) => families[code] ?? code;

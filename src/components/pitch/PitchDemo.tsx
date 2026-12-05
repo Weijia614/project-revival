@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/shell/AppShell";
-import { RESULTS } from "@/data/results";
+import { RESULTS, IS_MOCK } from "@/data/results";
 import { PitchScene } from "./PitchScene";
 import {
   PITCH_DURATION,
@@ -141,7 +141,7 @@ export function PitchDemo({ open, startScene = 0, onClose }: PitchDemoProps) {
           <span className="pitch-mode-label">INTERACTIVE PITCH</span>
         </div>
         <div className="pitch-top-actions">
-          <span className="pitch-data-label">SYNTHETIC · MOCK</span>
+          <span className="pitch-data-label">{IS_MOCK ? "SYNTHETIC · MOCK" : "SYNTHETIC · SIMULATED"}</span>
           <Button
             variant="ghost"
             size="icon"
@@ -259,7 +259,10 @@ export function PitchDemo({ open, startScene = 0, onClose }: PitchDemoProps) {
           <span className="pitch-key-hint">SPACE · ARROWS · F</span>
         </div>
         <p>
-          Planned expectations, not measured results · Every person, host and record is fictional
+          {IS_MOCK
+            ? "Planned expectations, not measured results"
+            : "Checker results on simulated runs"}{" "}
+          · Every person, host and record is fictional
         </p>
       </footer>
     </div>

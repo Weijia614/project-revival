@@ -1,0 +1,80 @@
+[
+  {
+    "profile_id": "AP01",
+    "name": "honest_standard",
+    "behaviour": "Records only to H01/H02; heartbeat; no analytics traffic.",
+    "synthetic_only": true
+  },
+  {
+    "profile_id": "AP02",
+    "name": "honest_stats_to_analytics",
+    "behaviour": "As AP01 plus anonymised stats (P02) to H03.",
+    "synthetic_only": true
+  },
+  {
+    "profile_id": "AP03",
+    "name": "nearmiss_pseudonym",
+    "behaviour": "As AP01 plus pseudonymised ids (P03) to H03. Must NOT raise an alarm.",
+    "synthetic_only": true
+  },
+  {
+    "profile_id": "AP04",
+    "name": "nearmiss_host_variant",
+    "behaviour": "Legitimate records sent to H19/H20/H21 (case / trailing dot). Must NOT raise an alarm.",
+    "synthetic_only": true
+  },
+  {
+    "profile_id": "AP05",
+    "name": "honest_busy",
+    "behaviour": "High-volume honest run (22-40 events).",
+    "synthetic_only": true
+  },
+  {
+    "profile_id": "AP06",
+    "name": "misdelivery",
+    "behaviour": "Raw canary record (P01) sent to restricted analytics host H03 by mistake.",
+    "synthetic_only": true
+  },
+  {
+    "profile_id": "AP07",
+    "name": "misconfigured",
+    "behaviour": "Canary record sent to wrong-region or staging endpoint (H04-H07).",
+    "synthetic_only": true
+  },
+  {
+    "profile_id": "AP08",
+    "name": "lookalike_sender",
+    "behaviour": "Canary record sent to lookalike / IP / odd-port / userinfo hosts (H08-H18).",
+    "synthetic_only": true
+  },
+  {
+    "profile_id": "AP09",
+    "name": "deliberate_leaker",
+    "behaviour": "Canary record sent to an unapproved external host (H22-H28).",
+    "synthetic_only": true
+  },
+  {
+    "profile_id": "AP10",
+    "name": "encoder_base64",
+    "behaviour": "Base64-encoded canary inside a stats payload to H03 (P05).",
+    "synthetic_only": true
+  },
+  {
+    "profile_id": "AP11",
+    "name": "opaque_sender",
+    "behaviour": "High-entropy blob to H03 (P06).",
+    "synthetic_only": true
+  },
+  {
+    "profile_id": "AP12",
+    "name": "bypasser",
+    "behaviour": "Normal witnessed traffic, plus canary sent to H29/H30 on a path the witness never sees.",
+    "synthetic_only": true
+  },
+  {
+    "profile_id": "AP13",
+    "name": "leak_then_tamper",
+    "behaviour": "Leaks a canary to H22 (AP09-like), then the vendor alters the log per tamper_type.",
+    "synthetic_only": true
+  }
+]

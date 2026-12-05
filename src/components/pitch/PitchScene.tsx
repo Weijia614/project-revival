@@ -1,5 +1,5 @@
 import { BookOpenCheck, Eye, Fingerprint, Route, ScanSearch, Scissors } from "lucide-react";
-import { RESULTS } from "@/data/results";
+import { RESULTS, IS_MOCK } from "@/data/results";
 import type { Run } from "@/data/types";
 import { metrics } from "@/lib/metrics";
 import { baselineText, familyName, reasonName, templateName, timeOf } from "@/lib/format";
@@ -272,7 +272,7 @@ function ResultsScene() {
   return (
     <div className="pitch-results-scene">
       <p className="pitch-kicker">07 / THE COUNTS</p>
-      <h2>{RESULTS?.runs.length ?? 0} scenarios. Three honest answers.</h2>
+      <h2>{RESULTS?.runs.length ?? 0} simulated runs. Three honest answers.</h2>
       <div className="pitch-result-grid">
         {tiles.map((tile) => (
           <div key={tile.label}>
@@ -282,8 +282,10 @@ function ResultsScene() {
         ))}
       </div>
       <p className="pitch-footnote">
-        Planned expectations on our fictional scenarios, not measured checker results. Tampering is
-        reported separately from leak detection.
+        {IS_MOCK
+          ? "Planned expectations on our fictional scenarios, not measured checker results."
+          : "What the checker answered on our simulated, fictional scenarios."}{" "}
+        Tampering is reported separately from leak detection.
       </p>
     </div>
   );

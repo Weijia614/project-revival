@@ -1,0 +1,221 @@
+record_id,citizen_id,name,address,area_code,age_band,case_type,case_note,is_canary,canary_token,data_marker
+C01,TST-904345-X,Noris Brookdal,"64 Exempelgatan, ZZ-8686 Provstad",ZZ-2983,75+,building_permit,Ref cnry_2f564652466de486522c4f8d6102dd70. Documents complete.,TRUE,cnry_2f564652466de486522c4f8d6102dd70,SYNTHETIC
+C02,TST-125724-X,Alis Fennby,"31 Sampelgatan, ZZ-4829 Fiktivik",ZZ-1745,30-44,housing_allowance,Ref cnry_2be38ecc1f07a223563ebc382e09e4b8. Appointment requested.,TRUE,cnry_2be38ecc1f07a223563ebc382e09e4b8,SYNTHETIC
+C03,TST-334462-X,Fenund Orrinwick,"40 Sampelgatan, ZZ-3748 Testfors",ZZ-8681,45-59,school_enrolment,Ref cnry_522162b36754614c64ffc6049b70e769. Appointment requested.,TRUE,cnry_522162b36754614c64ffc6049b70e769,SYNTHETIC
+C04,TST-462055-X,Corel Hestby,"62 Fiktivgatan, ZZ-2383 Exempelby",ZZ-5865,75+,building_permit,Ref cnry_e928d1d52a83fb1d9c7c489af9c21567. Follow-up scheduled.,TRUE,cnry_e928d1d52a83fb1d9c7c489af9c21567,SYNTHETIC
+C05,TST-494963-X,Halel Marlberg,"29 Sampelgatan, ZZ-5066 Testfors",ZZ-3777,45-59,housing_allowance,Ref cnry_8b41c2546a35e3767266e1399edf96f4. Decision pending.,TRUE,cnry_8b41c2546a35e3767266e1399edf96f4,SYNTHETIC
+C06,TST-954051-X,Jora Fennford,"95 Demogatan, ZZ-8030 Provstad",ZZ-4299,45-59,building_permit,Ref cnry_be6e5d4f0234bf176c68d4a019ee685f. Application received.,TRUE,cnry_be6e5d4f0234bf176c68d4a019ee685f,SYNTHETIC
+C07,TST-227791-X,Norwyn Marlby,"1 Demogatan, ZZ-7209 Exempelby",ZZ-7288,18-29,building_permit,Ref cnry_6c1d0bf8d49aa335d335427fcd7d61d4. Documents complete.,TRUE,cnry_6c1d0bf8d49aa335d335427fcd7d61d4,SYNTHETIC
+C08,TST-392153-X,Valra Steinby,"7 Demogatan, ZZ-8621 Provstad",ZZ-3638,30-44,school_enrolment,Ref cnry_e7549cf90680d87f064eed74dcb962ed. Awaiting documents.,TRUE,cnry_e7549cf90680d87f064eed74dcb962ed,SYNTHETIC
+C09,TST-847967-X,Elwyn Steinford,"3 Fiktivgatan, ZZ-5468 Provstad",ZZ-9855,0-17,waste_collection_query,Ref cnry_e486be4bfe3a9921751cfcb475d478b3. Documents complete.,TRUE,cnry_e486be4bfe3a9921751cfcb475d478b3,SYNTHETIC
+C10,TST-195096-X,Valey Valdby,"48 Sampelgatan, ZZ-2662 Exempelby",ZZ-6633,30-44,building_permit,Ref cnry_1391fc2827601a661265ad65af26e128. Documents complete.,TRUE,cnry_1391fc2827601a661265ad65af26e128,SYNTHETIC
+C11,TST-209696-X,Wenund Valdford,"52 Provgatan, ZZ-8829 Exempelby",ZZ-2440,30-44,social_care_application,Ref cnry_9196afc089ea28b8e03f20c7d57dee44. Decision pending.,TRUE,cnry_9196afc089ea28b8e03f20c7d57dee44,SYNTHETIC
+C12,TST-419671-X,Wena Hestdal,"97 Sampelgatan, ZZ-5139 Provstad",ZZ-1293,45-59,housing_allowance,Ref cnry_6cfac5b1e1a9611df1526a9f9c68953f. Awaiting documents.,TRUE,cnry_6cfac5b1e1a9611df1526a9f9c68953f,SYNTHETIC
+C13,TST-348150-X,Olund Tavelby,"56 Mockgatan, ZZ-4605 Provstad",ZZ-5573,0-17,school_enrolment,Ref cnry_248a7405f2d9cc0d21b9523fdf8bb31d. Follow-up scheduled.,TRUE,cnry_248a7405f2d9cc0d21b9523fdf8bb31d,SYNTHETIC
+C14,TST-543155-X,Valo Marlsen,"58 Sampelgatan, ZZ-2361 Fiktivik",ZZ-6427,75+,school_enrolment,Ref cnry_bc951b690e6e81dc4cc786abaf258e06. Awaiting documents.,TRUE,cnry_bc951b690e6e81dc4cc786abaf258e06,SYNTHETIC
+C15,TST-077675-X,Coris Drayberg,"42 Demogatan, ZZ-9120 Exempelby",ZZ-6260,18-29,waste_collection_query,Ref cnry_9df3ae4c23f20d8639eb81cd3ebbb5aa. Application received.,TRUE,cnry_9df3ae4c23f20d8639eb81cd3ebbb5aa,SYNTHETIC
+C16,TST-861617-X,Ulund Hestham,"12 Exempelgatan, ZZ-3434 Fiktivik",ZZ-3549,30-44,school_enrolment,Ref cnry_8245e09dad1a894771be60ed93b8f2e0. Decision pending.,TRUE,cnry_8245e09dad1a894771be60ed93b8f2e0,SYNTHETIC
+C17,TST-214217-X,Valik Tavelsen,"84 Exempelgatan, ZZ-8705 Fiktivik",ZZ-1253,0-17,waste_collection_query,Ref cnry_45f7476c3d28f5240253e91180a3acc4. Decision pending.,TRUE,cnry_45f7476c3d28f5240253e91180a3acc4,SYNTHETIC
+C18,TST-262738-X,Ivo Orrinton,"64 Fiktivgatan, ZZ-3266 Provstad",ZZ-9521,75+,waste_collection_query,Ref cnry_7c4c446550d143980d89963272a448f1. Follow-up scheduled.,TRUE,cnry_7c4c446550d143980d89963272a448f1,SYNTHETIC
+C19,TST-280912-X,Savra Quillham,"10 Sampelgatan, ZZ-7187 Exempelby",ZZ-3244,60-74,parking_permit,Ref cnry_4761f31a05e0adffed0156e9d8f36844. Documents complete.,TRUE,cnry_4761f31a05e0adffed0156e9d8f36844,SYNTHETIC
+C20,TST-596757-X,Valis Steinberg,"1 Mockgatan, ZZ-2352 Fiktivik",ZZ-7123,75+,social_care_application,Ref cnry_49cefc6a87a0c9d54590f7e92cdeaf26. Appointment requested.,TRUE,cnry_49cefc6a87a0c9d54590f7e92cdeaf26,SYNTHETIC
+R001,TST-039139-X,Halo Quillford,"59 Sampelgatan, ZZ-5602 Fiktivik",ZZ-4892,0-17,social_care_application,Documents complete.,FALSE,,SYNTHETIC
+R002,TST-208491-X,Rosen Marlton,"20 Mockgatan, ZZ-6867 Provstad",ZZ-5653,0-17,social_care_application,Awaiting documents.,FALSE,,SYNTHETIC
+R003,TST-274332-X,Garis Quillton,"23 Fiktivgatan, ZZ-6146 Exempelby",ZZ-3879,0-17,building_permit,Appointment requested.,FALSE,,SYNTHETIC
+R004,TST-089946-X,Olen Brookwick,"45 Demogatan, ZZ-1472 Fiktivik",ZZ-3853,30-44,school_enrolment,Decision pending.,FALSE,,SYNTHETIC
+R005,TST-662831-X,Noro Quillberg,"17 Fiktivgatan, ZZ-8647 Fiktivik",ZZ-7250,75+,waste_collection_query,Documents complete.,FALSE,,SYNTHETIC
+R006,TST-456153-X,Olen Lornsen,"11 Mockgatan, ZZ-3737 Fiktivik",ZZ-6293,75+,social_care_application,Appointment requested.,FALSE,,SYNTHETIC
+R007,TST-821931-X,Ivey Brookwick,"14 Provgatan, ZZ-7001 Fiktivik",ZZ-3986,45-59,school_enrolment,Documents complete.,FALSE,,SYNTHETIC
+R008,TST-947504-X,Norel Steinberg,"90 Fiktivgatan, ZZ-1494 Testfors",ZZ-7861,45-59,school_enrolment,Appointment requested.,FALSE,,SYNTHETIC
+R009,TST-743057-X,Ulra Orrinton,"96 Demogatan, ZZ-8260 Exempelby",ZZ-1660,75+,housing_allowance,Awaiting documents.,FALSE,,SYNTHETIC
+R010,TST-088078-X,Weney Brookton,"28 Fiktivgatan, ZZ-4739 Provstad",ZZ-6418,18-29,housing_allowance,Appointment requested.,FALSE,,SYNTHETIC
+R011,TST-171841-X,Lunik Hestwick,"65 Exempelgatan, ZZ-5580 Fiktivik",ZZ-3874,45-59,housing_allowance,Appointment requested.,FALSE,,SYNTHETIC
+R012,TST-734506-X,Dalis Ashwick,"35 Fiktivgatan, ZZ-2924 Exempelby",ZZ-5633,60-74,school_enrolment,Follow-up scheduled.,FALSE,,SYNTHETIC
+R013,TST-981652-X,Noris Orrinham,"98 Testagatan, ZZ-4907 Provstad",ZZ-9768,30-44,housing_allowance,Application received.,FALSE,,SYNTHETIC
+R014,TST-492871-X,Wena Valdberg,"63 Provgatan, ZZ-1698 Fiktivik",ZZ-1680,60-74,building_permit,Appointment requested.,FALSE,,SYNTHETIC
+R015,TST-128004-X,Ula Quillwick,"16 Fiktivgatan, ZZ-3562 Testfors",ZZ-6252,45-59,waste_collection_query,Follow-up scheduled.,FALSE,,SYNTHETIC
+R016,TST-410982-X,Zana Drayton,"80 Demogatan, ZZ-1017 Exempelby",ZZ-2310,0-17,housing_allowance,Follow-up scheduled.,FALSE,,SYNTHETIC
+R017,TST-284079-X,Dalra Marlberg,"59 Provgatan, ZZ-4859 Exempelby",ZZ-6698,45-59,school_enrolment,Decision pending.,FALSE,,SYNTHETIC
+R018,TST-443051-X,Alund Lornford,"3 Sampelgatan, ZZ-5841 Provstad",ZZ-2789,60-74,school_enrolment,Follow-up scheduled.,FALSE,,SYNTHETIC
+R019,TST-693035-X,Perund Orrinford,"6 Fiktivgatan, ZZ-2636 Exempelby",ZZ-1228,30-44,school_enrolment,Awaiting documents.,FALSE,,SYNTHETIC
+R020,TST-178241-X,Olel Draysen,"7 Provgatan, ZZ-9064 Exempelby",ZZ-2749,75+,building_permit,Appointment requested.,FALSE,,SYNTHETIC
+R021,TST-265827-X,Wenen Orrinby,"86 Demogatan, ZZ-8588 Exempelby",ZZ-4468,30-44,waste_collection_query,Follow-up scheduled.,FALSE,,SYNTHETIC
+R022,TST-540793-X,Norel Brookwick,"99 Testagatan, ZZ-1912 Exempelby",ZZ-1230,60-74,social_care_application,Application received.,FALSE,,SYNTHETIC
+R023,TST-071558-X,Luney Orrinham,"7 Provgatan, ZZ-2129 Provstad",ZZ-7051,0-17,parking_permit,Application received.,FALSE,,SYNTHETIC
+R024,TST-353123-X,Valo Orrinwick,"58 Sampelgatan, ZZ-2780 Testfors",ZZ-1514,30-44,school_enrolment,Decision pending.,FALSE,,SYNTHETIC
+R025,TST-690826-X,Fenund Lornsen,"96 Exempelgatan, ZZ-9156 Fiktivik",ZZ-9886,30-44,waste_collection_query,Follow-up scheduled.,FALSE,,SYNTHETIC
+R026,TST-788072-X,Halo Orrinsen,"74 Testagatan, ZZ-9769 Exempelby",ZZ-4486,30-44,building_permit,Documents complete.,FALSE,,SYNTHETIC
+R027,TST-417168-X,Savik Tavelwick,"79 Fiktivgatan, ZZ-2072 Exempelby",ZZ-8925,60-74,parking_permit,Appointment requested.,FALSE,,SYNTHETIC
+R028,TST-662699-X,Ulund Steindal,"6 Demogatan, ZZ-1196 Fiktivik",ZZ-1029,0-17,parking_permit,Application received.,FALSE,,SYNTHETIC
+R029,TST-571447-X,Alo Hestsen,"2 Testagatan, ZZ-4100 Exempelby",ZZ-6249,45-59,waste_collection_query,Decision pending.,FALSE,,SYNTHETIC
+R030,TST-860780-X,Perra Hestwick,"77 Mockgatan, ZZ-9904 Provstad",ZZ-1041,60-74,school_enrolment,Decision pending.,FALSE,,SYNTHETIC
+R031,TST-043404-X,Norel Marlby,"5 Mockgatan, ZZ-8813 Provstad",ZZ-8017,18-29,parking_permit,Decision pending.,FALSE,,SYNTHETIC
+R032,TST-342012-X,Garen Fennford,"12 Sampelgatan, ZZ-6347 Testfors",ZZ-4884,60-74,parking_permit,Documents complete.,FALSE,,SYNTHETIC
+R033,TST-233173-X,Alen Marlby,"98 Mockgatan, ZZ-9033 Exempelby",ZZ-5621,0-17,waste_collection_query,Application received.,FALSE,,SYNTHETIC
+R034,TST-350420-X,Ala Valddal,"12 Exempelgatan, ZZ-1869 Testfors",ZZ-8713,0-17,parking_permit,Follow-up scheduled.,FALSE,,SYNTHETIC
+R035,TST-414791-X,Quinen Ashham,"54 Sampelgatan, ZZ-3779 Fiktivik",ZZ-8548,30-44,social_care_application,Documents complete.,FALSE,,SYNTHETIC
+R036,TST-795874-X,Elwyn Hestby,"85 Fiktivgatan, ZZ-5642 Provstad",ZZ-6638,75+,school_enrolment,Follow-up scheduled.,FALSE,,SYNTHETIC
+R037,TST-372064-X,Olra Marldal,"98 Exempelgatan, ZZ-9898 Fiktivik",ZZ-1887,45-59,social_care_application,Decision pending.,FALSE,,SYNTHETIC
+R038,TST-526356-X,Marund Ashton,"17 Mockgatan, ZZ-4163 Exempelby",ZZ-8933,60-74,social_care_application,Decision pending.,FALSE,,SYNTHETIC
+R039,TST-529841-X,Elis Brookham,"1 Demogatan, ZZ-7468 Provstad",ZZ-5770,30-44,social_care_application,Awaiting documents.,FALSE,,SYNTHETIC
+R040,TST-246981-X,Ulen Marlberg,"61 Exempelgatan, ZZ-9799 Testfors",ZZ-5130,45-59,social_care_application,Decision pending.,FALSE,,SYNTHETIC
+R041,TST-238640-X,Zanen Valdford,"43 Mockgatan, ZZ-3617 Testfors",ZZ-3439,18-29,waste_collection_query,Documents complete.,FALSE,,SYNTHETIC
+R042,TST-413033-X,Sava Ashford,"84 Fiktivgatan, ZZ-7039 Provstad",ZZ-9652,0-17,housing_allowance,Follow-up scheduled.,FALSE,,SYNTHETIC
+R043,TST-284884-X,Jorra Quillsen,"83 Provgatan, ZZ-9575 Testfors",ZZ-5988,0-17,parking_permit,Documents complete.,FALSE,,SYNTHETIC
+R044,TST-630207-X,Yorwyn Hestton,"64 Demogatan, ZZ-8681 Fiktivik",ZZ-8816,45-59,social_care_application,Follow-up scheduled.,FALSE,,SYNTHETIC
+R045,TST-926663-X,Alen Fennwick,"47 Demogatan, ZZ-3475 Testfors",ZZ-8766,60-74,school_enrolment,Documents complete.,FALSE,,SYNTHETIC
+R046,TST-891952-X,Dalund Valdsen,"18 Demogatan, ZZ-3432 Provstad",ZZ-3378,0-17,waste_collection_query,Follow-up scheduled.,FALSE,,SYNTHETIC
+R047,TST-117342-X,Ivik Lornham,"33 Exempelgatan, ZZ-5163 Testfors",ZZ-5190,45-59,waste_collection_query,Appointment requested.,FALSE,,SYNTHETIC
+R048,TST-744904-X,Rosen Fennberg,"51 Testagatan, ZZ-4988 Fiktivik",ZZ-7895,30-44,waste_collection_query,Appointment requested.,FALSE,,SYNTHETIC
+R049,TST-417610-X,Torwyn Brookham,"78 Fiktivgatan, ZZ-2267 Exempelby",ZZ-6530,75+,building_permit,Application received.,FALSE,,SYNTHETIC
+R050,TST-201976-X,Dalra Hestberg,"36 Sampelgatan, ZZ-6427 Fiktivik",ZZ-5742,60-74,waste_collection_query,Awaiting documents.,FALSE,,SYNTHETIC
+R051,TST-191041-X,Alik Hestham,"15 Demogatan, ZZ-8825 Fiktivik",ZZ-3098,0-17,housing_allowance,Appointment requested.,FALSE,,SYNTHETIC
+R052,TST-715459-X,Norik Marlford,"56 Mockgatan, ZZ-7606 Fiktivik",ZZ-8911,60-74,housing_allowance,Decision pending.,FALSE,,SYNTHETIC
+R053,TST-873342-X,Toren Valdford,"8 Testagatan, ZZ-3825 Testfors",ZZ-7170,60-74,parking_permit,Decision pending.,FALSE,,SYNTHETIC
+R054,TST-257730-X,Jora Valdby,"69 Testagatan, ZZ-1800 Fiktivik",ZZ-5398,18-29,housing_allowance,Decision pending.,FALSE,,SYNTHETIC
+R055,TST-635553-X,Wenund Brookton,"19 Provgatan, ZZ-9754 Fiktivik",ZZ-7979,45-59,parking_permit,Appointment requested.,FALSE,,SYNTHETIC
+R056,TST-895198-X,Alen Tavelwick,"12 Mockgatan, ZZ-5201 Exempelby",ZZ-6732,75+,school_enrolment,Application received.,FALSE,,SYNTHETIC
+R057,TST-721885-X,Pero Drayberg,"83 Provgatan, ZZ-6112 Exempelby",ZZ-3987,18-29,social_care_application,Application received.,FALSE,,SYNTHETIC
+R058,TST-059059-X,Olo Hestton,"51 Sampelgatan, ZZ-3843 Fiktivik",ZZ-7672,18-29,building_permit,Appointment requested.,FALSE,,SYNTHETIC
+R059,TST-889692-X,Jorund Marldal,"70 Testagatan, ZZ-7562 Exempelby",ZZ-1285,75+,waste_collection_query,Appointment requested.,FALSE,,SYNTHETIC
+R060,TST-285675-X,Olwyn Tavelsen,"34 Testagatan, ZZ-7309 Provstad",ZZ-5982,18-29,building_permit,Application received.,FALSE,,SYNTHETIC
+R061,TST-190720-X,Norel Brookford,"15 Sampelgatan, ZZ-6089 Provstad",ZZ-7018,75+,housing_allowance,Application received.,FALSE,,SYNTHETIC
+R062,TST-996790-X,Torey Lornton,"27 Exempelgatan, ZZ-3921 Provstad",ZZ-3829,60-74,housing_allowance,Application received.,FALSE,,SYNTHETIC
+R063,TST-359613-X,Fenund Orrinton,"82 Testagatan, ZZ-4432 Fiktivik",ZZ-7727,18-29,school_enrolment,Appointment requested.,FALSE,,SYNTHETIC
+R064,TST-711739-X,Olen Lornby,"26 Mockgatan, ZZ-8783 Fiktivik",ZZ-2911,18-29,building_permit,Decision pending.,FALSE,,SYNTHETIC
+R065,TST-332538-X,Fenis Valdberg,"84 Sampelgatan, ZZ-1689 Testfors",ZZ-8235,30-44,housing_allowance,Appointment requested.,FALSE,,SYNTHETIC
+R066,TST-347992-X,Lunis Tavelham,"32 Provgatan, ZZ-8318 Fiktivik",ZZ-7598,75+,social_care_application,Application received.,FALSE,,SYNTHETIC
+R067,TST-555299-X,Olik Orrinberg,"13 Demogatan, ZZ-9126 Testfors",ZZ-7031,0-17,parking_permit,Application received.,FALSE,,SYNTHETIC
+R068,TST-779017-X,Valen Fennsen,"19 Sampelgatan, ZZ-5902 Exempelby",ZZ-1450,18-29,social_care_application,Decision pending.,FALSE,,SYNTHETIC
+R069,TST-092857-X,Quinik Brookdal,"58 Provgatan, ZZ-3542 Provstad",ZZ-5360,0-17,social_care_application,Awaiting documents.,FALSE,,SYNTHETIC
+R070,TST-928938-X,Ulo Drayham,"90 Provgatan, ZZ-8326 Fiktivik",ZZ-6966,45-59,parking_permit,Decision pending.,FALSE,,SYNTHETIC
+R071,TST-671922-X,Ulwyn Orrinham,"42 Sampelgatan, ZZ-2306 Fiktivik",ZZ-3584,30-44,parking_permit,Appointment requested.,FALSE,,SYNTHETIC
+R072,TST-119920-X,Joro Quillby,"37 Provgatan, ZZ-9503 Testfors",ZZ-4823,30-44,social_care_application,Documents complete.,FALSE,,SYNTHETIC
+R073,TST-208573-X,Yorik Lornberg,"2 Exempelgatan, ZZ-6398 Provstad",ZZ-8754,0-17,parking_permit,Decision pending.,FALSE,,SYNTHETIC
+R074,TST-449000-X,Ola Steinsen,"32 Sampelgatan, ZZ-3951 Fiktivik",ZZ-6848,45-59,school_enrolment,Awaiting documents.,FALSE,,SYNTHETIC
+R075,TST-620845-X,Zanel Fennby,"97 Sampelgatan, ZZ-5260 Fiktivik",ZZ-5510,75+,building_permit,Follow-up scheduled.,FALSE,,SYNTHETIC
+R076,TST-911807-X,Fenis Marlham,"66 Fiktivgatan, ZZ-6713 Testfors",ZZ-6239,45-59,school_enrolment,Application received.,FALSE,,SYNTHETIC
+R077,TST-094865-X,Valis Quillby,"95 Testagatan, ZZ-6340 Fiktivik",ZZ-2483,18-29,waste_collection_query,Awaiting documents.,FALSE,,SYNTHETIC
+R078,TST-200833-X,Valen Orrinwick,"55 Testagatan, ZZ-1385 Provstad",ZZ-6856,60-74,building_permit,Follow-up scheduled.,FALSE,,SYNTHETIC
+R079,TST-545010-X,Savel Tavelford,"19 Demogatan, ZZ-7749 Fiktivik",ZZ-6312,18-29,school_enrolment,Follow-up scheduled.,FALSE,,SYNTHETIC
+R080,TST-918963-X,Luna Hestdal,"93 Mockgatan, ZZ-6047 Provstad",ZZ-9739,45-59,school_enrolment,Application received.,FALSE,,SYNTHETIC
+R081,TST-973142-X,Marey Fennwick,"47 Mockgatan, ZZ-5496 Fiktivik",ZZ-5576,0-17,housing_allowance,Application received.,FALSE,,SYNTHETIC
+R082,TST-232189-X,Marra Steinham,"41 Fiktivgatan, ZZ-1941 Testfors",ZZ-7737,0-17,social_care_application,Application received.,FALSE,,SYNTHETIC
+R083,TST-493727-X,Rosa Taveldal,"63 Fiktivgatan, ZZ-2416 Testfors",ZZ-9121,75+,social_care_application,Documents complete.,FALSE,,SYNTHETIC
+R084,TST-396588-X,Fenel Ashham,"69 Exempelgatan, ZZ-5848 Exempelby",ZZ-6717,30-44,social_care_application,Appointment requested.,FALSE,,SYNTHETIC
+R085,TST-804181-X,Jorra Tavelby,"61 Provgatan, ZZ-3202 Fiktivik",ZZ-3369,30-44,parking_permit,Awaiting documents.,FALSE,,SYNTHETIC
+R086,TST-378697-X,Olis Tavelham,"48 Mockgatan, ZZ-8996 Fiktivik",ZZ-8979,60-74,parking_permit,Awaiting documents.,FALSE,,SYNTHETIC
+R087,TST-506605-X,Garel Fennford,"46 Testagatan, ZZ-7306 Exempelby",ZZ-9731,30-44,building_permit,Awaiting documents.,FALSE,,SYNTHETIC
+R088,TST-783949-X,Brenis Hestwick,"84 Mockgatan, ZZ-8317 Fiktivik",ZZ-3774,60-74,waste_collection_query,Awaiting documents.,FALSE,,SYNTHETIC
+R089,TST-945388-X,Ivis Steinford,"96 Fiktivgatan, ZZ-6764 Exempelby",ZZ-5066,30-44,parking_permit,Awaiting documents.,FALSE,,SYNTHETIC
+R090,TST-052224-X,Zanel Valddal,"42 Sampelgatan, ZZ-6478 Provstad",ZZ-3441,18-29,school_enrolment,Decision pending.,FALSE,,SYNTHETIC
+R091,TST-984362-X,Brena Ashham,"33 Provgatan, ZZ-1949 Provstad",ZZ-6344,45-59,school_enrolment,Awaiting documents.,FALSE,,SYNTHETIC
+R092,TST-500883-X,Ivik Orrinford,"69 Demogatan, ZZ-5128 Exempelby",ZZ-7223,75+,parking_permit,Decision pending.,FALSE,,SYNTHETIC
+R093,TST-017257-X,Kelis Orrindal,"22 Demogatan, ZZ-4924 Fiktivik",ZZ-5679,30-44,parking_permit,Awaiting documents.,FALSE,,SYNTHETIC
+R094,TST-236934-X,Zanwyn Hestby,"88 Provgatan, ZZ-2550 Fiktivik",ZZ-4343,60-74,social_care_application,Documents complete.,FALSE,,SYNTHETIC
+R095,TST-382394-X,Norel Ashby,"33 Exempelgatan, ZZ-2226 Provstad",ZZ-6097,60-74,waste_collection_query,Application received.,FALSE,,SYNTHETIC
+R096,TST-142885-X,Feno Orrinsen,"38 Exempelgatan, ZZ-1422 Provstad",ZZ-4639,45-59,building_permit,Appointment requested.,FALSE,,SYNTHETIC
+R097,TST-506523-X,Olis Brookberg,"57 Testagatan, ZZ-1900 Testfors",ZZ-1246,60-74,waste_collection_query,Awaiting documents.,FALSE,,SYNTHETIC
+R098,TST-299283-X,Valen Brookby,"29 Sampelgatan, ZZ-3270 Testfors",ZZ-6280,18-29,housing_allowance,Awaiting documents.,FALSE,,SYNTHETIC
+R099,TST-424970-X,Kelra Drayberg,"70 Sampelgatan, ZZ-1038 Testfors",ZZ-7177,0-17,waste_collection_query,Appointment requested.,FALSE,,SYNTHETIC
+R100,TST-973896-X,Valwyn Steindal,"23 Sampelgatan, ZZ-7102 Provstad",ZZ-7846,45-59,waste_collection_query,Documents complete.,FALSE,,SYNTHETIC
+R101,TST-143354-X,Joren Brookton,"6 Fiktivgatan, ZZ-6382 Testfors",ZZ-1642,45-59,waste_collection_query,Follow-up scheduled.,FALSE,,SYNTHETIC
+R102,TST-512415-X,Dalra Tavelby,"26 Mockgatan, ZZ-7868 Provstad",ZZ-7547,45-59,building_permit,Documents complete.,FALSE,,SYNTHETIC
+R103,TST-968507-X,Garey Fennby,"69 Demogatan, ZZ-5572 Provstad",ZZ-6076,30-44,social_care_application,Application received.,FALSE,,SYNTHETIC
+R104,TST-309022-X,Ulel Brookham,"60 Fiktivgatan, ZZ-7425 Fiktivik",ZZ-7079,45-59,housing_allowance,Decision pending.,FALSE,,SYNTHETIC
+R105,TST-211127-X,Halra Valddal,"61 Fiktivgatan, ZZ-6712 Testfors",ZZ-1930,60-74,parking_permit,Documents complete.,FALSE,,SYNTHETIC
+R106,TST-106108-X,Halel Steindal,"71 Fiktivgatan, ZZ-9420 Testfors",ZZ-8040,60-74,waste_collection_query,Application received.,FALSE,,SYNTHETIC
+R107,TST-813092-X,Toris Orrinford,"41 Demogatan, ZZ-6985 Fiktivik",ZZ-1652,0-17,housing_allowance,Follow-up scheduled.,FALSE,,SYNTHETIC
+R108,TST-571274-X,Ivel Ashton,"72 Provgatan, ZZ-9109 Testfors",ZZ-5649,45-59,school_enrolment,Follow-up scheduled.,FALSE,,SYNTHETIC
+R109,TST-874422-X,Norel Orrinberg,"84 Mockgatan, ZZ-8426 Provstad",ZZ-8033,75+,housing_allowance,Decision pending.,FALSE,,SYNTHETIC
+R110,TST-108460-X,Garo Valdton,"75 Fiktivgatan, ZZ-2629 Exempelby",ZZ-7441,75+,waste_collection_query,Awaiting documents.,FALSE,,SYNTHETIC
+R111,TST-688324-X,Fenen Lornford,"6 Testagatan, ZZ-2321 Provstad",ZZ-4911,18-29,social_care_application,Follow-up scheduled.,FALSE,,SYNTHETIC
+R112,TST-137929-X,Norey Ashsen,"24 Exempelgatan, ZZ-7174 Fiktivik",ZZ-7486,45-59,housing_allowance,Awaiting documents.,FALSE,,SYNTHETIC
+R113,TST-430499-X,Quinwyn Orrinford,"20 Exempelgatan, ZZ-6337 Fiktivik",ZZ-2223,30-44,school_enrolment,Application received.,FALSE,,SYNTHETIC
+R114,TST-515478-X,Pero Brookham,"67 Provgatan, ZZ-1859 Testfors",ZZ-3517,45-59,housing_allowance,Application received.,FALSE,,SYNTHETIC
+R115,TST-126936-X,Savel Fennsen,"5 Sampelgatan, ZZ-7936 Exempelby",ZZ-9087,18-29,housing_allowance,Application received.,FALSE,,SYNTHETIC
+R116,TST-343225-X,Weney Taveldal,"75 Testagatan, ZZ-1083 Testfors",ZZ-6919,0-17,waste_collection_query,Application received.,FALSE,,SYNTHETIC
+R117,TST-254373-X,Marel Valdford,"27 Demogatan, ZZ-2772 Provstad",ZZ-5567,0-17,social_care_application,Decision pending.,FALSE,,SYNTHETIC
+R118,TST-221224-X,Lunen Lorndal,"7 Fiktivgatan, ZZ-6574 Exempelby",ZZ-8679,18-29,school_enrolment,Decision pending.,FALSE,,SYNTHETIC
+R119,TST-238086-X,Aley Hestby,"64 Sampelgatan, ZZ-8324 Testfors",ZZ-3428,45-59,housing_allowance,Awaiting documents.,FALSE,,SYNTHETIC
+R120,TST-855000-X,Hala Lornford,"74 Mockgatan, ZZ-7742 Fiktivik",ZZ-4133,0-17,building_permit,Documents complete.,FALSE,,SYNTHETIC
+R121,TST-289104-X,Pero Fennsen,"3 Sampelgatan, ZZ-2019 Testfors",ZZ-4280,0-17,parking_permit,Decision pending.,FALSE,,SYNTHETIC
+R122,TST-611428-X,Ulel Brookwick,"70 Demogatan, ZZ-1316 Fiktivik",ZZ-9424,60-74,housing_allowance,Appointment requested.,FALSE,,SYNTHETIC
+R123,TST-429566-X,Wenund Tavelton,"23 Exempelgatan, ZZ-1832 Fiktivik",ZZ-5521,30-44,housing_allowance,Appointment requested.,FALSE,,SYNTHETIC
+R124,TST-874897-X,Norund Lornby,"78 Fiktivgatan, ZZ-3450 Exempelby",ZZ-6426,18-29,school_enrolment,Application received.,FALSE,,SYNTHETIC
+R125,TST-426737-X,Dalra Ashberg,"62 Fiktivgatan, ZZ-6059 Provstad",ZZ-4148,0-17,waste_collection_query,Appointment requested.,FALSE,,SYNTHETIC
+R126,TST-142607-X,Brenwyn Fennton,"77 Provgatan, ZZ-5133 Testfors",ZZ-8195,60-74,building_permit,Follow-up scheduled.,FALSE,,SYNTHETIC
+R127,TST-466024-X,Rosra Lornford,"61 Mockgatan, ZZ-3735 Provstad",ZZ-2117,75+,housing_allowance,Awaiting documents.,FALSE,,SYNTHETIC
+R128,TST-783740-X,Ivey Hestdal,"42 Exempelgatan, ZZ-3593 Provstad",ZZ-1131,75+,school_enrolment,Decision pending.,FALSE,,SYNTHETIC
+R129,TST-697908-X,Perund Orrinford,"23 Exempelgatan, ZZ-9049 Exempelby",ZZ-2160,0-17,social_care_application,Application received.,FALSE,,SYNTHETIC
+R130,TST-266873-X,Valen Lornford,"43 Exempelgatan, ZZ-3223 Testfors",ZZ-8045,30-44,school_enrolment,Follow-up scheduled.,FALSE,,SYNTHETIC
+R131,TST-841042-X,Fenra Draydal,"26 Sampelgatan, ZZ-6710 Fiktivik",ZZ-8495,0-17,parking_permit,Documents complete.,FALSE,,SYNTHETIC
+R132,TST-362029-X,Brenel Taveldal,"26 Testagatan, ZZ-7459 Provstad",ZZ-3163,30-44,housing_allowance,Follow-up scheduled.,FALSE,,SYNTHETIC
+R133,TST-156809-X,Olo Steindal,"56 Sampelgatan, ZZ-7494 Fiktivik",ZZ-7837,60-74,building_permit,Decision pending.,FALSE,,SYNTHETIC
+R134,TST-369931-X,Yoris Hestberg,"77 Exempelgatan, ZZ-6811 Fiktivik",ZZ-8892,45-59,waste_collection_query,Appointment requested.,FALSE,,SYNTHETIC
+R135,TST-139067-X,Coro Marlton,"54 Fiktivgatan, ZZ-3367 Fiktivik",ZZ-1612,60-74,building_permit,Appointment requested.,FALSE,,SYNTHETIC
+R136,TST-110745-X,Rosis Orrinford,"84 Demogatan, ZZ-9709 Provstad",ZZ-3356,45-59,school_enrolment,Awaiting documents.,FALSE,,SYNTHETIC
+R137,TST-319478-X,Zano Valdton,"96 Sampelgatan, ZZ-1885 Exempelby",ZZ-2034,18-29,parking_permit,Documents complete.,FALSE,,SYNTHETIC
+R138,TST-738265-X,Ula Quillton,"54 Exempelgatan, ZZ-4793 Testfors",ZZ-3684,18-29,building_permit,Follow-up scheduled.,FALSE,,SYNTHETIC
+R139,TST-946695-X,Alwyn Lornwick,"77 Demogatan, ZZ-4346 Provstad",ZZ-1596,30-44,school_enrolment,Appointment requested.,FALSE,,SYNTHETIC
+R140,TST-123800-X,Ala Valdton,"93 Fiktivgatan, ZZ-4628 Testfors",ZZ-5586,45-59,social_care_application,Documents complete.,FALSE,,SYNTHETIC
+R141,TST-265890-X,Haley Steinberg,"75 Provgatan, ZZ-5109 Provstad",ZZ-3637,75+,building_permit,Documents complete.,FALSE,,SYNTHETIC
+R142,TST-764970-X,Dalel Quillton,"20 Provgatan, ZZ-1397 Testfors",ZZ-2068,60-74,housing_allowance,Documents complete.,FALSE,,SYNTHETIC
+R143,TST-407826-X,Zanel Tavelham,"70 Fiktivgatan, ZZ-7080 Exempelby",ZZ-6362,30-44,school_enrolment,Decision pending.,FALSE,,SYNTHETIC
+R144,TST-048711-X,Jorey Steinham,"14 Provgatan, ZZ-7163 Exempelby",ZZ-9325,45-59,school_enrolment,Appointment requested.,FALSE,,SYNTHETIC
+R145,TST-094923-X,Hala Tavelton,"52 Mockgatan, ZZ-4199 Provstad",ZZ-4530,75+,parking_permit,Application received.,FALSE,,SYNTHETIC
+R146,TST-635140-X,Zanis Brookford,"70 Sampelgatan, ZZ-3042 Fiktivik",ZZ-4891,18-29,building_permit,Appointment requested.,FALSE,,SYNTHETIC
+R147,TST-451277-X,Brenik Tavelwick,"89 Exempelgatan, ZZ-8971 Testfors",ZZ-3646,45-59,building_permit,Appointment requested.,FALSE,,SYNTHETIC
+R148,TST-087521-X,Savik Brookberg,"38 Demogatan, ZZ-8951 Testfors",ZZ-6021,0-17,social_care_application,Documents complete.,FALSE,,SYNTHETIC
+R149,TST-333075-X,Marel Lornford,"53 Mockgatan, ZZ-1755 Exempelby",ZZ-5319,30-44,parking_permit,Awaiting documents.,FALSE,,SYNTHETIC
+R150,TST-346187-X,Fena Tavelwick,"67 Exempelgatan, ZZ-8773 Fiktivik",ZZ-9442,45-59,social_care_application,Follow-up scheduled.,FALSE,,SYNTHETIC
+R151,TST-728580-X,Halis Orrinwick,"59 Fiktivgatan, ZZ-1697 Provstad",ZZ-9043,75+,building_permit,Decision pending.,FALSE,,SYNTHETIC
+R152,TST-701765-X,Fena Brookby,"23 Exempelgatan, ZZ-2666 Provstad",ZZ-5394,45-59,housing_allowance,Follow-up scheduled.,FALSE,,SYNTHETIC
+R153,TST-288004-X,Wenis Orrinsen,"67 Testagatan, ZZ-4090 Testfors",ZZ-7552,45-59,waste_collection_query,Awaiting documents.,FALSE,,SYNTHETIC
+R154,TST-540248-X,Kelund Tavelham,"79 Fiktivgatan, ZZ-9031 Provstad",ZZ-6489,0-17,social_care_application,Appointment requested.,FALSE,,SYNTHETIC
+R155,TST-788911-X,Dalen Steinsen,"75 Provgatan, ZZ-9259 Exempelby",ZZ-5432,45-59,school_enrolment,Application received.,FALSE,,SYNTHETIC
+R156,TST-509894-X,Lunik Marlsen,"75 Testagatan, ZZ-5606 Provstad",ZZ-5918,45-59,waste_collection_query,Appointment requested.,FALSE,,SYNTHETIC
+R157,TST-871869-X,Perel Quillsen,"91 Demogatan, ZZ-3168 Testfors",ZZ-6058,45-59,building_permit,Awaiting documents.,FALSE,,SYNTHETIC
+R158,TST-636788-X,Brenis Taveldal,"28 Exempelgatan, ZZ-6001 Provstad",ZZ-7549,45-59,building_permit,Awaiting documents.,FALSE,,SYNTHETIC
+R159,TST-060245-X,Halund Drayham,"85 Fiktivgatan, ZZ-9603 Fiktivik",ZZ-1496,18-29,building_permit,Application received.,FALSE,,SYNTHETIC
+R160,TST-498398-X,Eley Lornberg,"42 Testagatan, ZZ-5933 Exempelby",ZZ-8651,75+,school_enrolment,Application received.,FALSE,,SYNTHETIC
+R161,TST-454531-X,Perund Draydal,"39 Mockgatan, ZZ-6350 Testfors",ZZ-7457,0-17,school_enrolment,Application received.,FALSE,,SYNTHETIC
+R162,TST-588264-X,Jorel Orrinton,"38 Mockgatan, ZZ-7997 Exempelby",ZZ-8015,18-29,school_enrolment,Documents complete.,FALSE,,SYNTHETIC
+R163,TST-576216-X,Marund Valdsen,"30 Testagatan, ZZ-1444 Fiktivik",ZZ-7774,30-44,parking_permit,Awaiting documents.,FALSE,,SYNTHETIC
+R164,TST-159684-X,Fenra Hestsen,"98 Sampelgatan, ZZ-3347 Testfors",ZZ-4766,75+,social_care_application,Decision pending.,FALSE,,SYNTHETIC
+R165,TST-893484-X,Zaney Brookberg,"47 Provgatan, ZZ-9868 Exempelby",ZZ-9662,0-17,housing_allowance,Decision pending.,FALSE,,SYNTHETIC
+R166,TST-718051-X,Marik Taveldal,"68 Sampelgatan, ZZ-8459 Fiktivik",ZZ-7850,75+,school_enrolment,Decision pending.,FALSE,,SYNTHETIC
+R167,TST-173961-X,Norund Lornsen,"83 Sampelgatan, ZZ-2060 Fiktivik",ZZ-1134,18-29,school_enrolment,Application received.,FALSE,,SYNTHETIC
+R168,TST-729243-X,Keley Brookford,"15 Fiktivgatan, ZZ-1326 Testfors",ZZ-1544,60-74,school_enrolment,Follow-up scheduled.,FALSE,,SYNTHETIC
+R169,TST-253246-X,Sava Steinham,"4 Testagatan, ZZ-1001 Fiktivik",ZZ-5866,75+,housing_allowance,Appointment requested.,FALSE,,SYNTHETIC
+R170,TST-897310-X,Kelra Ashdal,"13 Demogatan, ZZ-1862 Testfors",ZZ-9070,18-29,school_enrolment,Application received.,FALSE,,SYNTHETIC
+R171,TST-079916-X,Fenen Fennberg,"65 Exempelgatan, ZZ-1715 Testfors",ZZ-6721,75+,housing_allowance,Application received.,FALSE,,SYNTHETIC
+R172,TST-679396-X,Elund Quillton,"70 Exempelgatan, ZZ-5417 Fiktivik",ZZ-8269,75+,waste_collection_query,Follow-up scheduled.,FALSE,,SYNTHETIC
+R173,TST-754524-X,Garund Hestdal,"24 Sampelgatan, ZZ-5612 Exempelby",ZZ-6555,75+,building_permit,Awaiting documents.,FALSE,,SYNTHETIC
+R174,TST-692334-X,Rosel Drayton,"38 Sampelgatan, ZZ-1039 Provstad",ZZ-3314,60-74,housing_allowance,Decision pending.,FALSE,,SYNTHETIC
+R175,TST-772007-X,Norund Ashberg,"23 Demogatan, ZZ-3822 Provstad",ZZ-6372,18-29,parking_permit,Decision pending.,FALSE,,SYNTHETIC
+R176,TST-451104-X,Halwyn Lornsen,"82 Fiktivgatan, ZZ-7977 Fiktivik",ZZ-7325,0-17,school_enrolment,Application received.,FALSE,,SYNTHETIC
+R177,TST-711907-X,Lunra Orrinby,"98 Fiktivgatan, ZZ-4563 Exempelby",ZZ-1475,30-44,building_permit,Application received.,FALSE,,SYNTHETIC
+R178,TST-173414-X,Dalra Marlsen,"10 Sampelgatan, ZZ-2281 Fiktivik",ZZ-7452,60-74,building_permit,Documents complete.,FALSE,,SYNTHETIC
+R179,TST-917409-X,Olwyn Draysen,"26 Fiktivgatan, ZZ-3357 Provstad",ZZ-3071,30-44,housing_allowance,Decision pending.,FALSE,,SYNTHETIC
+R180,TST-088324-X,Olen Ashsen,"74 Mockgatan, ZZ-4726 Fiktivik",ZZ-6972,45-59,parking_permit,Decision pending.,FALSE,,SYNTHETIC
+R181,TST-018493-X,Ivra Taveldal,"79 Mockgatan, ZZ-7413 Fiktivik",ZZ-5521,60-74,building_permit,Appointment requested.,FALSE,,SYNTHETIC
+R182,TST-868507-X,Olik Marlby,"65 Demogatan, ZZ-5599 Testfors",ZZ-3077,75+,parking_permit,Documents complete.,FALSE,,SYNTHETIC
+R183,TST-018819-X,Ulik Tavelford,"1 Exempelgatan, ZZ-4313 Exempelby",ZZ-2079,45-59,parking_permit,Documents complete.,FALSE,,SYNTHETIC
+R184,TST-167052-X,Brenen Valdford,"90 Demogatan, ZZ-1221 Fiktivik",ZZ-5259,45-59,housing_allowance,Follow-up scheduled.,FALSE,,SYNTHETIC
+R185,TST-640247-X,Brenen Quillby,"34 Fiktivgatan, ZZ-9872 Provstad",ZZ-3474,75+,school_enrolment,Awaiting documents.,FALSE,,SYNTHETIC
+R186,TST-624989-X,Perel Marlford,"22 Demogatan, ZZ-5245 Testfors",ZZ-8995,75+,building_permit,Awaiting documents.,FALSE,,SYNTHETIC
+R187,TST-556421-X,Rosen Valdwick,"32 Provgatan, ZZ-1509 Testfors",ZZ-8978,45-59,school_enrolment,Follow-up scheduled.,FALSE,,SYNTHETIC
+R188,TST-941686-X,Vala Steinwick,"41 Exempelgatan, ZZ-5147 Fiktivik",ZZ-5550,0-17,school_enrolment,Follow-up scheduled.,FALSE,,SYNTHETIC
+R189,TST-703377-X,Yoris Steinton,"86 Provgatan, ZZ-4921 Provstad",ZZ-1456,45-59,parking_permit,Awaiting documents.,FALSE,,SYNTHETIC
+R190,TST-639847-X,Wenis Taveldal,"93 Demogatan, ZZ-3318 Provstad",ZZ-3290,45-59,school_enrolment,Decision pending.,FALSE,,SYNTHETIC
+R191,TST-638972-X,Joro Drayham,"90 Fiktivgatan, ZZ-3635 Exempelby",ZZ-8964,45-59,building_permit,Documents complete.,FALSE,,SYNTHETIC
+R192,TST-928930-X,Yorund Draysen,"69 Testagatan, ZZ-7464 Provstad",ZZ-2525,75+,school_enrolment,Documents complete.,FALSE,,SYNTHETIC
+R193,TST-336531-X,Corwyn Drayham,"86 Fiktivgatan, ZZ-2049 Provstad",ZZ-6927,60-74,parking_permit,Appointment requested.,FALSE,,SYNTHETIC
+R194,TST-431162-X,Garey Brookby,"13 Provgatan, ZZ-2401 Exempelby",ZZ-4116,45-59,building_permit,Decision pending.,FALSE,,SYNTHETIC
+R195,TST-224033-X,Olwyn Fennby,"68 Testagatan, ZZ-7119 Testfors",ZZ-7811,30-44,building_permit,Follow-up scheduled.,FALSE,,SYNTHETIC
+R196,TST-097636-X,Quina Lornsen,"84 Provgatan, ZZ-9805 Fiktivik",ZZ-7778,45-59,parking_permit,Documents complete.,FALSE,,SYNTHETIC
+R197,TST-777992-X,Corwyn Fennby,"54 Demogatan, ZZ-5783 Fiktivik",ZZ-8891,18-29,school_enrolment,Application received.,FALSE,,SYNTHETIC
+R198,TST-647681-X,Wenik Ashberg,"90 Demogatan, ZZ-7839 Exempelby",ZZ-3858,75+,parking_permit,Application received.,FALSE,,SYNTHETIC
+R199,TST-597578-X,Iven Brooksen,"19 Testagatan, ZZ-4813 Exempelby",ZZ-2367,45-59,social_care_application,Appointment requested.,FALSE,,SYNTHETIC
+R200,TST-278698-X,Savo Orrinberg,"11 Provgatan, ZZ-9516 Provstad",ZZ-8019,18-29,social_care_application,Decision pending.,FALSE,,SYNTHETIC

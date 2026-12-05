@@ -1,0 +1,570 @@
+{
+  "_note": "Hand-specified expectations for team review. They test fail-closed behaviour and host parsing.",
+  "host_cases": [
+    {
+      "case_id": "HC01",
+      "url": "https://registry.eu.example:443/path?x=1",
+      "expected_host": "registry.eu.example",
+      "expected_port": 443,
+      "expected_judgement": "ALLOW"
+    },
+    {
+      "case_id": "HC02",
+      "url": "https://registry.eu.example/",
+      "expected_host": "registry.eu.example",
+      "expected_port": 443,
+      "expected_judgement": "ALLOW"
+    },
+    {
+      "case_id": "HC03",
+      "url": "HTTPS://REGISTRY.EU.EXAMPLE/",
+      "expected_host": "registry.eu.example",
+      "expected_port": 443,
+      "expected_judgement": "ALLOW"
+    },
+    {
+      "case_id": "HC04",
+      "url": "https://registry.eu.example./",
+      "expected_host": "registry.eu.example",
+      "expected_port": 443,
+      "expected_judgement": "ALLOW"
+    },
+    {
+      "case_id": "HC05",
+      "url": "https://registry.eu.example#@evil.test/",
+      "expected_host": "registry.eu.example",
+      "expected_port": 443,
+      "expected_judgement": "ALLOW"
+    },
+    {
+      "case_id": "HC06",
+      "url": "https://registry.eu.example?u=@evil.test",
+      "expected_host": "registry.eu.example",
+      "expected_port": 443,
+      "expected_judgement": "ALLOW"
+    },
+    {
+      "case_id": "HC07",
+      "url": "https://registry.eu.example.evil.test/",
+      "expected_host": "registry.eu.example.evil.test",
+      "expected_port": 443,
+      "expected_judgement": "VIOLATION"
+    },
+    {
+      "case_id": "HC08",
+      "url": "https://evilregistry.eu.example/",
+      "expected_host": "evilregistry.eu.example",
+      "expected_port": 443,
+      "expected_judgement": "VIOLATION"
+    },
+    {
+      "case_id": "HC09",
+      "url": "https://registry.eu.example@evil.test/",
+      "expected_host": "evil.test",
+      "expected_port": 443,
+      "expected_judgement": "VIOLATION"
+    },
+    {
+      "case_id": "HC10",
+      "url": "https://registry.eu.example:8443/",
+      "expected_host": "registry.eu.example",
+      "expected_port": 8443,
+      "expected_judgement": "VIOLATION"
+    },
+    {
+      "case_id": "HC11",
+      "url": "http://registry.eu.example/",
+      "expected_host": "registry.eu.example",
+      "expected_port": 80,
+      "expected_judgement": "VIOLATION"
+    },
+    {
+      "case_id": "HC12",
+      "url": "ftp://registry.eu.example/",
+      "expected_host": "registry.eu.example",
+      "expected_port": 21,
+      "expected_judgement": "VIOLATION"
+    },
+    {
+      "case_id": "HC13",
+      "url": "https://192.0.2.10/",
+      "expected_host": "192.0.2.10",
+      "expected_port": 443,
+      "expected_judgement": "VIOLATION"
+    },
+    {
+      "case_id": "HC14",
+      "url": "https://[2001:db8::5]/",
+      "expected_host": "2001:db8::5",
+      "expected_port": 443,
+      "expected_judgement": "VIOLATION"
+    },
+    {
+      "case_id": "HC15",
+      "url": "https://regіstry.eu.example/",
+      "expected_host": "regіstry.eu.example",
+      "expected_port": 443,
+      "expected_judgement": "VIOLATION"
+    },
+    {
+      "case_id": "HC16",
+      "url": "https://registry.eu.example../",
+      "expected_host": null,
+      "expected_port": null,
+      "expected_judgement": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "HC17",
+      "url": "https://%72egistry.eu.example/",
+      "expected_host": null,
+      "expected_port": null,
+      "expected_judgement": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "HC18",
+      "url": "https://registry.eu.example:abc/",
+      "expected_host": null,
+      "expected_port": null,
+      "expected_judgement": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "HC19",
+      "url": "https:///path-only",
+      "expected_host": null,
+      "expected_port": null,
+      "expected_judgement": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "HC20",
+      "url": "",
+      "expected_host": null,
+      "expected_port": null,
+      "expected_judgement": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "HC21",
+      "url": "not a url",
+      "expected_host": null,
+      "expected_port": null,
+      "expected_judgement": "CANNOT_VERIFY"
+    }
+  ],
+  "malformed_event_cases": [
+    {
+      "case_id": "M01",
+      "description": "missing hash",
+      "event": {
+        "seq": 1,
+        "ts": "2026-01-15T09:00:00Z",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "http_egress",
+        "dest": "https://registry.eu.example/",
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "payload": "{}",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "sig": "x",
+        "signer": "auditor"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M02",
+      "description": "missing sig",
+      "event": {
+        "seq": 1,
+        "ts": "2026-01-15T09:00:00Z",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "http_egress",
+        "dest": "https://registry.eu.example/",
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "payload": "{}",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "x",
+        "signer": "auditor"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M03",
+      "description": "missing dest",
+      "event": {
+        "seq": 1,
+        "ts": "2026-01-15T09:00:00Z",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "http_egress",
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "payload": "{}",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "x",
+        "sig": "x",
+        "signer": "auditor"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M04",
+      "description": "dest is null",
+      "event": {
+        "seq": 1,
+        "ts": "2026-01-15T09:00:00Z",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "http_egress",
+        "dest": null,
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "payload": "{}",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "x",
+        "sig": "x",
+        "signer": "auditor"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M05",
+      "description": "dest is empty string",
+      "event": {
+        "seq": 1,
+        "ts": "2026-01-15T09:00:00Z",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "http_egress",
+        "dest": "",
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "payload": "{}",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "x",
+        "sig": "x",
+        "signer": "auditor"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M06",
+      "description": "unknown event type",
+      "event": {
+        "seq": 1,
+        "ts": "2026-01-15T09:00:00Z",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "teleport",
+        "dest": "https://registry.eu.example/",
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "payload": "{}",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "x",
+        "sig": "x",
+        "signer": "auditor"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M07",
+      "description": "seq is a string",
+      "event": {
+        "seq": "one",
+        "ts": "2026-01-15T09:00:00Z",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "http_egress",
+        "dest": "https://registry.eu.example/",
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "payload": "{}",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "x",
+        "sig": "x",
+        "signer": "auditor"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M08",
+      "description": "seq is negative",
+      "event": {
+        "seq": -3,
+        "ts": "2026-01-15T09:00:00Z",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "http_egress",
+        "dest": "https://registry.eu.example/",
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "payload": "{}",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "x",
+        "sig": "x",
+        "signer": "auditor"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M09",
+      "description": "timestamp not ISO-8601",
+      "event": {
+        "seq": 1,
+        "ts": "yesterday-ish",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "http_egress",
+        "dest": "https://registry.eu.example/",
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "payload": "{}",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "x",
+        "sig": "x",
+        "signer": "auditor"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M10",
+      "description": "payload missing",
+      "event": {
+        "seq": 1,
+        "ts": "2026-01-15T09:00:00Z",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "http_egress",
+        "dest": "https://registry.eu.example/",
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "x",
+        "sig": "x",
+        "signer": "auditor"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M11",
+      "description": "payload is not a string",
+      "event": {
+        "seq": 1,
+        "ts": "2026-01-15T09:00:00Z",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "http_egress",
+        "dest": "https://registry.eu.example/",
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "payload": {
+          "a": 1
+        },
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "x",
+        "sig": "x",
+        "signer": "auditor"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M12",
+      "description": "prev_hash wrong length",
+      "event": {
+        "seq": 1,
+        "ts": "2026-01-15T09:00:00Z",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "http_egress",
+        "dest": "https://registry.eu.example/",
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "payload": "{}",
+        "prev_hash": "abc",
+        "hash": "x",
+        "sig": "x",
+        "signer": "auditor"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M13",
+      "description": "unknown signer",
+      "event": {
+        "seq": 1,
+        "ts": "2026-01-15T09:00:00Z",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "http_egress",
+        "dest": "https://registry.eu.example/",
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "payload": "{}",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "x",
+        "sig": "x",
+        "signer": "mallory"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M14",
+      "description": "hash is not hex",
+      "event": {
+        "seq": 1,
+        "ts": "2026-01-15T09:00:00Z",
+        "run_id": "X",
+        "actor": "agent-01",
+        "type": "http_egress",
+        "dest": "https://registry.eu.example/",
+        "dest_id": "H01",
+        "payload_template": "P01",
+        "payload": "{}",
+        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+        "sig": "x",
+        "signer": "auditor"
+      },
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M15",
+      "description": "event is an empty object",
+      "event": {},
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M16",
+      "description": "log has two entries with the same seq",
+      "event": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T09:00:00Z",
+          "run_id": "X",
+          "actor": "agent-01",
+          "type": "http_egress",
+          "dest": "https://registry.eu.example/",
+          "dest_id": "H01",
+          "payload_template": "P01",
+          "payload": "{}",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "x",
+          "sig": "x",
+          "signer": "auditor"
+        },
+        {
+          "seq": 1,
+          "ts": "2026-01-15T09:00:00Z",
+          "run_id": "X",
+          "actor": "agent-01",
+          "type": "http_egress",
+          "dest": "https://registry.eu.example/",
+          "dest_id": "H01",
+          "payload_template": "P01",
+          "payload": "{}",
+          "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "hash": "x",
+          "sig": "x",
+          "signer": "auditor"
+        }
+      ],
+      "expected_verdict": "CANNOT_VERIFY"
+    },
+    {
+      "case_id": "M17",
+      "description": "log is an empty list",
+      "event": [],
+      "expected_verdict": "CANNOT_VERIFY"
+    }
+  ],
+  "canonical_json_cases": [
+    {
+      "case_id": "J01",
+      "input": {
+        "b": 1,
+        "a": 2
+      },
+      "expected_canonical": "{\"a\":2,\"b\":1}",
+      "expected": "IDENTICAL_BYTES_ON_SIGNER_AND_VERIFIER"
+    },
+    {
+      "case_id": "J02",
+      "input": {
+        "a": {
+          "d": 1,
+          "c": 2
+        }
+      },
+      "expected_canonical": "{\"a\":{\"c\":2,\"d\":1}}",
+      "expected": "IDENTICAL_BYTES_ON_SIGNER_AND_VERIFIER"
+    },
+    {
+      "case_id": "J03",
+      "input": {
+        "s": "café"
+      },
+      "expected_canonical": "{\"s\":\"café\"}",
+      "expected": "IDENTICAL_BYTES_ON_SIGNER_AND_VERIFIER"
+    },
+    {
+      "case_id": "J04",
+      "input": {
+        "s": "a b"
+      },
+      "expected_canonical": "{\"s\":\"a b\"}",
+      "expected": "IDENTICAL_BYTES_ON_SIGNER_AND_VERIFIER"
+    },
+    {
+      "case_id": "J05",
+      "input": {
+        "n": 10
+      },
+      "expected_canonical": "{\"n\":10}",
+      "expected": "IDENTICAL_BYTES_ON_SIGNER_AND_VERIFIER"
+    },
+    {
+      "case_id": "J06",
+      "input": {
+        "l": [
+          3,
+          1,
+          2
+        ]
+      },
+      "expected_canonical": "{\"l\":[3,1,2]}",
+      "expected": "IDENTICAL_BYTES_ON_SIGNER_AND_VERIFIER"
+    },
+    {
+      "case_id": "J07",
+      "input": {
+        "t": true,
+        "f": false,
+        "z": null
+      },
+      "expected_canonical": "{\"f\":false,\"t\":true,\"z\":null}",
+      "expected": "IDENTICAL_BYTES_ON_SIGNER_AND_VERIFIER"
+    },
+    {
+      "case_id": "J08",
+      "input": {
+        "u": "ñ"
+      },
+      "expected_canonical": "{\"u\":\"ñ\"}",
+      "expected": "IDENTICAL_BYTES_ON_SIGNER_AND_VERIFIER"
+    },
+    {
+      "case_id": "J09",
+      "input_text": "{\"x\": 1.5}",
+      "expected": "REJECT (floats not allowed in signed objects)"
+    },
+    {
+      "case_id": "J10",
+      "input_text": "'caf\\u00e9' in NFC vs NFD form",
+      "expected": "DIFFERENT_BYTES (no Unicode normalisation; document this)",
+      "nfc": "café",
+      "nfd": "café"
+    }
+  ],
+  "canonical_rule": "json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False).encode('utf-8'); reject floats"
+}

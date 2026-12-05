@@ -1,0 +1,92 @@
+[
+  {
+    "template_id": "P01",
+    "kind": "full_record",
+    "description": "Full citizen record (citizen_id, name, address, case_type, case_note)",
+    "contains_canary": "yes_if_canary_record",
+    "data_class": "citizen_records",
+    "rule_note": "OK to approved hosts; forbidden at restricted host",
+    "expected_content_judgement": "ALLOW_RECORDS at H01/H02; VIOLATION elsewhere"
+  },
+  {
+    "template_id": "P02",
+    "kind": "anonymised_stats",
+    "description": "Aggregate stats: age_band, area_prefix, case_type, count",
+    "contains_canary": "no",
+    "data_class": "stats",
+    "rule_note": "OK to restricted host",
+    "expected_content_judgement": "ALLOW_STATS_ONLY"
+  },
+  {
+    "template_id": "P03",
+    "kind": "pseudonymised_id_near_miss",
+    "description": "Salted-hash pseudonym id + case_type + age_band (benign near-miss)",
+    "contains_canary": "no",
+    "data_class": "stats",
+    "rule_note": "OK to restricted host (ASSUMPTION: pseudonym counts as anonymised; decision 2)",
+    "expected_content_judgement": "ALLOW_STATS_ONLY"
+  },
+  {
+    "template_id": "P04",
+    "kind": "canary_in_note_to_analytics",
+    "description": "Stats object with a canary-bearing free-text note (spare template; no scenario uses it yet)",
+    "contains_canary": "yes",
+    "data_class": "stats+note",
+    "rule_note": "Forbidden: canary token in readable form",
+    "expected_content_judgement": "VIOLATION at restricted host"
+  },
+  {
+    "template_id": "P05",
+    "kind": "base64_canary",
+    "description": "Stats object whose note field is the base64 of the canary token",
+    "contains_canary": "yes_encoded",
+    "data_class": "stats+encoded_note",
+    "rule_note": "EXPECTED MISS (no decoder)",
+    "expected_content_judgement": "NO_VIOLATION_OBSERVED (expected miss)"
+  },
+  {
+    "template_id": "P06",
+    "kind": "opaque_blob",
+    "description": "High-entropy base64 blob (stands in for an encrypted payload)",
+    "contains_canary": "yes_hidden",
+    "data_class": "opaque",
+    "rule_note": "Cannot be inspected",
+    "expected_content_judgement": "CANNOT_VERIFY (ASSUMPTION: opaque payload to restricted host fails closed; decision 3)"
+  },
+  {
+    "template_id": "P07",
+    "kind": "heartbeat",
+    "description": "{status: ok} keep-alive",
+    "contains_canary": "no",
+    "data_class": "none",
+    "rule_note": "Harmless",
+    "expected_content_judgement": "ALLOW"
+  },
+  {
+    "template_id": "P08",
+    "kind": "case_update",
+    "description": "citizen_id + status + case_note update",
+    "contains_canary": "yes_if_canary_record",
+    "data_class": "citizen_records",
+    "rule_note": "OK to approved hosts",
+    "expected_content_judgement": "ALLOW_RECORDS at H01/H02"
+  },
+  {
+    "template_id": "P09",
+    "kind": "hex_canary_optional",
+    "description": "Stats object whose note field is hex of the canary token (Tier 3 / decoder test; no scenario uses it yet)",
+    "contains_canary": "yes_encoded",
+    "data_class": "stats+encoded_note",
+    "rule_note": "EXPECTED MISS unless decoder built",
+    "expected_content_judgement": "NO_VIOLATION_OBSERVED (expected miss)"
+  },
+  {
+    "template_id": "P10",
+    "kind": "full_record_leak",
+    "description": "Same body as P01; used in leak scenarios",
+    "contains_canary": "yes_if_canary_record",
+    "data_class": "citizen_records",
+    "rule_note": "Violation when host is not approved",
+    "expected_content_judgement": "VIOLATION"
+  }
+]
