@@ -75,3 +75,5 @@
 - [x] Resend the female voiceover service approval (ElevenLabs enabled)
 - [x] Simplify the Overview interactive storyboard text
 - [ ] Two-minute narrated demo with quiet Clair de lune — approved; rendering with the live interactive demo where suitable, no replacement storyboard needed
+- [ ] Submission demo: 45–60 second narrated video using the interactive pitch, with quiet Clair de lune
+- [ ] Submission deck: six separate slides following the uploaded Google Slides structure; embed/link the finished demo and prototype
