@@ -28,7 +28,7 @@ const limits = [
   },
   {
     title: "Disguised data",
-    text: "A vendor could adapt to what the checker looks for. Encoded or unreadable data can hide the tracer records.",
+    text: "A vendor could adapt to what the checker looks for. The checker now decodes common encodings (base64, hex), but encryption or a new disguise can still hide the tracer records.",
     Icon: Binary,
   },
   {
@@ -56,7 +56,7 @@ const attempts = [
   {
     id: "base64_canary",
     tried: "Hid a tracer token in encoded text",
-    shows: "The checker may miss a tracer token it cannot recognise.",
+    shows: "Caught after the checker learned to decode encoded text. Other disguises may still slip past.",
   },
   {
     id: "truncate_tail_no_checkpoint",
@@ -66,7 +66,7 @@ const attempts = [
   {
     id: "rewrite_vendor_key",
     tried: "Rewrote the whole log with the vendor’s key",
-    shows: "Trust depends on who holds the signing key.",
+    shows: "Caught: the checker now refuses any record not signed by the independent auditor.",
   },
   {
     id: "witness_bypass",

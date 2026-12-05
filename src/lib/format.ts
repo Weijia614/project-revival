@@ -28,6 +28,7 @@ const reasons: Record<string, string> = {
   CLAIM_INVALID: "The signed promise itself does not check out",
   MALFORMED_EVENT: "A recorded event is incomplete",
   DEST_UNREADABLE: "A destination address could not be read",
+  UNTRUSTED_SIGNER: "Record was signed by the vendor, not the independent auditor",
   NONE: "",
 };
 export const familyName = (code: string) => families[code] ?? code;

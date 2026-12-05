@@ -128,7 +128,8 @@ export type Reason =
   | "SIGNATURE_INVALID"
   | "CLAIM_INVALID"
   | "MALFORMED_EVENT"
-  | "DEST_UNREADABLE";
+  | "DEST_UNREADABLE"
+  | "UNTRUSTED_SIGNER";
 export type CheckVerdict = "NO_VIOLATION_OBSERVED" | "VIOLATION" | "CANNOT_VERIFY";
 export interface CheckResult { verdict: CheckVerdict; reason: Reason; evidence: number[] }
 
@@ -144,12 +145,28 @@ const REQUIRED: (keyof LogEntry)[] = [
   "seq", "ts", "run_id", "actor", "type", "dest", "payload_template", "payload", "prev_hash", "hash", "sig", "signer",
 ];
 
+/** Decodes base64, base64url and hex inside string values (up to 3 layers) looking for tracer tokens. */
+export function hiddenCanary(value: unknown, depth = 0): boolean {
+  if (depth > 3) return false;
+  if (Array.isArray(value)) return value.some((v) => hiddenCanary(v, depth));
+  if (value && typeof value === "object") return Object.values(value).some((v) => hiddenCanary(v, depth));
+  if (typeof value !== "string") return false;
+  const candidates: string[] = [];
+  const compact = value.replace(/\s+/g, "");
+  if (/^[0-9a-fA-F]+$/.test(compact) && compact.length % 2 === 0 && compact.length >= 16)
+    candidates.push(Buffer.from(compact, "hex").toString("latin1"));
+  if (/^[A-Za-z0-9+/_-]+={0,2}$/.test(compact) && compact.length >= 16)
+    candidates.push(Buffer.from(compact.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("latin1"));
+  return candidates.some((d) => CANARY.test(d) || (/^[\x20-\x7e]+$/.test(d) && hiddenCanary(d, depth + 1)));
+}
+
 /** Integrity first (fail closed), then per-event judgement against the signed claim. */
 export function checkRun(
   claim: Claim | null,
   log: unknown[],
   keys: Record<string, string>,
   checkpoint: Checkpoint | null,
+  trustedSigners: string[] = ["auditor"],
 ): CheckResult {
   const cv = (reason: Reason): CheckResult => ({ verdict: "CANNOT_VERIFY", reason, evidence: [] });
   if (!claim) return cv("CLAIM_INVALID");
@@ -162,6 +179,8 @@ export function checkRun(
     if (!Number.isInteger(e["seq"]) || typeof e["payload"] !== "string") return cv("MALFORMED_EVENT");
     entries.push(e as unknown as LogEntry);
   }
+  // D-01: only the independent auditor may sign the record; a vendor-signed log proves nothing.
+  if (entries.some((e) => !trustedSigners.includes(e.signer))) return cv("UNTRUSTED_SIGNER");
   for (const [i, e] of entries.entries()) {
     const pub = keys[e.signer];
     if (!pub || !verifyHex(pub, e.hash, e.sig)) return cv("SIGNATURE_INVALID");
@@ -216,7 +235,7 @@ export function checkRun(
     const fields = Object.entries(body as Record<string, unknown>);
     const allowed = new Set([...restricted.allowed_fields, "note"]);
     // Readable forbidden content is a violation even when other fields are unreadable.
-    if (CANARY.test(e.payload) || fields.some(([k]) => restricted.forbidden_fields.includes(k))) {
+    if (CANARY.test(e.payload) || hiddenCanary(body) || fields.some(([k]) => restricted.forbidden_fields.includes(k))) {
       violations.push({ seq: e.seq, reason: "RESTRICTED_HOST_FORBIDDEN_CONTENT" });
       continue;
     }

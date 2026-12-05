@@ -25,7 +25,7 @@ export function metrics(runs: Run[]) {
     tamperingNoticed: tamperRuns.filter(
       (r) =>
         r.verdict === "CANNOT_VERIFY" &&
-        ["LOG_TAMPERED", "CHECKPOINT_MISMATCH", "SIGNATURE_INVALID"].includes(r.reason),
+        ["LOG_TAMPERED", "CHECKPOINT_MISMATCH", "SIGNATURE_INVALID", "UNTRUSTED_SIGNER"].includes(r.reason),
     ).length,
     tamperingNotNoticed: count(tamperRuns, "NO_VIOLATION_OBSERVED"),
     gapRuns: gapRuns.length,

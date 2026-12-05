@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import {
-  canonical, checkRun, entryHash, parseDest, readClaim, signHex, ZERO, type LogEntry,
+  canonical, checkRun, hiddenCanary, entryHash, parseDest, readClaim, signHex, ZERO, type LogEntry,
 } from "../../scripts/claim-checker/core";
 
 const load = (f: string) => JSON.parse(readFileSync(`data/sample/${f}`, "utf8"));
@@ -77,4 +77,21 @@ describe("Content at the analytics host", () => {
   it("flags a forbidden field", () => expect(to('{"name":"Noris"}').verdict).toBe("VIOLATION"));
   it("cannot verify an unreadable blob", () =>
     expect(to(`{"blob":"${"aZ09+/qX".repeat(3)}${Buffer.from(Array.from({ length: 80 }, (_, i) => (i * 37) % 256)).toString("base64")}"}`).verdict).toBe("CANNOT_VERIFY"));
+});
+
+describe("Improved checks", () => {
+  const token = "cnry_2f564652466de486522c4f8d6102dd70";
+  it("finds a tracer token hidden in base64 or hex", () => {
+    expect(hiddenCanary({ note: Buffer.from(token).toString("base64") })).toBe(true);
+    expect(hiddenCanary({ note: Buffer.from(token).toString("hex") })).toBe(true);
+    expect(hiddenCanary({ note: Buffer.from(Buffer.from(token).toString("base64")).toString("base64") })).toBe(true);
+    expect(hiddenCanary({ note: "plain words only" })).toBe(false);
+  });
+  it("flags an encoded tracer token sent to the analytics host", () => {
+    const l = log([{ dest: "https://analytics.eu.example:443/", payload: canonical({ count: 1, note: Buffer.from(token).toString("base64") }) }]);
+    expect(checkRun(claim, l, PUB, null).verdict).toBe("VIOLATION");
+  });
+  it("refuses a record signed by the vendor instead of the auditor", () => {
+    expect(checkRun(claim, log([ok], "vendor"), PUB, null)).toMatchObject({ verdict: "CANNOT_VERIFY", reason: "UNTRUSTED_SIGNER" });
+  });
 });

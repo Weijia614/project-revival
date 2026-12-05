@@ -79,15 +79,15 @@ describe("Counts on the supplied scenarios", () => {
     const m = metrics(RESULTS?.runs ?? []);
     expect([m.everydayFlagged, m.everyday, m.everydayCannotVerify]).toEqual([0, 300, 0]);
   });
-  it("reports 70 of 100 leaks flagged, 10 unknown, and 20 not flagged", () => {
+  it("reports 80 of 100 leaks flagged, 10 unknown, and 10 not flagged", () => {
     const m = metrics(RESULTS?.runs ?? []);
     expect([m.leaksFlagged, m.leakRuns, m.leaksCannotVerify, m.leaksNotFlagged]).toEqual([
-      70, 100, 10, 20,
+      80, 100, 10, 10,
     ]);
   });
-  it("counts 12 of 18 tampering attempts noticed separately from leak detection", () => {
+  it("counts 15 of 18 tampering attempts noticed separately from leak detection", () => {
     const m = metrics(RESULTS?.runs ?? []);
-    expect([m.tamperingNoticed, m.tamperRuns, m.leaksFlagged]).toEqual([12, 18, 70]);
+    expect([m.tamperingNoticed, m.tamperRuns, m.leaksFlagged]).toEqual([15, 18, 80]);
   });
   it("reports all 6 innocent record gaps as Cannot verify", () => {
     const m = metrics(RESULTS?.runs ?? []);

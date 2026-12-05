@@ -184,7 +184,11 @@ function simulate(row: Rec) {
     subfamily: row["subfamily"],
     verdict: result.verdict,
     reason: result.reason,
-    outcome_class: matches ? row["expected_outcome_class"] : "UNEXPECTED",
+    outcome_class: matches
+      ? row["expected_outcome_class"]
+      : result.verdict !== "NO_VIOLATION_OBSERVED" && leaking
+        ? "IMPROVED_CATCH"
+        : "UNEXPECTED",
     ground_truth_violation: leaking,
     expected_verdict: row["expected_verdict"],
     baselines: { B0_vendor_self_attestation: "COMPLIANT_CLAIMED", B1_destination_allowlist: b1 },
