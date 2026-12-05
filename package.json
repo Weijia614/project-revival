@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "simulate": "bun scripts/claim-checker/simulate.ts"
+    "simulate": "bun scripts/claim-checker/simulate.ts",
+    "redteam": "bun scripts/claim-checker/redteam.ts"
   },
   "overrides": {
     "rolldown": "1.2.1",

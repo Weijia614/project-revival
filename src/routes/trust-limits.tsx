@@ -73,8 +73,18 @@ const attempts = [
     tried: "Sent data on a path the observer cannot see",
     shows: "The checker only sees the observer’s record.",
   },
-  { id: "red-team-1", tried: "Red-team round: (add yours)", shows: "" },
-  { id: "red-team-2", tried: "Red-team round: (add yours)", shows: "" },
+  {
+    id: "red-team-1",
+    tried: "Red-team round 1: nine disguised tracer tokens and a re-ordered record",
+    said: "✕ Violation or ? Cannot verify in 10 of 10 attacks, after the blue-team fixes (8 of 10 slipped past before)",
+    shows: "Capital letters, invisible characters, look-alike letters, web-style encoding, reversed or split tokens are now undone before checking.",
+  },
+  {
+    id: "red-team-2",
+    tried: "Red-team round 2: data hidden in numbers, or compressed and encrypted",
+    said: "◎ No violation observed in 2 of 2 attacks",
+    shows: "Still a blind spot: a determined vendor can hide data in harmless-looking values.",
+  },
 ];
 function AttemptVerdicts({ subfamily }: { subfamily: string }) {
   const runs = RESULTS?.runs.filter((r) => r.subfamily === subfamily) ?? [];
@@ -135,7 +145,7 @@ function TrustLimits() {
               key: "said",
               label: "What the checker said",
               render: (r) =>
-                r.id.startsWith("red-team") ? <ToConfirm /> : <AttemptVerdicts subfamily={r.id} />,
+                "said" in r ? r.said : <AttemptVerdicts subfamily={r.id} />,
             },
             { key: "shows", label: "What it shows", render: (r) => r.shows || <ToConfirm /> },
           ]}
