@@ -1,11 +1,10 @@
 import type { Run } from "@/data/types";
 
-// Everyday runs are left out of the scenario browser: they are the quiet
-// baseline, and the Results page already reports how all of them went
-// (user request, Dec 2026).
-const EVERYDAY_FAMILY = "A0";
-// Families left out of the scenario browser at the team's request.
-const HIDDEN_FAMILIES = new Set([EVERYDAY_FAMILY, "A1", "A4"]);
+// Families left out of the scenario browser at the team's request: everyday
+// (A0), wrong-place (A1), disguised (A4), tampering (A5) and around-the-
+// observer (A6) runs are all hidden there (Dec 2026). The full results still
+// count every run on the Results page.
+const HIDDEN_FAMILIES = new Set(["A0", "A1", "A4", "A5", "A6"]);
 
 // Wrong-place cases must stay distinct even when they share a subfamily.
 export function scenarioDestination(run: Run): string | undefined {
@@ -21,9 +20,13 @@ export function scenarioKey(run: Run): string {
   return JSON.stringify([run.family, run.subfamily, scenarioDestination(run) ?? null]);
 }
 
-export function scenarioTitle(run: Run): string {
-  const destination = scenarioDestination(run);
-  return destination ? `${run.title} — ${destination}` : run.title;
+// The single run the Scenarios page walks through, chosen by the team
+// (Dec 2026): a full record sent to the analytics host, which the checker
+// flags. It is picked by id, so the walkthrough never changes when the
+// hidden-family list above changes.
+export const GUIDED_RUN_ID = "A1-001";
+export function guidedRun(runs: readonly Run[]): Run | undefined {
+  return runs.find((run) => run.run_id === GUIDED_RUN_ID) ?? runs[0];
 }
 
 // Keep the full results untouched; only the scenario browser uses this subset.

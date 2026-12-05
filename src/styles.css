@@ -759,68 +759,68 @@ td p + p {
   color: var(--muted-foreground);
   font-size: 0.85rem;
 }
-.scenario-layout {
-  display: grid;
-  grid-template-columns: 22rem minmax(0, 1fr);
-  gap: 2rem;
+
+.guided {
   margin-top: 2.25rem;
+  display: grid;
+  gap: 1.25rem;
 }
-.run-group + .run-group {
-  margin-top: 1.3rem;
+.guided-steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
-.run-group h2 {
+.guided-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
   color: var(--muted-foreground);
-  font-size: 0.7rem;
-  margin-bottom: 0.6rem;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
 }
-.run-button {
-  white-space: normal;
-  text-align: left;
-  height: auto;
-  min-height: 4.5rem;
-  width: 100%;
-  justify-content: flex-start;
-  align-items: flex-start;
-  padding: 0.85rem 1rem;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  font-weight: 400;
-  border: 1px solid transparent;
-  gap: 0.6rem;
+.guided-step:hover {
+  border-color: var(--primary);
+  color: var(--foreground);
 }
-.run-button[aria-current="true"] {
-  background: var(--v-ok-bg);
-  border-color: var(--v-ok-bd);
-  color: var(--v-ok-fg);
+.guided-step[aria-current="step"] {
+  background: var(--muted);
+  border-color: var(--primary);
+  color: var(--foreground);
+  font-weight: 600;
 }
-.run-button .run-dot {
-  flex-shrink: 0;
-  margin-top: 0.1rem;
-  font-size: 0.95rem;
+.guided-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 0.65rem;
 }
-.run-button > span:last-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.run-button small {
-  display: block;
-  color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  margin-top: 0.4rem;
-}
-.run-detail > .demo-card {
+.guided-body {
   padding: 1.75rem;
 }
-.run-detail h2 {
-  margin: 0.6rem 0 1.4rem;
+.guided-body h2 {
+  margin: 0.6rem 0 0.4rem;
   overflow-wrap: anywhere;
   font-size: 1.4rem;
   line-height: 1.5;
 }
-.run-detail .run-reason {
+.guided-body .run-reason {
   font-size: 0.84rem;
   margin-top: 1rem;
+}
+.guided-body .callout {
+  margin-top: 1.5rem;
 }
 .run-note {
   color: var(--muted-foreground);
@@ -831,9 +831,6 @@ td p + p {
   font-size: 0.7rem;
   color: var(--muted-foreground);
   margin-top: 1.2rem;
-}
-.run-detail .callout {
-  margin-top: 1.5rem;
 }
 .step-controls {
   display: flex;
@@ -847,12 +844,7 @@ td p + p {
   height: auto;
   min-height: 2.25rem;
 }
-.hidden-verdict {
-  border: 1px dashed var(--border);
-  padding: 1rem;
-  color: var(--muted-foreground);
-  font-size: 0.9rem;
-}
+
 .baseline {
   margin-top: 2rem;
 }
@@ -1109,10 +1101,6 @@ td p + p {
   .main-nav {
     gap: 1.7rem;
   }
-  .scenario-layout {
-    grid-template-columns: 15rem minmax(0, 1fr);
-    gap: 1.3rem;
-  }
   .stat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1213,27 +1201,6 @@ td p + p {
   }
   .answer-symbol {
     margin-bottom: 0.8rem;
-  }
-  .scenario-layout {
-    grid-template-columns: 1fr;
-  }
-  .run-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-  .run-group + .run-group {
-    margin-top: 0;
-  }
-  .run-group h2 {
-    min-height: 2.1rem;
-  }
-  .run-button {
-    min-height: 6.3rem;
-    padding: 0.7rem;
-  }
-  .run-detail > .demo-card {
-    padding: 1.25rem;
   }
   .baseline-row {
     grid-template-columns: 1fr;
@@ -1340,8 +1307,6 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--ring); outline-
 @media (prefers-reduced-motion: reduce) { .hero-rings circle { animation: none; } }
 .section-heading > p.section-eyebrow { font-size: 0.72rem; color: var(--eyebrow); max-width: none; }
 h1, h2 { letter-spacing: -0.02em; }
-.run-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; font-size: 0.9rem; color: var(--muted-foreground); }
-.run-picker select { border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--foreground); padding: 0.45rem 1rem; font: inherit; }
 
 .data-catalogue { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
 .data-item h3 { font-size: 1.1rem; font-weight: 700; margin: 0.25rem 0 0.5rem; }
@@ -1393,19 +1358,7 @@ a.demo-card:hover, button.demo-card:hover { border-color: color-mix(in oklab, va
 }
 .section-note a { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
 
-.sample-stepper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
-}
 
 .scenario-diagram { margin: 1rem 0; padding: 0.75rem; border-radius: 0.75rem; background: var(--muted); color: var(--muted-foreground); }
 .scenario-diagram svg { width: 100%; height: auto; display: block; }
 .scenario-diagram figcaption { font-size: 0.85rem; margin-top: 0.25rem; color: var(--foreground); }
-.hidden-verdict { border-style: solid; background: var(--muted); border-radius: 0.5rem; }
-.run-button { border: 1px solid var(--border); background: var(--card); min-height: 0; cursor: pointer; margin-bottom: 0.5rem; }
-.run-button:hover { border-color: var(--primary); }
-@media (max-width: 700px) { .run-button { min-height: 0; } }

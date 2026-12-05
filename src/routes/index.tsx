@@ -4,7 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Eye, FileWarning, Play, ScanSearch, ShieldAlert } from "lucide-react";
 import { APP, pageHead } from "@/config/app.config";
 import { RESULTS } from "@/data/results";
-import { Callout, Section, NextLink } from "@/components/demo/ui";
+import { Callout, Section } from "@/components/demo/ui";
 import { ClaimCard, VerdictLegend } from "@/components/verdict/verdict";
 import { PitchDemo } from "@/components/pitch/PitchDemo";
 import { PITCH_DURATION, pitchSceneIndex, type PitchSceneId } from "@/lib/pitch";
@@ -201,29 +201,6 @@ function Overview() {
       >
         <VerdictLegend />
       </Section>
-      <Section eyebrow="NEXT" title="Keep exploring">
-        <div className="three-grid">
-          <NextLink
-            to="/how-it-works"
-            title="How it works"
-            description="Follow a record from the promise to the checker."
-            number="01 · THE APPROACH"
-          />
-          <NextLink
-            to="/scenarios"
-            title="Scenarios"
-            description="Pick a run. Look at the evidence. See the answer."
-            number="02 · THE EVIDENCE"
-          />
-          <NextLink
-            to="/trust-limits"
-            title="Trust & limits"
-            description="See who we rely on, and what the checker misses."
-            number="03 · THE BOUNDARIES"
-          />
-        </div>
-      </Section>
-
       <PitchDemo open={pitchOpen} startScene={startScene} onClose={() => setPitchOpen(false)} />
     </>
   );
