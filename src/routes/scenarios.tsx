@@ -6,6 +6,7 @@ import { pageHead, VERDICTS } from "@/config/app.config";
 import { RESULTS } from "@/data/results";
 import type { Run } from "@/data/types";
 import { familyName, reasonName } from "@/lib/format";
+import { sampleRuns } from "@/lib/scenarios";
 import { PageHeader, Card, Callout, EmptyState, ToConfirm, Section } from "@/components/demo/ui";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/scenarios")({
   head: () =>
     pageHead(
       "Scenarios",
-      "Explore every simulated run by kind of case, compare the approaches, and step through the recorded evidence.",
+      "Explore one sample run for each scenario, compare the approaches, and step through the recorded evidence.",
     ),
   component: Scenarios,
 });
@@ -117,13 +118,10 @@ function RunDetail({ run }: { run: Run }) {
   );
 }
 function Scenarios() {
-  const runs = RESULTS?.runs ?? [];
+  const runs = sampleRuns(RESULTS?.runs ?? []);
   const [selected, setSelected] = useState(runs[0]?.run_id ?? "");
   const run = runs.find((r) => r.run_id === selected);
   const families = [...new Set(runs.map((r) => r.family))];
-  const caseOf = (r: Run) => `${r.family}/${r.subfamily}`;
-  const cases = [...new Set(runs.map(caseOf))];
-  const sameCase = run ? runs.filter((r) => caseOf(r) === caseOf(run)) : [];
   return (
     <>
       <PageHeader
@@ -142,31 +140,22 @@ function Scenarios() {
             {families.map((family) => (
               <div className="run-group" key={family}>
                 <h2>{familyName(family)}</h2>
-                {cases
-                  .filter((c) => c.startsWith(`${family}/`))
-                  .map((c) => {
-                    const group = runs.filter((r) => caseOf(r) === c);
-                    const first = group[0]!;
-                    const symbols = (Object.keys(VERDICTS) as Run["verdict"][])
-                      .filter((v) => group.some((r) => r.verdict === v))
-                      .map((v) => VERDICTS[v].symbol)
-                      .join(" ");
+                {runs
+                  .filter((sample) => sample.family === family)
+                  .map((sample) => {
                     return (
                       <Button
                         variant="ghost"
                         className="run-button"
-                        key={c}
-                        aria-current={caseOf(run) === c ? "true" : undefined}
-                        onClick={() => setSelected(first.run_id)}
+                        key={sample.run_id}
+                        aria-current={run.run_id === sample.run_id ? "true" : undefined}
+                        onClick={() => setSelected(sample.run_id)}
                       >
                         <span className="run-dot" aria-hidden="true">
-                          {symbols}
+                          {VERDICTS[sample.verdict].symbol}
                         </span>
                         <span>
-                          {first.title}
-                          <small>
-                            {group.length} simulated {group.length === 1 ? "run" : "runs"}
-                          </small>
+                          {sample.title}
                         </span>
                       </Button>
                     );
@@ -175,18 +164,6 @@ function Scenarios() {
             ))}
           </nav>
           <div>
-            <label className="run-picker">
-              <span>
-                Run {sameCase.indexOf(run) + 1} of {sameCase.length} in this case
-              </span>
-              <select value={run.run_id} onChange={(e) => setSelected(e.target.value)}>
-                {sameCase.map((r) => (
-                  <option key={r.run_id} value={r.run_id}>
-                    {r.run_id} · {VERDICTS[r.verdict].short}
-                  </option>
-                ))}
-              </select>
-            </label>
             <RunDetail key={run.run_id} run={run} />
           </div>
         </div>
