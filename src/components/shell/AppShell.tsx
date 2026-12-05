@@ -8,15 +8,21 @@ import { DataProblems } from "@/components/demo/ui";
 export function Logo() {
   return (
     <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <circle cx="20" cy="20" r="15" stroke="currentColor" strokeWidth="2" />
-      <circle cx="20" cy="20" r="9" stroke="currentColor" strokeWidth="2" />
+      {/* Two C-shaped eyes, each with its iris filled in on the left. */}
       <path
-        d="m14 20 4 4 8-9"
+        d="M17.3 26.14A7.5 7.5 0 1 1 17.3 13.86"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="2.6"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
+      <path
+        d="M33.3 26.14A7.5 7.5 0 1 1 33.3 13.86"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <circle cx="10.2" cy="20" r="3" fill="currentColor" />
+      <circle cx="26.2" cy="20" r="3" fill="currentColor" />
     </svg>
   );
 }
