@@ -31,4 +31,30 @@ describe("Scenario samples", () => {
     expect(samples).toHaveLength(3);
     expect(new Set(samples.map(scenarioDestination)).size).toBe(3);
   });
+  it("shows one everyday sample for each approved-host combination actually used", () => {
+    const runs = RESULTS?.runs ?? [];
+    const everyday = runs.filter((run) => run.family === "A0" && run.subfamily !== "nearmiss_host_variant");
+    const combinations = new Set(everyday.map(scenarioDestination));
+    expect([...combinations].sort()).toEqual([
+      "analytics + case",
+      "analytics + case + registry",
+      "analytics + registry",
+      "case + registry",
+    ]);
+    const pairs = new Set(everyday.map((run) => `${run.subfamily}|${scenarioDestination(run)}`));
+    const samples = sampleRuns(runs).filter(
+      (run) => run.family === "A0" && run.subfamily !== "nearmiss_host_variant",
+    );
+    expect(samples).toHaveLength(pairs.size);
+    expect(samples.map((run) => run.run_id)).toEqual([
+      "A0-001",
+      "A0-151",
+      "A0-153",
+      "A0-189",
+      "A0-211",
+      "A0-219",
+      "A0-243",
+      "A0-281",
+    ]);
+  });
 });
