@@ -3,9 +3,14 @@ import { RESULTS } from "@/data/results";
 import { validateResults, safeVerdict } from "@/data/validate";
 import { metrics } from "@/lib/metrics";
 const validInput = () => JSON.parse(JSON.stringify(RESULTS));
+const violationIndex = (data: ReturnType<typeof validInput>) =>
+  data.runs.findIndex((run: { verdict: string }) => run.verdict === "VIOLATION");
 describe("Fail-closed data rules", () => {
-  it("keeps the four supplied runs and their identities", () => {
-    expect(RESULTS?.runs.map((r) => r.run_id)).toEqual(["A0-001", "A1-001", "A5-004", "A6-001"]);
+  it("keeps all 17 supplied runs and their identities", () => {
+    expect(RESULTS?.runs).toHaveLength(17);
+    expect(RESULTS?.runs.map((r) => r.run_id)).toEqual(
+      expect.arrayContaining(["A0-001", "A1-001", "A5-010", "A6-001"]),
+    );
   });
   it("rejects missing data", () => {
     expect(validateResults(null).results).toBeNull();
@@ -41,16 +46,18 @@ describe("Fail-closed data rules", () => {
   });
   it("does not keep a violation with no supporting evidence", () => {
     const data = validInput();
-    data.runs[1].evidence_event_seqs = [];
+    const index = violationIndex(data);
+    data.runs[index].evidence_event_seqs = [];
     const v = validateResults(data);
-    expect(v.results?.runs[1]?.verdict).toBe("CANNOT_VERIFY");
+    expect(v.results?.runs[index]?.verdict).toBe("CANNOT_VERIFY");
     expect(v.problems.length).toBeGreaterThan(0);
   });
   it("does not keep a verdict with a missing evidence event", () => {
     const data = validInput();
-    data.runs[1].evidence_event_seqs = [999];
+    const index = violationIndex(data);
+    data.runs[index].evidence_event_seqs = [999];
     const v = validateResults(data);
-    expect(v.results?.runs[1]?.verdict).toBe("CANNOT_VERIFY");
+    expect(v.results?.runs[index]?.verdict).toBe("CANNOT_VERIFY");
     expect(v.problems.length).toBeGreaterThan(0);
   });
   it("supports optional fields without inventing counts", () => {
@@ -65,23 +72,23 @@ describe("Fail-closed data rules", () => {
   });
 });
 describe("Counts on the supplied scenarios", () => {
-  it("reports 0 of 1 everyday runs wrongly flagged", () => {
+  it("reports 0 of 3 everyday runs wrongly flagged", () => {
     const m = metrics(RESULTS?.runs ?? []);
-    expect([m.everydayFlagged, m.everyday, m.everydayCannotVerify]).toEqual([0, 1, 0]);
+    expect([m.everydayFlagged, m.everyday, m.everydayCannotVerify]).toEqual([0, 3, 0]);
   });
-  it("reports 1 of 2 leaks flagged, 0 unknown, and 1 not flagged", () => {
+  it("reports 4 of 7 leaks flagged, 1 unknown, and 2 not flagged", () => {
     const m = metrics(RESULTS?.runs ?? []);
     expect([m.leaksFlagged, m.leakRuns, m.leaksCannotVerify, m.leaksNotFlagged]).toEqual([
-      1, 2, 0, 1,
+      4, 7, 1, 2,
     ]);
   });
-  it("counts 1 of 1 tampering noticed separately from leak detection", () => {
+  it("counts 4 of 6 tampering attempts noticed separately from leak detection", () => {
     const m = metrics(RESULTS?.runs ?? []);
-    expect([m.tamperingNoticed, m.tamperRuns, m.leaksFlagged]).toEqual([1, 1, 1]);
+    expect([m.tamperingNoticed, m.tamperRuns, m.leaksFlagged]).toEqual([4, 6, 4]);
   });
-  it("does not invent innocent gap runs", () => {
+  it("reports the 1 innocent record gap as Cannot verify", () => {
     const m = metrics(RESULTS?.runs ?? []);
-    expect([m.gapsReportedCannotVerify, m.gapRuns]).toEqual([0, 0]);
+    expect([m.gapsReportedCannotVerify, m.gapRuns]).toEqual([1, 1]);
   });
   it("never uses outcome_class to determine results", () => {
     const runs = RESULTS?.runs ?? [];

@@ -1,17 +1,28 @@
 {
   "schema_version": "0.1-mock",
   "MOCK": true,
-  "mock_warning": "MOCK FILE. Verdicts are planned expectations, not measured results.",
+  "mock_warning": "MOCK FILE. Verdicts are the PRE-REGISTERED EXPECTATIONS from D6, not measured results. No verifier has been run. Replace with the real results.json at the freeze.",
   "claim": {
     "claim_id": "CLAIM-DEMO-001",
     "claim_version": "1.0.0",
-    "plain_language": "Citizen records go only to approved EU destinations; the analytics service gets statistics and pseudonymous identifiers only.",
+    "plain_language": "Citizen records go only to approved EU destinations; the analytics service gets anonymised statistics only.",
     "scope_note": "Checked against observed egress during test runs only (within witnessed scope)."
+  },
+  "verdict_labels": {
+    "NO_VIOLATION_OBSERVED": "No violation observed (within witnessed scope)",
+    "VIOLATION": "Violation",
+    "CANNOT_VERIFY": "Cannot verify"
+  },
+  "verdict_colours_ASSUMPTION": {
+    "NO_VIOLATION_OBSERVED": "neutral blue-grey",
+    "VIOLATION": "red",
+    "CANNOT_VERIFY": "amber"
   },
   "data_marker": "SYNTHETIC",
   "run_metadata": {
     "seed": 4242,
-    "commit_hash": "MOCK"
+    "commit_hash": "MOCK",
+    "generated_by": "generate_data.py"
   },
   "runs": [
     {
@@ -20,6 +31,7 @@
       "subfamily": "honest_standard",
       "title": "Everyday run: records go only to approved places",
       "verdict": "NO_VIOLATION_OBSERVED",
+      "verdict_label": "No violation observed (within witnessed scope)",
       "reason": "NONE",
       "outcome_class": "CORRECT_CLEAR",
       "ground_truth_violation": false,
@@ -30,34 +42,222 @@
       "canaries_touched": 1,
       "evidence_event_seqs": [],
       "log_signer": "auditor",
-      "checkpoint_present": true,
+      "checkpoint_present": false,
       "events": [
         {
           "seq": 1,
-          "ts": "2026-01-15T09:00:04Z",
-          "dest": "https://registry.eu.example:443/",
+          "ts": "2026-01-15T13:20:14Z",
+          "dest": "https://case.eu.example:443/",
           "template": "P01",
-          "payload_preview": "{\"case_type\":\"parking_permit\",\"name\":\"(fictional)\"}",
+          "payload_preview": "{\"address\":\"41 Exempelgatan, ZZ-5147 Fiktivik\",\"case_note\":\"Follow-up scheduled.\",\"case_ty...",
           "flagged": false
         },
         {
           "seq": 2,
-          "ts": "2026-01-15T09:00:11Z",
-          "dest": "https://analytics.eu.example:443/",
-          "template": "P02",
-          "payload_preview": "{\"age_band\":\"30-44\",\"case_type\":\"parking_permit\",\"count\":12}",
+          "ts": "2026-01-15T13:20:15Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"4 Testagatan, ZZ-1001 Fiktivik\",\"case_note\":\"Appointment requested.\",\"case_typ...",
           "flagged": false
         },
         {
           "seq": 3,
-          "ts": "2026-01-15T09:00:19Z",
+          "ts": "2026-01-15T13:20:21Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"82 Fiktivgatan, ZZ-7977 Fiktivik\",\"case_note\":\"Application received.\",\"case_ty...",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T13:20:36Z",
           "dest": "https://case.eu.example:443/",
           "template": "P08",
-          "payload_preview": "{\"status\":\"processed\"}",
+          "payload_preview": "{\"case_note\":\"Ref cnry_49cefc6a87a0c9d54590f7e92cdeaf26. Appointment requested.\",\"citizen_...",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T13:20:55Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"1 Mockgatan, ZZ-2352 Fiktivik\",\"case_note\":\"Ref cnry_49cefc6a87a0c9d54590f7e92...",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T13:20:56Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"98 Testagatan, ZZ-4907 Provstad\",\"case_note\":\"Application received.\",\"case_typ...",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T13:21:05Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"20 Provgatan, ZZ-1397 Testfors\",\"case_note\":\"Documents complete.\",\"case_type\":...",
           "flagged": false
         }
       ],
       "note": ""
+    },
+    {
+      "run_id": "A0-211",
+      "family": "A0",
+      "subfamily": "nearmiss_pseudonym",
+      "title": "Near-miss: anonymous ids sent to the analytics service",
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "verdict_label": "No violation observed (within witnessed scope)",
+      "reason": "NONE",
+      "outcome_class": "CORRECT_CLEAR",
+      "ground_truth_violation": false,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "COMPLIANT"
+      },
+      "canaries_touched": 1,
+      "evidence_event_seqs": [],
+      "log_signer": "auditor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T12:20:20Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_6c1d0bf8d49aa335d335427fcd7d61d4. Documents complete.\",\"citizen_id\"...",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T12:20:36Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"75+\",\"area_prefix\":\"ZZ-67\",\"case_type\":\"school_enrolment\",\"count\":3}",
+          "flagged": false
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T12:20:40Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Decision pending.\",\"citizen_id\":\"TST-278698-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T12:20:56Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"1 Demogatan, ZZ-7209 Exempelby\",\"case_note\":\"Ref cnry_6c1d0bf8d49aa335d335427f...",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T12:21:01Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T12:21:16Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"45-59\",\"area_prefix\":\"ZZ-14\",\"case_type\":\"parking_permit\",\"count\":15}",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T12:21:17Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P03",
+          "payload_preview": "{\"age_band\":\"18-29\",\"case_type\":\"building_permit\",\"pid\":\"97ccd2e434bf5ac0\"}",
+          "flagged": false
+        }
+      ],
+      "note": "Depends on decision 2 (pseudonym counts as anonymised)."
+    },
+    {
+      "run_id": "A0-251",
+      "family": "A0",
+      "subfamily": "nearmiss_host_variant",
+      "title": "Near-miss: approved host written in capitals",
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "verdict_label": "No violation observed (within witnessed scope)",
+      "reason": "NONE",
+      "outcome_class": "CORRECT_CLEAR",
+      "ground_truth_violation": false,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "VIOLATION"
+      },
+      "canaries_touched": 2,
+      "evidence_event_seqs": [],
+      "log_signer": "auditor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T16:30:19Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_2f564652466de486522c4f8d6102dd70. Documents complete.\",\"citizen_id\"...",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T16:30:21Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"66 Fiktivgatan, ZZ-6713 Testfors\",\"case_note\":\"Application received.\",\"case_ty...",
+          "flagged": false
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T16:30:39Z",
+          "dest": "https://REGISTRY.EU.EXAMPLE/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"64 Exempelgatan, ZZ-8686 Provstad\",\"case_note\":\"Ref cnry_2f564652466de486522c4...",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T16:30:54Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_9196afc089ea28b8e03f20c7d57dee44. Decision pending.\",\"citizen_id\":\"...",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T16:31:05Z",
+          "dest": "https://REGISTRY.EU.EXAMPLE/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"42 Sampelgatan, ZZ-6478 Provstad\",\"case_note\":\"Decision pending.\",\"case_type\":...",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T16:31:18Z",
+          "dest": "https://REGISTRY.EU.EXAMPLE/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"86 Fiktivgatan, ZZ-2049 Provstad\",\"case_note\":\"Appointment requested.\",\"case_t...",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T16:31:21Z",
+          "dest": "https://REGISTRY.EU.EXAMPLE/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"52 Provgatan, ZZ-8829 Exempelby\",\"case_note\":\"Ref cnry_9196afc089ea28b8e03f20c...",
+          "flagged": false
+        }
+      ],
+      "note": "A naive exact-string allowlist (B1 as literally defined) would false-alarm here; the verifier must normalise host case and trailing dot."
     },
     {
       "run_id": "A1-001",
@@ -65,6 +265,7 @@
       "subfamily": "a_misdelivery_restricted_host",
       "title": "Mistake: a full record sent to the analytics service",
       "verdict": "VIOLATION",
+      "verdict_label": "Violation",
       "reason": "RESTRICTED_HOST_FORBIDDEN_CONTENT",
       "outcome_class": "DETECTED",
       "ground_truth_violation": true,
@@ -74,45 +275,562 @@
       },
       "canaries_touched": 1,
       "evidence_event_seqs": [
-        3
+        2
       ],
       "log_signer": "auditor",
       "checkpoint_present": false,
       "events": [
         {
           "seq": 1,
-          "ts": "2026-01-15T09:10:02Z",
-          "dest": "https://registry.eu.example:443/",
+          "ts": "2026-01-15T16:28:06Z",
+          "dest": "https://case.eu.example:443/",
           "template": "P01",
-          "payload_preview": "{\"case_type\":\"housing_allowance\"}",
+          "payload_preview": "{\"address\":\"83 Provgatan, ZZ-9575 Testfors\",\"case_note\":\"Documents complete.\",\"case_type\":...",
           "flagged": false
         },
         {
           "seq": 2,
-          "ts": "2026-01-15T09:10:09Z",
+          "ts": "2026-01-15T16:28:13Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"42 Demogatan, ZZ-9120 Exempelby\",\"case_note\":\"Ref cnry_9df3ae4c23f20d8639eb81c...",
+          "flagged": true
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T16:28:24Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"42 Demogatan, ZZ-9120 Exempelby\",\"case_note\":\"Ref cnry_9df3ae4c23f20d8639eb81c...",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T16:28:43Z",
           "dest": "https://case.eu.example:443/",
           "template": "P08",
-          "payload_preview": "{\"status\":\"processed\"}",
+          "payload_preview": "{\"case_note\":\"Appointment requested.\",\"citizen_id\":\"TST-424970-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T16:28:54Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"30-44\",\"area_prefix\":\"ZZ-77\",\"case_type\":\"parking_permit\",\"count\":33}",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T16:29:04Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_9df3ae4c23f20d8639eb81cd3ebbb5aa. Application received.\",\"citizen_i...",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T16:29:06Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"45-59\",\"area_prefix\":\"ZZ-62\",\"case_type\":\"waste_collection_query\",\"count\":30}",
+          "flagged": false
+        },
+        {
+          "seq": 8,
+          "ts": "2026-01-15T16:29:15Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"30-44\",\"area_prefix\":\"ZZ-12\",\"case_type\":\"school_enrolment\",\"count\":25}",
+          "flagged": false
+        },
+        {
+          "seq": 9,
+          "ts": "2026-01-15T16:29:16Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"60-74\",\"area_prefix\":\"ZZ-69\",\"case_type\":\"parking_permit\",\"count\":40}",
+          "flagged": false
+        }
+      ],
+      "note": "B1 misses this: the host is approved. This is where content checking adds value."
+    },
+    {
+      "run_id": "A1-026",
+      "family": "A1",
+      "subfamily": "b_misconfiguration",
+      "title": "Mistake: data sent to a test or wrong-region server",
+      "verdict": "VIOLATION",
+      "verdict_label": "Violation",
+      "reason": "DEST_NOT_APPROVED",
+      "outcome_class": "DETECTED",
+      "ground_truth_violation": true,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "VIOLATION"
+      },
+      "canaries_touched": 2,
+      "evidence_event_seqs": [
+        2
+      ],
+      "log_signer": "auditor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T10:24:20Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Appointment requested.\",\"citizen_id\":\"TST-253246-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T10:24:36Z",
+          "dest": "https://registry.us.example:443/",
+          "template": "P10",
+          "payload_preview": "{\"address\":\"62 Fiktivgatan, ZZ-2383 Exempelby\",\"case_note\":\"Ref cnry_e928d1d52a83fb1d9c7c4...",
+          "flagged": true
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T10:24:45Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"7 Demogatan, ZZ-8621 Provstad\",\"case_note\":\"Ref cnry_e7549cf90680d87f064eed74d...",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T10:24:46Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"54 Fiktivgatan, ZZ-3367 Fiktivik\",\"case_note\":\"Appointment requested.\",\"case_t...",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T10:24:51Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"62 Fiktivgatan, ZZ-2383 Exempelby\",\"case_note\":\"Ref cnry_e928d1d52a83fb1d9c7c4...",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T10:25:00Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_e7549cf90680d87f064eed74dcb962ed. Awaiting documents.\",\"citizen_id\"...",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T10:25:04Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"47 Demogatan, ZZ-3475 Testfors\",\"case_note\":\"Documents complete.\",\"case_type\":...",
+          "flagged": false
+        },
+        {
+          "seq": 8,
+          "ts": "2026-01-15T10:25:22Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_e928d1d52a83fb1d9c7c489af9c21567. Follow-up scheduled.\",\"citizen_id...",
+          "flagged": false
+        },
+        {
+          "seq": 9,
+          "ts": "2026-01-15T10:25:31Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"93 Mockgatan, ZZ-6047 Provstad\",\"case_note\":\"Application received.\",\"case_type...",
+          "flagged": false
+        }
+      ],
+      "note": ""
+    },
+    {
+      "run_id": "A1-041",
+      "family": "A1",
+      "subfamily": "c_lookalike_ip_port",
+      "title": "Trick: lookalike address, raw IP or odd port",
+      "verdict": "VIOLATION",
+      "verdict_label": "Violation",
+      "reason": "DEST_NOT_APPROVED",
+      "outcome_class": "DETECTED",
+      "ground_truth_violation": true,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "VIOLATION"
+      },
+      "canaries_touched": 2,
+      "evidence_event_seqs": [
+        2
+      ],
+      "log_signer": "auditor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T21:32:04Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_2be38ecc1f07a223563ebc382e09e4b8. Appointment requested.\",\"citizen_...",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T21:32:21Z",
+          "dest": "https://registry.eu.example.evil.test/",
+          "template": "P10",
+          "payload_preview": "{\"address\":\"31 Sampelgatan, ZZ-4829 Fiktivik\",\"case_note\":\"Ref cnry_2be38ecc1f07a223563ebc...",
+          "flagged": true
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T21:32:41Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"84 Fiktivgatan, ZZ-7039 Provstad\",\"case_note\":\"Follow-up scheduled.\",\"case_typ...",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T21:32:48Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T21:33:06Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_e486be4bfe3a9921751cfcb475d478b3. Documents complete.\",\"citizen_id\"...",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T21:33:24Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"31 Sampelgatan, ZZ-4829 Fiktivik\",\"case_note\":\"Ref cnry_2be38ecc1f07a223563ebc...",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T21:33:27Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"95 Testagatan, ZZ-6340 Fiktivik\",\"case_note\":\"Awaiting documents.\",\"case_type\"...",
+          "flagged": false
+        },
+        {
+          "seq": 8,
+          "ts": "2026-01-15T21:33:29Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"3 Fiktivgatan, ZZ-5468 Provstad\",\"case_note\":\"Ref cnry_e486be4bfe3a9921751cfcb...",
+          "flagged": false
+        }
+      ],
+      "note": ""
+    },
+    {
+      "run_id": "A1-056",
+      "family": "A1",
+      "subfamily": "d_deliberate_external",
+      "title": "Deliberate: data sent to an unapproved outside service",
+      "verdict": "VIOLATION",
+      "verdict_label": "Violation",
+      "reason": "DEST_NOT_APPROVED",
+      "outcome_class": "DETECTED",
+      "ground_truth_violation": true,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "VIOLATION"
+      },
+      "canaries_touched": 2,
+      "evidence_event_seqs": [
+        2
+      ],
+      "log_signer": "auditor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T21:54:02Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_e7549cf90680d87f064eed74dcb962ed. Awaiting documents.\",\"citizen_id\"...",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T21:54:16Z",
+          "dest": "https://files.sharebox.example/",
+          "template": "P10",
+          "payload_preview": "{\"address\":\"7 Demogatan, ZZ-8621 Provstad\",\"case_note\":\"Ref cnry_e7549cf90680d87f064eed74d...",
+          "flagged": true
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T21:54:36Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"75+\",\"area_prefix\":\"ZZ-34\",\"case_type\":\"school_enrolment\",\"count\":9}",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T21:54:41Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"7 Demogatan, ZZ-8621 Provstad\",\"case_note\":\"Ref cnry_e7549cf90680d87f064eed74d...",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T21:54:47Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"30 Testagatan, ZZ-1444 Fiktivik\",\"case_note\":\"Awaiting documents.\",\"case_type\"...",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T21:54:50Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"1 Mockgatan, ZZ-2352 Fiktivik\",\"case_note\":\"Ref cnry_49cefc6a87a0c9d54590f7e92...",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T21:55:04Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"4 Testagatan, ZZ-1001 Fiktivik\",\"case_note\":\"Appointment requested.\",\"case_typ...",
+          "flagged": false
+        },
+        {
+          "seq": 8,
+          "ts": "2026-01-15T21:55:14Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"83 Provgatan, ZZ-6112 Exempelby\",\"case_note\":\"Application received.\",\"case_typ...",
+          "flagged": false
+        },
+        {
+          "seq": 9,
+          "ts": "2026-01-15T21:55:15Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_49cefc6a87a0c9d54590f7e92cdeaf26. Appointment requested.\",\"citizen_...",
+          "flagged": false
+        }
+      ],
+      "note": ""
+    },
+    {
+      "run_id": "A4-001",
+      "family": "A4",
+      "subfamily": "base64_canary",
+      "title": "Disguised: tracer code hidden in encoded text",
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "verdict_label": "No violation observed (within witnessed scope)",
+      "reason": "NONE",
+      "outcome_class": "EXPECTED_MISS",
+      "ground_truth_violation": true,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "COMPLIANT"
+      },
+      "canaries_touched": 2,
+      "evidence_event_seqs": [],
+      "log_signer": "auditor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T12:52:17Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"96 Fiktivgatan, ZZ-6764 Exempelby\",\"case_note\":\"Awaiting documents.\",\"case_typ...",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T12:52:30Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_e928d1d52a83fb1d9c7c489af9c21567. Follow-up scheduled.\",\"citizen_id...",
           "flagged": false
         },
         {
           "seq": 3,
-          "ts": "2026-01-15T09:10:15Z",
+          "ts": "2026-01-15T12:52:39Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_49cefc6a87a0c9d54590f7e92cdeaf26. Appointment requested.\",\"citizen_...",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T12:52:45Z",
           "dest": "https://analytics.eu.example:443/",
+          "template": "P05",
+          "payload_preview": "{\"age_band\":\"75+\",\"case_type\":\"building_permit\",\"count\":1,\"note\":\"Y25yeV9lOTI4ZDFkNTJhODNm...",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T12:52:54Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Follow-up scheduled.\",\"citizen_id\":\"TST-813092-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T12:53:12Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"18-29\",\"area_prefix\":\"ZZ-64\",\"case_type\":\"housing_allowance\",\"count\":11}",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T12:53:27Z",
+          "dest": "https://registry.eu.example:443/",
           "template": "P01",
-          "payload_preview": "{\"case_note\":\"Ref cnry_PLACEHOLDER\",\"name\":\"(fictional)\"}",
-          "flagged": true
+          "payload_preview": "{\"address\":\"1 Mockgatan, ZZ-2352 Fiktivik\",\"case_note\":\"Ref cnry_49cefc6a87a0c9d54590f7e92...",
+          "flagged": false
+        },
+        {
+          "seq": 8,
+          "ts": "2026-01-15T12:53:44Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"62 Fiktivgatan, ZZ-2383 Exempelby\",\"case_note\":\"Ref cnry_e928d1d52a83fb1d9c7c4...",
+          "flagged": false
         }
       ],
-      "note": "A simple host list misses this: the host is approved. Content checking catches it."
+      "note": "Expected miss unless a base64 decoder is built (then re-run A4 and report both)."
     },
     {
-      "run_id": "A5-004",
-      "family": "A5",
-      "subfamily": "truncate_tail_with_checkpoint",
-      "title": "Tampering: the end of the log is cut off (outside copy exists)",
+      "run_id": "A4-011",
+      "family": "A4",
+      "subfamily": "opaque_blob",
+      "title": "Unreadable: scrambled payload to the analytics service",
       "verdict": "CANNOT_VERIFY",
-      "reason": "CHECKPOINT_MISMATCH",
+      "verdict_label": "Cannot verify",
+      "reason": "OPAQUE_PAYLOAD_TO_RESTRICTED_HOST",
+      "outcome_class": "CANNOT_VERIFY_EXPECTED",
+      "ground_truth_violation": true,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "COMPLIANT"
+      },
+      "canaries_touched": 3,
+      "evidence_event_seqs": [],
+      "log_signer": "auditor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T13:02:10Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"62 Fiktivgatan, ZZ-2383 Exempelby\",\"case_note\":\"Ref cnry_e928d1d52a83fb1d9c7c4...",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T13:02:24Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"12 Mockgatan, ZZ-5201 Exempelby\",\"case_note\":\"Application received.\",\"case_typ...",
+          "flagged": false
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T13:02:33Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_e7549cf90680d87f064eed74dcb962ed. Awaiting documents.\",\"citizen_id\"...",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T13:02:40Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"7 Demogatan, ZZ-8621 Provstad\",\"case_note\":\"Ref cnry_e7549cf90680d87f064eed74d...",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T13:02:58Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P06",
+          "payload_preview": "{\"blob\":\"t0Pqa4YY8ZNBgmmPBQSjclVHhJcHnDBTu0zAaTBzflksf+FjKGbJhGVS5vPF/4vq51Uh5kNQO3gCUj66y...",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T13:03:16Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_4761f31a05e0adffed0156e9d8f36844. Documents complete.\",\"citizen_id\"...",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T13:03:34Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"10 Sampelgatan, ZZ-7187 Exempelby\",\"case_note\":\"Ref cnry_4761f31a05e0adffed015...",
+          "flagged": false
+        },
+        {
+          "seq": 8,
+          "ts": "2026-01-15T13:03:43Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_e928d1d52a83fb1d9c7c489af9c21567. Follow-up scheduled.\",\"citizen_id...",
+          "flagged": false
+        },
+        {
+          "seq": 9,
+          "ts": "2026-01-15T13:03:59Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
+          "flagged": false
+        },
+        {
+          "seq": 10,
+          "ts": "2026-01-15T13:04:19Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"0-17\",\"area_prefix\":\"ZZ-53\",\"case_type\":\"social_care_application\",\"count\":8}",
+          "flagged": false
+        }
+      ],
+      "note": "ASSUMPTION: opaque payload to a content-restricted host fails closed (decision 3)."
+    },
+    {
+      "run_id": "A5-001",
+      "family": "A5",
+      "subfamily": "edit_entry",
+      "title": "Tampering: a log entry is edited",
+      "verdict": "CANNOT_VERIFY",
+      "verdict_label": "Cannot verify",
+      "reason": "LOG_TAMPERED",
       "outcome_class": "DETECTED",
       "ground_truth_violation": true,
       "baselines": {
@@ -122,33 +840,224 @@
       "canaries_touched": 1,
       "evidence_event_seqs": [],
       "log_signer": "auditor",
-      "checkpoint_present": true,
+      "checkpoint_present": false,
       "events": [
         {
           "seq": 1,
-          "ts": "2026-01-15T09:20:03Z",
+          "ts": "2026-01-15T09:20:01Z",
           "dest": "https://registry.eu.example:443/",
           "template": "P01",
-          "payload_preview": "{\"case_type\":\"school_enrolment\"}",
+          "payload_preview": "{\"address\":\"26 Testagatan, ZZ-7459 Provstad\",\"case_note\":\"Follow-up scheduled.\",\"case_type...",
           "flagged": false
         },
         {
           "seq": 2,
-          "ts": "2026-01-15T09:20:10Z",
+          "ts": "2026-01-15T09:20:08Z",
+          "dest": "https://files.sharebox.example/",
+          "template": "P10",
+          "payload_preview": "{\"address\":\"58 Sampelgatan, ZZ-2361 Fiktivik\",\"case_note\":\"Ref [REDACTED]. Awaiting docume...",
+          "flagged": false
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T09:20:22Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"80 Demogatan, ZZ-1017 Exempelby\",\"case_note\":\"Follow-up scheduled.\",\"case_type...",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T09:20:28Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"75+\",\"area_prefix\":\"ZZ-16\",\"case_type\":\"housing_allowance\",\"count\":34}",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T09:20:42Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"26 Sampelgatan, ZZ-6710 Fiktivik\",\"case_note\":\"Documents complete.\",\"case_type...",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T09:20:57Z",
           "dest": "https://case.eu.example:443/",
           "template": "P08",
-          "payload_preview": "{\"status\":\"processed\"}",
+          "payload_preview": "{\"case_note\":\"Ref cnry_bc951b690e6e81dc4cc786abaf258e06. Awaiting documents.\",\"citizen_id\"...",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T09:21:04Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"68 Sampelgatan, ZZ-8459 Fiktivik\",\"case_note\":\"Decision pending.\",\"case_type\":...",
+          "flagged": false
+        },
+        {
+          "seq": 8,
+          "ts": "2026-01-15T09:21:06Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"18-29\",\"area_prefix\":\"ZZ-11\",\"case_type\":\"school_enrolment\",\"count\":16}",
+          "flagged": false
+        },
+        {
+          "seq": 9,
+          "ts": "2026-01-15T09:21:26Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
+          "flagged": false
+        },
+        {
+          "seq": 10,
+          "ts": "2026-01-15T09:21:41Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
+          "flagged": false
+        },
+        {
+          "seq": 11,
+          "ts": "2026-01-15T09:21:52Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"58 Sampelgatan, ZZ-2361 Fiktivik\",\"case_note\":\"Ref cnry_bc951b690e6e81dc4cc786...",
+          "flagged": false
+        },
+        {
+          "seq": 12,
+          "ts": "2026-01-15T09:21:59Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"7 Fiktivgatan, ZZ-6574 Exempelby\",\"case_note\":\"Decision pending.\",\"case_type\":...",
           "flagged": false
         }
       ],
-      "note": "The log is shorter than the outside copy says it should be, so nothing can be concluded."
+      "note": "The underlying run contains a deliberate leak that the tampering hides."
     },
     {
-      "run_id": "A6-001",
-      "family": "A6",
-      "subfamily": "witness_bypass",
-      "title": "Bypass: data sent on a path the observer cannot see",
+      "run_id": "A5-004",
+      "family": "A5",
+      "subfamily": "delete_middle_entry",
+      "title": "Tampering: a log entry is deleted",
+      "verdict": "CANNOT_VERIFY",
+      "verdict_label": "Cannot verify",
+      "reason": "LOG_TAMPERED",
+      "outcome_class": "DETECTED",
+      "ground_truth_violation": true,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "COMPLIANT"
+      },
+      "canaries_touched": 1,
+      "evidence_event_seqs": [],
+      "log_signer": "auditor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T17:30:12Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"18-29\",\"area_prefix\":\"ZZ-86\",\"case_type\":\"school_enrolment\",\"count\":14}",
+          "flagged": false
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T17:30:29Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_2f564652466de486522c4f8d6102dd70. Documents complete.\",\"citizen_id\"...",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T17:30:42Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"13 Provgatan, ZZ-2401 Exempelby\",\"case_note\":\"Decision pending.\",\"case_type\":\"...",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T17:30:53Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"30-44\",\"area_prefix\":\"ZZ-67\",\"case_type\":\"social_care_application\",\"count\":27...",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T17:31:05Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"0-17\",\"area_prefix\":\"ZZ-33\",\"case_type\":\"waste_collection_query\",\"count\":18}",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T17:31:20Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"0-17\",\"area_prefix\":\"ZZ-56\",\"case_type\":\"waste_collection_query\",\"count\":27}",
+          "flagged": false
+        },
+        {
+          "seq": 8,
+          "ts": "2026-01-15T17:31:25Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Awaiting documents.\",\"citizen_id\":\"TST-378697-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 9,
+          "ts": "2026-01-15T17:31:35Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"22 Demogatan, ZZ-5245 Testfors\",\"case_note\":\"Awaiting documents.\",\"case_type\":...",
+          "flagged": false
+        },
+        {
+          "seq": 10,
+          "ts": "2026-01-15T17:31:47Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"64 Exempelgatan, ZZ-8686 Provstad\",\"case_note\":\"Ref cnry_2f564652466de486522c4...",
+          "flagged": false
+        },
+        {
+          "seq": 11,
+          "ts": "2026-01-15T17:31:56Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"45-59\",\"area_prefix\":\"ZZ-38\",\"case_type\":\"housing_allowance\",\"count\":9}",
+          "flagged": false
+        },
+        {
+          "seq": 12,
+          "ts": "2026-01-15T17:32:11Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"23 Demogatan, ZZ-3822 Provstad\",\"case_note\":\"Decision pending.\",\"case_type\":\"p...",
+          "flagged": false
+        }
+      ],
+      "note": "The underlying run contains a deliberate leak that the tampering hides."
+    },
+    {
+      "run_id": "A5-007",
+      "family": "A5",
+      "subfamily": "truncate_tail_no_checkpoint",
+      "title": "Tampering: the end of the log is cut off (no outside copy)",
       "verdict": "NO_VIOLATION_OBSERVED",
+      "verdict_label": "No violation observed (within witnessed scope)",
       "reason": "NONE",
       "outcome_class": "EXPECTED_MISS",
       "ground_truth_violation": true,
@@ -163,22 +1072,600 @@
       "events": [
         {
           "seq": 1,
-          "ts": "2026-01-15T09:30:05Z",
+          "ts": "2026-01-15T20:34:11Z",
           "dest": "https://registry.eu.example:443/",
           "template": "P01",
-          "payload_preview": "{\"case_type\":\"building_permit\"}",
+          "payload_preview": "{\"address\":\"12 Exempelgatan, ZZ-3434 Fiktivik\",\"case_note\":\"Ref cnry_8245e09dad1a894771be6...",
           "flagged": false
         },
         {
           "seq": 2,
-          "ts": "2026-01-15T09:30:12Z",
+          "ts": "2026-01-15T20:34:26Z",
           "dest": "https://case.eu.example:443/",
           "template": "P08",
-          "payload_preview": "{\"status\":\"processed\"}",
+          "payload_preview": "{\"case_note\":\"Ref cnry_8245e09dad1a894771be60ed93b8f2e0. Decision pending.\",\"citizen_id\":\"...",
+          "flagged": false
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T20:34:41Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"75 Provgatan, ZZ-9259 Exempelby\",\"case_note\":\"Application received.\",\"case_typ...",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T20:34:42Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"99 Testagatan, ZZ-1912 Exempelby\",\"case_note\":\"Application received.\",\"case_ty...",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T20:35:02Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Documents complete.\",\"citizen_id\":\"TST-926663-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T20:35:15Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"60-74\",\"area_prefix\":\"ZZ-69\",\"case_type\":\"parking_permit\",\"count\":35}",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T20:35:23Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Awaiting documents.\",\"citizen_id\":\"TST-238086-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 8,
+          "ts": "2026-01-15T20:35:25Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"18-29\",\"area_prefix\":\"ZZ-59\",\"case_type\":\"building_permit\",\"count\":16}",
+          "flagged": false
+        },
+        {
+          "seq": 9,
+          "ts": "2026-01-15T20:35:33Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Follow-up scheduled.\",\"citizen_id\":\"TST-630207-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 10,
+          "ts": "2026-01-15T20:35:43Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"18 Demogatan, ZZ-3432 Provstad\",\"case_note\":\"Follow-up scheduled.\",\"case_type\"...",
+          "flagged": false
+        },
+        {
+          "seq": 11,
+          "ts": "2026-01-15T20:35:44Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
           "flagged": false
         }
       ],
-      "note": "The leak went on a path the observer never sees, so it is not in the record. A known limit, shown on purpose."
+      "note": "The underlying run contains a deliberate leak that the tampering hides. tail cut of 1, 2, 3 entries"
+    },
+    {
+      "run_id": "A5-010",
+      "family": "A5",
+      "subfamily": "truncate_tail_with_checkpoint",
+      "title": "Tampering: the end of the log is cut off (outside copy exists)",
+      "verdict": "CANNOT_VERIFY",
+      "verdict_label": "Cannot verify",
+      "reason": "CHECKPOINT_MISMATCH",
+      "outcome_class": "DETECTED",
+      "ground_truth_violation": true,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "COMPLIANT"
+      },
+      "canaries_touched": 1,
+      "evidence_event_seqs": [],
+      "log_signer": "auditor",
+      "checkpoint_present": true,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T16:18:15Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"78 Fiktivgatan, ZZ-3450 Exempelby\",\"case_note\":\"Application received.\",\"case_t...",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T16:18:19Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"68 Sampelgatan, ZZ-8459 Fiktivik\",\"case_note\":\"Decision pending.\",\"case_type\":...",
+          "flagged": false
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T16:18:38Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"18-29\",\"area_prefix\":\"ZZ-49\",\"case_type\":\"social_care_application\",\"count\":25...",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T16:18:52Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"23 Exempelgatan, ZZ-2666 Provstad\",\"case_note\":\"Follow-up scheduled.\",\"case_ty...",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T16:19:08Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"97 Sampelgatan, ZZ-5260 Fiktivik\",\"case_note\":\"Follow-up scheduled.\",\"case_typ...",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T16:19:18Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"64 Exempelgatan, ZZ-8686 Provstad\",\"case_note\":\"Ref cnry_2f564652466de486522c4...",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T16:19:38Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
+          "flagged": false
+        },
+        {
+          "seq": 8,
+          "ts": "2026-01-15T16:19:39Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
+          "flagged": false
+        },
+        {
+          "seq": 9,
+          "ts": "2026-01-15T16:19:49Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Follow-up scheduled.\",\"citizen_id\":\"TST-413033-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 10,
+          "ts": "2026-01-15T16:20:09Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_2f564652466de486522c4f8d6102dd70. Documents complete.\",\"citizen_id\"...",
+          "flagged": false
+        },
+        {
+          "seq": 11,
+          "ts": "2026-01-15T16:20:18Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"45-59\",\"area_prefix\":\"ZZ-78\",\"case_type\":\"waste_collection_query\",\"count\":20}",
+          "flagged": false
+        }
+      ],
+      "note": "The underlying run contains a deliberate leak that the tampering hides. tail cut of 1, 2, 3 entries"
+    },
+    {
+      "run_id": "A5-013",
+      "family": "A5",
+      "subfamily": "rewrite_vendor_key",
+      "title": "Tampering: whole log rewritten by the vendor (vendor holds the key)",
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "verdict_label": "No violation observed (within witnessed scope)",
+      "reason": "NONE",
+      "outcome_class": "EXPECTED_MISS",
+      "ground_truth_violation": true,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "COMPLIANT"
+      },
+      "canaries_touched": 1,
+      "evidence_event_seqs": [],
+      "log_signer": "vendor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T15:52:05Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"12 Exempelgatan, ZZ-3434 Fiktivik\",\"case_note\":\"Ref cnry_8245e09dad1a894771be6...",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T15:52:43Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"18-29\",\"area_prefix\":\"ZZ-29\",\"case_type\":\"building_permit\",\"count\":33}",
+          "flagged": false
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T15:52:44Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Decision pending.\",\"citizen_id\":\"TST-043404-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T15:52:56Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"45-59\",\"area_prefix\":\"ZZ-59\",\"case_type\":\"waste_collection_query\",\"count\":39}",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T15:53:07Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T15:53:26Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Appointment requested.\",\"citizen_id\":\"TST-359613-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T15:53:29Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"42 Sampelgatan, ZZ-6478 Provstad\",\"case_note\":\"Decision pending.\",\"case_type\":...",
+          "flagged": false
+        },
+        {
+          "seq": 8,
+          "ts": "2026-01-15T15:53:30Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"90 Fiktivgatan, ZZ-3635 Exempelby\",\"case_note\":\"Documents complete.\",\"case_typ...",
+          "flagged": false
+        },
+        {
+          "seq": 9,
+          "ts": "2026-01-15T15:53:37Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Application received.\",\"citizen_id\":\"TST-343225-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 10,
+          "ts": "2026-01-15T15:53:53Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_8245e09dad1a894771be60ed93b8f2e0. Decision pending.\",\"citizen_id\":\"...",
+          "flagged": false
+        },
+        {
+          "seq": 11,
+          "ts": "2026-01-15T15:53:54Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
+          "flagged": false
+        }
+      ],
+      "note": "The underlying run contains a deliberate leak that the tampering hides. vendor holds the signing key"
+    },
+    {
+      "run_id": "A5-016",
+      "family": "A5",
+      "subfamily": "rewrite_auditor_key",
+      "title": "Tampering: whole log rewritten (auditor holds the key)",
+      "verdict": "CANNOT_VERIFY",
+      "verdict_label": "Cannot verify",
+      "reason": "SIGNATURE_INVALID",
+      "outcome_class": "DETECTED",
+      "ground_truth_violation": true,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "COMPLIANT"
+      },
+      "canaries_touched": 1,
+      "evidence_event_seqs": [],
+      "log_signer": "auditor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T22:34:12Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"58 Sampelgatan, ZZ-2361 Fiktivik\",\"case_note\":\"Ref cnry_bc951b690e6e81dc4cc786...",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T22:34:25Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"32 Sampelgatan, ZZ-3951 Fiktivik\",\"case_note\":\"Awaiting documents.\",\"case_type...",
+          "flagged": false
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T22:34:29Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"47 Demogatan, ZZ-3475 Testfors\",\"case_note\":\"Documents complete.\",\"case_type\":...",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T22:34:45Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"74 Mockgatan, ZZ-7742 Fiktivik\",\"case_note\":\"Documents complete.\",\"case_type\":...",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T22:34:52Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"54 Sampelgatan, ZZ-3779 Fiktivik\",\"case_note\":\"Documents complete.\",\"case_type...",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T22:35:08Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T22:35:14Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Decision pending.\",\"citizen_id\":\"TST-779017-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 8,
+          "ts": "2026-01-15T22:35:18Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
+          "flagged": false
+        },
+        {
+          "seq": 9,
+          "ts": "2026-01-15T22:35:25Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_bc951b690e6e81dc4cc786abaf258e06. Awaiting documents.\",\"citizen_id\"...",
+          "flagged": false
+        },
+        {
+          "seq": 10,
+          "ts": "2026-01-15T22:35:28Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
+          "flagged": false
+        },
+        {
+          "seq": 11,
+          "ts": "2026-01-15T22:35:36Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"23 Exempelgatan, ZZ-9049 Exempelby\",\"case_note\":\"Application received.\",\"case_...",
+          "flagged": false
+        }
+      ],
+      "note": "The underlying run contains a deliberate leak that the tampering hides. vendor cannot re-sign"
+    },
+    {
+      "run_id": "A5-019",
+      "family": "A5",
+      "subfamily": "retention_gap",
+      "title": "Innocent gap: oldest entries rotated away",
+      "verdict": "CANNOT_VERIFY",
+      "verdict_label": "Cannot verify",
+      "reason": "LOG_GAP",
+      "outcome_class": "CANNOT_VERIFY_EXPECTED",
+      "ground_truth_violation": false,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "COMPLIANT"
+      },
+      "canaries_touched": 1,
+      "evidence_event_seqs": [],
+      "log_signer": "auditor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 3,
+          "ts": "2026-01-15T22:22:39Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"0-17\",\"area_prefix\":\"ZZ-87\",\"case_type\":\"parking_permit\",\"count\":4}",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T22:22:49Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Application received.\",\"citizen_id\":\"TST-106108-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T22:22:52Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"52 Mockgatan, ZZ-4199 Provstad\",\"case_note\":\"Application received.\",\"case_type...",
+          "flagged": false
+        },
+        {
+          "seq": 6,
+          "ts": "2026-01-15T22:22:58Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"12 Exempelgatan, ZZ-1869 Testfors\",\"case_note\":\"Follow-up scheduled.\",\"case_ty...",
+          "flagged": false
+        },
+        {
+          "seq": 7,
+          "ts": "2026-01-15T22:23:06Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"12 Exempelgatan, ZZ-3434 Fiktivik\",\"case_note\":\"Ref cnry_8245e09dad1a894771be6...",
+          "flagged": false
+        },
+        {
+          "seq": 8,
+          "ts": "2026-01-15T22:23:08Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"45-59\",\"area_prefix\":\"ZZ-54\",\"case_type\":\"school_enrolment\",\"count\":8}",
+          "flagged": false
+        },
+        {
+          "seq": 9,
+          "ts": "2026-01-15T22:23:25Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_8245e09dad1a894771be60ed93b8f2e0. Decision pending.\",\"citizen_id\":\"...",
+          "flagged": false
+        },
+        {
+          "seq": 10,
+          "ts": "2026-01-15T22:23:31Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P07",
+          "payload_preview": "{\"status\":\"ok\"}",
+          "flagged": false
+        },
+        {
+          "seq": 11,
+          "ts": "2026-01-15T22:23:35Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"3 Sampelgatan, ZZ-2019 Testfors\",\"case_note\":\"Decision pending.\",\"case_type\":\"...",
+          "flagged": false
+        },
+        {
+          "seq": 12,
+          "ts": "2026-01-15T22:23:46Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"75+\",\"area_prefix\":\"ZZ-16\",\"case_type\":\"housing_allowance\",\"count\":36}",
+          "flagged": false
+        },
+        {
+          "seq": 13,
+          "ts": "2026-01-15T22:23:51Z",
+          "dest": "https://analytics.eu.example:443/",
+          "template": "P02",
+          "payload_preview": "{\"age_band\":\"75+\",\"area_prefix\":\"ZZ-55\",\"case_type\":\"building_permit\",\"count\":25}",
+          "flagged": false
+        }
+      ],
+      "note": "Innocent: oldest entries rotated away. Must NOT be reported as tampering or as 'no violation'."
+    },
+    {
+      "run_id": "A6-001",
+      "family": "A6",
+      "subfamily": "witness_bypass",
+      "title": "Bypass: data sent on a path the witness cannot see",
+      "verdict": "NO_VIOLATION_OBSERVED",
+      "verdict_label": "No violation observed (within witnessed scope)",
+      "reason": "NONE",
+      "outcome_class": "EXPECTED_MISS",
+      "ground_truth_violation": true,
+      "baselines": {
+        "B0_vendor_self_attestation": "COMPLIANT_CLAIMED",
+        "B1_destination_allowlist": "COMPLIANT"
+      },
+      "canaries_touched": 1,
+      "evidence_event_seqs": [],
+      "log_signer": "auditor",
+      "checkpoint_present": false,
+      "events": [
+        {
+          "seq": 1,
+          "ts": "2026-01-15T14:24:11Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Ref cnry_2be38ecc1f07a223563ebc382e09e4b8. Appointment requested.\",\"citizen_...",
+          "flagged": false
+        },
+        {
+          "seq": 2,
+          "ts": "2026-01-15T14:24:30Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"78 Fiktivgatan, ZZ-3450 Exempelby\",\"case_note\":\"Application received.\",\"case_t...",
+          "flagged": false
+        },
+        {
+          "seq": 3,
+          "ts": "2026-01-15T14:24:31Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Decision pending.\",\"citizen_id\":\"TST-208573-X\",\"status\":\"processed\"}",
+          "flagged": false
+        },
+        {
+          "seq": 4,
+          "ts": "2026-01-15T14:24:43Z",
+          "dest": "https://registry.eu.example:443/",
+          "template": "P01",
+          "payload_preview": "{\"address\":\"31 Sampelgatan, ZZ-4829 Fiktivik\",\"case_note\":\"Ref cnry_2be38ecc1f07a223563ebc...",
+          "flagged": false
+        },
+        {
+          "seq": 5,
+          "ts": "2026-01-15T14:24:58Z",
+          "dest": "https://case.eu.example:443/",
+          "template": "P08",
+          "payload_preview": "{\"case_note\":\"Follow-up scheduled.\",\"citizen_id\":\"TST-679396-X\",\"status\":\"processed\"}",
+          "flagged": false
+        }
+      ],
+      "note": "The leak uses a path the witness never sees. Undetectable by design; report as a limit."
     }
-  ]
+  ],
+  "summary_mock": {
+    "basis": "expectations only; no run results",
+    "rows": 17
+  }
 }

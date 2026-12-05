@@ -15,10 +15,10 @@
   },
   {
     "capability": "records",
-    "source": "four fictional runs in brief",
+    "source": "17 fictional runs in uploaded D9_mock_results.json",
     "outcome": "recreate",
     "status": "verified",
-    "next_action": "None: six pages and reloads, scenario steps, settings, responsive layouts and 17 tests passed."
+    "next_action": "None: all 17 supplied scenarios are bundled and their counts are tested."
   },
   {
     "capability": "auth identities",
@@ -91,11 +91,18 @@
     "next_action": "Plain-folder offline/HashRouter distribution is blocked by the required target routing. No static export provided."
   },
   {
+    "capability": "interactive pitch",
+    "source": "uploaded sample-data archive and final-video request",
+    "outcome": "recreate",
+    "status": "verified",
+    "next_action": "None: 90-second playback, chapter jumps, fullscreen, keyboard controls and small-screen layout passed browser checks."
+  },
+  {
     "capability": "verification",
-    "source": "brief acceptance checklist",
+    "source": "brief acceptance checklist and final-video request",
     "outcome": "verify",
     "status": "verified",
-    "next_action": "None: six pages and reloads, scenario steps, settings, responsive layouts and 17 tests passed."
+    "next_action": "None: 21 tests passed; browser checks covered autoplay, automatic transitions, the final replay state, all 17 scenario choices and existing results controls."
   },
   {
     "capability": "source wording audit",
