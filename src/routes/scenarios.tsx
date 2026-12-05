@@ -5,6 +5,7 @@ import { Play, ChevronLeft, ChevronRight, RotateCcw, Eye } from "lucide-react";
 import { pageHead, VERDICTS } from "@/config/app.config";
 import { RESULTS } from "@/data/results";
 import type { Run } from "@/data/types";
+import { ScenarioDiagram } from "@/components/scenarios/ScenarioDiagram";
 import { familyName, reasonName } from "@/lib/format";
 import { sampleRuns, scenarioTitle } from "@/lib/scenarios";
 import { PageHeader, Card, Callout, EmptyState, ToConfirm, Section } from "@/components/demo/ui";
@@ -50,14 +51,13 @@ function RunDetail({ run }: { run: Run }) {
       <Card>
         <p className="eyebrow">
           <span className="mono">{run.run_id}</span>
-          <span aria-hidden="true">/</span>
-          {familyName(run.family)}
         </p>
         <h2>{scenarioTitle(run)}</h2>
+        <ScenarioDiagram run={run} />
         {revealed ? (
           <VerdictBadge verdict={run.verdict} size="lg" />
         ) : (
-          <p className="hidden-verdict">Verdict hidden until you reveal it</p>
+          <p className="hidden-verdict">Go through the events, then select “Show the verdict” to see the answer.</p>
         )}
         {revealed && reasonName(run.reason) && (
           <p className="run-reason">

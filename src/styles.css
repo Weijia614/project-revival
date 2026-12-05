@@ -1401,3 +1401,11 @@ a.demo-card:hover, button.demo-card:hover { border-color: color-mix(in oklab, va
   flex-wrap: wrap;
   margin-bottom: 1rem;
 }
+
+.scenario-diagram { margin: 1rem 0; padding: 0.75rem; border-radius: 0.75rem; background: var(--muted); color: var(--muted-foreground); }
+.scenario-diagram svg { width: 100%; height: auto; display: block; }
+.scenario-diagram figcaption { font-size: 0.85rem; margin-top: 0.25rem; color: var(--foreground); }
+.hidden-verdict { border-style: solid; background: var(--muted); border-radius: 0.5rem; }
+.run-button { border: 1px solid var(--border); background: var(--card); min-height: 0; cursor: pointer; margin-bottom: 0.5rem; }
+.run-button:hover { border-color: var(--primary); }
+@media (max-width: 700px) { .run-button { min-height: 0; } }
