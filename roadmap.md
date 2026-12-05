@@ -74,4 +74,4 @@
 - [x] Remove Two uses lead on Overview
 - [x] Resend the female voiceover service approval (ElevenLabs enabled)
 - [x] Simplify the Overview interactive storyboard text
-- [ ] Two-minute narrated demo with quiet Clair de lune — waiting for storyboard approval
+- [ ] Two-minute narrated demo with quiet Clair de lune — approved; rendering with the live interactive demo where suitable, no replacement storyboard needed
