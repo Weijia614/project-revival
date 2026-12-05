@@ -1,5 +1,5 @@
 // OWNER: P4
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { CloudOff, Database, FileCheck2, PackageCheck } from "lucide-react";
 import { pageHead, TEAM } from "@/config/app.config";
 import { IS_MOCK } from "@/data/results";
@@ -66,10 +66,6 @@ function About() {
           </Card>
         </div>
       </Section>
-      <p className="section-note">
-        The assumptions this demo rests on are listed on{" "}
-        <Link to="/trust-limits">Trust &amp; limits</Link>.
-      </p>
     </>
   );
 }

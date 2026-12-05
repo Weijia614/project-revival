@@ -2,14 +2,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Route as RouteIcon, Binary, Scissors, FilePenLine, Eye, FlaskConical } from "lucide-react";
 import { pageHead, ASSUMPTIONS } from "@/config/app.config";
-import { PageHeader, Callout, Section, Card, AssumptionsList, ToConfirm } from "@/components/demo/ui";
+import { PageHeader, Callout, Section, Card, ToConfirm } from "@/components/demo/ui";
 import { Disclosure } from "@/components/ui/Disclosure";
 
 export const Route = createFileRoute("/trust-limits")({
   head: () =>
     pageHead(
       "Trust & limits",
-      "Who must be trusted, known blind spots, and the assumptions the Claim Checker demo rests on.",
+      "Who must be trusted and the blind spots this demo shows on purpose.",
     ),
   component: TrustLimits,
 });
@@ -77,29 +77,6 @@ function TrustLimits() {
             </Card>
           ))}
         </div>
-      </Section>
-      <Section eyebrow="BEFORE REAL USE" title="A test environment is not production">
-        <div className="limit-grid">
-          <Card>
-            <h3>Keep test cases from triggering real actions</h3>
-            <p>Run tests in an isolated sandbox, so marked records cannot trigger payments, letters or notifications.</p>
-          </Card>
-          <Card>
-            <h3>A vendor could recognise the tracers</h3>
-            <p>The sample's tracer codes are easy to spot, and a vendor that spots them would behave differently. That case is untested.</p>
-          </Card>
-          <Card>
-            <h3>Coverage needs independent evidence</h3>
-            <p>Vendor-hosted software cannot prove its own witness sees everything, so an outside copy of the evidence is needed.</p>
-          </Card>
-        </div>
-      </Section>
-      <Section
-        eyebrow="THE ASSUMPTIONS"
-        title="Assumptions"
-        lead="What this demo takes as given, in one place. If one of them is wrong, the answers above change."
-      >
-        <AssumptionsList />
       </Section>
     </>
   );
