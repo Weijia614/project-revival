@@ -1352,3 +1352,12 @@ h1, h2, h3 { color: var(--foreground); font-weight: 600; letter-spacing: -0.015e
 .demo-card { box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 6%, transparent); }
 a.demo-card:hover, button.demo-card:hover { border-color: color-mix(in oklab, var(--primary) 40%, var(--border)); }
 .app-header { background: var(--card); border-bottom: 1px solid var(--border); }
+
+/* Assumptions list */
+.assumption-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; background: var(--card); }
+.assumption { display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.95rem 1.15rem; border-bottom: 1px solid var(--border); }
+.assumption:last-child { border-bottom: 0; }
+.assumption:nth-child(even) { background: var(--brand-pale); }
+.assumption-id { flex: none; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.02em; color: var(--foreground); background: var(--brand-soft); border-radius: 999px; padding: 0.2rem 0.6rem; margin-top: 0.1rem; }
+.assumption-text { margin: 0; }
+.assumption .table-note { margin: 0.4rem 0 0; }

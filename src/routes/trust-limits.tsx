@@ -1,7 +1,7 @@
 // OWNER: P2
 import { createFileRoute } from "@tanstack/react-router";
 import { Route as RouteIcon, Binary, Scissors, FilePenLine, Eye, FlaskConical } from "lucide-react";
-import { pageHead, DECISIONS, VERDICTS, type Verdict } from "@/config/app.config";
+import { pageHead, ASSUMPTIONS, VERDICTS, type Verdict } from "@/config/app.config";
 import { RESULTS } from "@/data/results";
 import {
   PageHeader,
@@ -9,14 +9,14 @@ import {
   Section,
   Card,
   DataTable,
-  DecisionsTable,
+  AssumptionsList,
   ToConfirm,
 } from "@/components/demo/ui";
 export const Route = createFileRoute("/trust-limits")({
   head: () =>
     pageHead(
       "Trust & limits",
-      "Who must be trusted, known blind spots, and the Claim Checker team’s open decisions.",
+      "Who must be trusted, known blind spots, and the assumptions the Claim Checker demo rests on.",
     ),
   component: TrustLimits,
 });
@@ -112,7 +112,7 @@ function TrustLimits() {
       />
       <Section eyebrow="THE TRUST" title="Who must be trusted">
         <Callout tone="warn">
-          {DECISIONS.find((d) => d.id === "D-01")?.value ?? <ToConfirm />}
+          {ASSUMPTIONS.find((a) => a.id === "A-01")?.text ?? <ToConfirm />}
         </Callout>
       </Section>
       <Section
@@ -151,8 +151,12 @@ function TrustLimits() {
           ]}
         />
       </Section>
-      <Section eyebrow="THE DECISIONS" title="Decisions" lead="Items marked TO CONFIRM are still open.">
-        <DecisionsTable />
+      <Section
+        eyebrow="THE ASSUMPTIONS"
+        title="Assumptions"
+        lead="What this demo takes as given. If one of them is wrong, the answers above change."
+      >
+        <AssumptionsList />
       </Section>
     </>
   );

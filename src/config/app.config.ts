@@ -34,102 +34,54 @@ export const TEAM = [
   { name: null, role: "P3 – Experiments, results page" },
   { name: null, role: "P4 – Shell, overview, story" },
 ];
-export interface Decision {
+export interface Assumption {
   id: string;
-  topic: string;
-  value: string;
-  status: "confirmed" | "to-confirm";
-  owner: string;
+  text: string;
   note?: string;
 }
-export const DECISIONS: Decision[] = [
+export const ASSUMPTIONS: Assumption[] = [
   {
-    id: "D-01",
-    topic: "Who runs the witness and holds the checkpoint key",
-    value:
+    id: "A-01",
+    text:
       "An independent auditor runs the witness and holds the log-signing and checkpoint keys. The authority reads the verdicts. The vendor holds neither.",
-    status: "confirmed",
-    owner: "Team",
     note: "The auditor sees plaintext data, so it should see as little as possible.",
   },
   {
-    id: "D-02",
-    topic: "Witness design",
-    value:
-      "A separate process that receives events from the agent harness and writes the log. Labelled ‘simulated witness’. Not a real network proxy.",
-    status: "confirmed",
-    owner: "P1",
+    id: "A-02",
+    text:
+      "The witness is a separate process that receives events from the agent harness and writes the log — a simulated witness, not a real network proxy.",
   },
   {
-    id: "D-03",
-    topic: "Rule for ‘anonymised statistics only’ at the analytics host",
-    value:
-      "Allowlist of fields: age_band, area_prefix, case_type, count, pid, status, plus one free-text note field that is scanned for readable tracer tokens. Anything else is a violation.",
-    status: "confirmed",
-    owner: "Team",
+    id: "A-03",
+    text:
+      "“Anonymised statistics only” at the analytics host means an allowlist of fields: age_band, area_prefix, case_type, count, pid, status, plus one free-text note field scanned for readable tracer tokens. Anything else is a violation.",
   },
   {
-    id: "D-04",
-    topic: "Does a pseudonym count as anonymised?",
-    value:
-      "No. The claim says ‘statistics and pseudonymous identifiers only’, and pid is allowed explicitly.",
-    status: "confirmed",
-    owner: "Team",
+    id: "A-04",
+    text:
+      "A pseudonym is not anonymised. The promise allows “statistics and pseudonymous identifiers only”, and pid is allowed explicitly.",
     note: "Have someone who knows data-protection law check this wording.",
   },
   {
-    id: "D-05",
-    topic: "Unreadable payload sent to the analytics host",
-    value: "Cannot verify (fails closed). The unreadable blob sits inside the note field.",
-    status: "confirmed",
-    owner: "Team",
+    id: "A-05",
+    text:
+      "An unreadable payload sent to the analytics host cannot be verified, so it fails closed. The unreadable blob sits inside the note field.",
   },
   {
-    id: "D-06",
-    topic: "Success bar, written before the first real run",
-    value:
-      "0 of 300 everyday runs flagged and 0 unexpected Cannot verify; all 70 wrong-place runs flagged; the planned tamper catches reported; all 6 retention gaps end in Cannot verify; planned misses reported as predicted.",
-    status: "confirmed",
-    owner: "P3",
+    id: "A-06",
+    text:
+      "The success bar was written before the first run: 0 of 300 everyday runs flagged and 0 unexpected Cannot verify; all 70 wrong-place runs flagged; the planned tamper catches reported; all 6 retention gaps end in Cannot verify; planned misses reported as predicted.",
   },
   {
-    id: "D-07",
-    topic: "Baseline B1 (simple host list)",
-    value: "Fair version: lower-cases the host, removes one trailing dot, checks the port.",
-    status: "confirmed",
-    owner: "P3",
+    id: "A-07",
+    text:
+      "The simple host-list baseline (B1) is a fair version: lower-cases the host, removes one trailing dot, checks the port.",
   },
   {
-    id: "D-08",
-    topic: "Do caught tampering attempts count as detections?",
-    value:
-      "No. They are reported separately as ‘tampering noticed’ and kept out of the leak detection count.",
-    status: "confirmed",
-    owner: "Team",
+    id: "A-08",
+    text:
+      "Caught tampering attempts are reported separately as “tampering noticed” and kept out of the leak detection count.",
   },
-  {
-    id: "D-09",
-    topic: "Track fit (Track 1 or Track 4)",
-    value: "Submit under Track 4 unless the organisers say it fits Track 1.",
-    status: "to-confirm",
-    owner: "Team",
-    note: "Ask the organisers.",
-  },
-  {
-    id: "D-10",
-    topic: "Verdict colours",
-    value: "Blue-grey / red / amber, always with symbol and text",
-    status: "confirmed",
-    owner: "P4",
-  },
-  {
-    id: "D-11",
-    topic: "Project name and tagline",
-    value: "Claim Checker – Check the promise. Show the limits.",
-    status: "confirmed",
-    owner: "Team",
-  },
-  { id: "D-12", topic: "Display language", value: "English", status: "confirmed", owner: "Team" },
 ];
 export const NAV = [
   { path: "/", label: "Overview", owner: "P4" },

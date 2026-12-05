@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { AlertTriangle, ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { APP, DECISIONS } from "@/config/app.config";
+import { ASSUMPTIONS } from "@/config/app.config";
 import { RESULTS, DATA_PROBLEMS } from "@/data/results";
 import { cn } from "@/lib/utils";
 export function PageHeader({
@@ -159,42 +159,19 @@ export function DataTable<T>({
     </div>
   );
 }
-export function DecisionsTable({ onlyOpen = false }: { onlyOpen?: boolean }) {
+export function AssumptionsList() {
   return (
-    <DataTable
-      caption={`${APP.name} team decisions`}
-      rowKey={(r) => r.id}
-      rows={DECISIONS.filter((d) => !onlyOpen || d.status === "to-confirm")}
-      columns={[
-        { key: "id", label: "ID", render: (r) => <span className="mono muted-text">{r.id}</span> },
-        {
-          key: "topic",
-          label: "Decision",
-          render: (r) => (
-            <>
-              <strong>{r.topic}</strong>
-              {r.note && <p className="table-note">{r.note}</p>}
-            </>
-          ),
-        },
-        {
-          key: "value",
-          label: "Current value",
-          render: (r) => (
-            <>
-              {r.status === "to-confirm" && <ToConfirm />}
-              <p>{r.value}</p>
-            </>
-          ),
-        },
-        {
-          key: "status",
-          label: "Status",
-          render: (r) => (r.status === "confirmed" ? "Confirmed" : "Open"),
-        },
-        { key: "owner", label: "Owner", render: (r) => r.owner },
-      ]}
-    />
+    <ol className="assumption-list">
+      {ASSUMPTIONS.map((a) => (
+        <li key={a.id} className="assumption">
+          <span className="assumption-id">{a.id}</span>
+          <div>
+            <p className="assumption-text">{a.text}</p>
+            {a.note && <p className="table-note">{a.note}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
 export function NextLink({

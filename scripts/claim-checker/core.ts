@@ -216,7 +216,7 @@ export function checkRun(
     if (!Number.isInteger(e["seq"]) || typeof e["payload"] !== "string") return cv("MALFORMED_EVENT");
     entries.push(e as unknown as LogEntry);
   }
-  // D-01: only the independent auditor may sign the record; a vendor-signed log proves nothing.
+  // A-01: only the independent auditor may sign the record; a vendor-signed log proves nothing.
   if (entries.some((e) => !trustedSigners.includes(e.signer))) return cv("UNTRUSTED_SIGNER");
   for (const [i, e] of entries.entries()) {
     const pub = keys[e.signer];

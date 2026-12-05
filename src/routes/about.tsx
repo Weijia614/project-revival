@@ -2,12 +2,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead, TEAM } from "@/config/app.config";
 import { IS_MOCK } from "@/data/results";
-import { PageHeader, Card, Section, DecisionsTable, ToConfirm } from "@/components/demo/ui";
+import { PageHeader, Card, Section, AssumptionsList, ToConfirm } from "@/components/demo/ui";
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
       "About",
-      "Meet the four-person Claim Checker team and see the fictional data and decisions behind the hackathon prototype.",
+      "Meet the four-person Claim Checker team and see the fictional data and assumptions behind the hackathon prototype.",
     ),
   component: About,
 });
@@ -92,10 +92,11 @@ function About() {
         </div>
       </Section>
       <Section
-        title="All decisions"
-        lead="The assumptions we agreed, and the items that remain open."
+        eyebrow="WHAT WE ASSUMED"
+        title="Assumptions"
+        lead="The things this demo rests on. If one of them is wrong, the results next to it change."
       >
-        <DecisionsTable />
+        <AssumptionsList />
       </Section>
     </>
   );
