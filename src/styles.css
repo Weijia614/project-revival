@@ -5,14 +5,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Courier New", Courier, monospace;
   --color-brand-soft: var(--brand-soft);
   --color-brand-pale: var(--brand-pale);
   --color-eyebrow: var(--eyebrow);
   --color-hero-from: var(--hero-from);
   --color-hero-to: var(--hero-to);
   --color-grid-line: var(--grid-line);
-  --font-display: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Courier New", Courier, monospace;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
