@@ -177,7 +177,6 @@ function Overview() {
 
       <Section
         title="One promise. Four revealing moments."
-        lead="Choose a moment to jump straight into the pitch."
       >
         <div className="pitch-moment-grid">
           {moments.map(({ id, number, title, text, icon: Icon }) => (
