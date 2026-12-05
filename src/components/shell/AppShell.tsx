@@ -131,18 +131,7 @@ export function Footer() {
         </span>
         <p>prototype built for a hackathon · synthetic data only</p>
       </div>
-      <p className="mono">
-        {RESULTS ? (
-          <>
-            data: schema {RESULTS.schema_version} · seed {RESULTS.run_metadata.seed}
-            <br />
-            build {RESULTS.run_metadata.commit_hash}
-            {IS_MOCK ? " · MOCK" : ""}
-          </>
-        ) : (
-          "data: unavailable · Cannot verify"
-        )}
-      </p>
+      {!RESULTS ? <p className="mono">data: unavailable · Cannot verify</p> : IS_MOCK ? <p className="mono">MOCK</p> : null}
     </footer>
   );
 }
