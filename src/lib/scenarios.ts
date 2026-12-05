@@ -10,3 +10,12 @@ export function sampleRuns(runs: readonly Run[]): Run[] {
     return true;
   });
 }
+
+// Every run that belongs to one scenario, so the browser can offer the others.
+export function scenarioRuns(
+  runs: readonly Run[],
+  family: string,
+  subfamily: string,
+): Run[] {
+  return runs.filter((run) => run.family === family && run.subfamily === subfamily);
+}
