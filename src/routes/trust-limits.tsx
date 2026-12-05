@@ -55,11 +55,11 @@ function TrustLimits() {
         lead="Checking moves trust to the observer. Here is who must be trusted and what this cannot catch."
         eyebrow="THE BOUNDARIES"
       />
-      <Section eyebrow="THE TRUST" title="Who must be trusted">
+      <div className="page-section">
         <p>
           {ASSUMPTIONS.find((a) => a.id === "A-01")?.text ?? <ToConfirm />}
         </p>
-      </Section>
+      </div>
       <Section title="What this cannot catch" lead="These cases are planned misses. We show them on purpose.">
         <div className="limit-grid">
           {limits.map(({ title, text, Icon }) => (
