@@ -148,13 +148,6 @@ function GuidedRun({ run }: { run: Run }) {
         {step === 2 && (
           <>
             {copy?.note && <p className="run-note">{copy.note}</p>}
-            <Callout tone="info" title="The point of this example">
-              <p>
-                The checker answered from the record, not from what the vendor said. All runs are
-                counted on <Link to="/results">Results</Link>; the limits are on{" "}
-                <Link to="/trust-limits">Trust &amp; limits</Link>.
-              </p>
-            </Callout>
           </>
         )}
 

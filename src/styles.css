@@ -2078,7 +2078,10 @@ body { overflow-x: clip; }
 .main-content { background: linear-gradient(180deg, var(--background), hsl(210 65% 95%)); }
 .dark .main-content { background: linear-gradient(180deg, var(--background), hsl(222 40% 11%)); }
 @media (max-width: 1023px) {
-  .pitch-hero { min-height: 0; }
+  .pitch-hero-actions { flex-wrap: wrap; }
+}
+@media (min-width: 768px) {
+  .pitch-hero-inner { padding-inline: 2.5rem; }
 }
 @media (min-width: 1024px) {
   .pitch-hero { grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
@@ -2091,6 +2094,19 @@ body { overflow-x: clip; }
 }
 
 /* One-chart summary of the deployment proposal */
+/* Trust & limits: one compact section rhythm */
+.page-header:has(+ .trust-section) { margin-bottom: 0; }
+.trust-section { padding-block: 3rem; }
+.trust-section .section-heading { display: grid; gap: 1rem; margin-bottom: 1rem; }
+.trust-section .section-heading > * { margin: 0; }
+@media (min-width: 768px) { .trust-section { padding-block: 4rem; } }
+.trust-section + .trust-section { padding-top: 0; }
+.trust-callout { display: flex; align-items: flex-start; gap: 1rem; padding: 1.5rem; background: var(--card); color: var(--foreground); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 1rem; box-shadow: var(--shadow-sm, 0 1px 2px hsl(220 40% 20% / 0.08)); }
+.trust-callout p { margin: 0; max-width: 65ch; font-weight: 400; }
+.trust-callout-icon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 0.75rem; background: var(--brand-pale); color: var(--primary); }
+.trust-callout-icon svg { width: 1.25rem; height: 1.25rem; }
+@media (min-width: 768px) { .trust-callout { padding: 2rem; } }
+
 .deployment-stages {
   list-style: none;
   margin: 0;

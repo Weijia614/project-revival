@@ -1,3 +1,7 @@
+- [x] About: remove the FOUR PEOPLE / Team heading and team summary, keeping the cards
+- [x] Trust & limits: consistent compact spacing and THE LIMITS eyebrow
+- [x] Trust & limits: restore Who must be trusted as a calm styled callout (team choice)
+- [x] Scenarios: remove the repeated "The point of this example" box
 # Roadmap
 - [x] Overview: add tampering to the problem statement
 - [x] Uploaded deployment brief: explain synthetic intake, compare four proposed deployments, and disclose production/privacy/canary-awareness limits without changing simulation results
@@ -61,4 +65,6 @@
 - [x] Overview: move "The promise we check" before Practical applications
 - [x] About: remove the Data in this demo section
 - [x] Scenarios: combine the checker answer and approach comparison into one step
+- [x] Trust & limits: remove the trusted-parties box and heading, merging its text into the page introduction
+- [x] Overview: full-bleed hero filling the first screen below the header and banner, aligned content, desktop actions on one row
 - [ ] Scenarios crash ("This page could not be shown"): not reproducible in the current build — needs the user's console error or the exact scenario and browser state

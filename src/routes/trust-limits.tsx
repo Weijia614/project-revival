@@ -1,6 +1,6 @@
 // OWNER: P2
 import { createFileRoute } from "@tanstack/react-router";
-import { Route as RouteIcon, Binary, Scissors, FilePenLine, Eye, FlaskConical } from "lucide-react";
+import { Route as RouteIcon, Binary, Scissors, FilePenLine, Eye, FlaskConical, KeyRound } from "lucide-react";
 import { pageHead, ASSUMPTIONS } from "@/config/app.config";
 import { PageHeader, Section, Card, ToConfirm } from "@/components/demo/ui";
 import { Disclosure } from "@/components/ui/Disclosure";
@@ -55,12 +55,13 @@ function TrustLimits() {
         lead="Checking moves trust to the observer. Here is who must be trusted and what this cannot catch."
         eyebrow="THE BOUNDARIES"
       />
-      <div className="page-section">
-        <p>
-          {ASSUMPTIONS.find((a) => a.id === "A-01")?.text ?? <ToConfirm />}
-        </p>
-      </div>
-      <Section title="What this cannot catch" lead="These cases are planned misses. We show them on purpose.">
+      <Section className="trust-section" eyebrow="THE TRUST" title="Who must be trusted">
+        <aside className="trust-callout">
+          <span className="trust-callout-icon"><KeyRound aria-hidden="true" /></span>
+          <p>{ASSUMPTIONS.find((a) => a.id === "A-01")?.text ?? <ToConfirm />}</p>
+        </aside>
+      </Section>
+      <Section className="trust-section" eyebrow="THE LIMITS" title="What this cannot catch" lead="These cases are planned misses. We show them on purpose.">
         <div className="limit-grid">
           {limits.map(({ title, text, Icon }) => (
             <Card key={title} className="limit-card">

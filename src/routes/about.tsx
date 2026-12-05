@@ -1,7 +1,7 @@
 // OWNER: P4
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead, TEAM } from "@/config/app.config";
-import { PageHeader, Card, Section, ToConfirm } from "@/components/demo/ui";
+import { PageHeader, Card, ToConfirm } from "@/components/demo/ui";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -21,11 +21,7 @@ function About() {
           eyebrow="THE TEAM"
         />
       </div>
-      <Section
-        eyebrow="FOUR PEOPLE"
-        title="Team"
-        lead="Two technical, one managerial & legal, one design & UI."
-      >
+      <div className="page-section">
         <div className="team-grid">
           {TEAM.map((person, index) => (
             <Card key={person.role} className="team-card">
@@ -35,7 +31,7 @@ function About() {
             </Card>
           ))}
         </div>
-      </Section>
+      </div>
     </>
   );
 }
