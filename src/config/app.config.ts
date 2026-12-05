@@ -31,8 +31,8 @@ export const BANNER = {
 export const TEAM = [
   { name: null, role: "Technical" },
   { name: null, role: "Technical" },
-  { name: null, role: "Managerial & legal – the promise, assumptions and limits" },
-  { name: null, role: "Design & UI – shell, overview and story" },
+  { name: null, role: "Managerial & legal" },
+  { name: null, role: "Design & UI" },
 ];
 export interface Assumption {
   id: string;
