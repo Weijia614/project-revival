@@ -69,3 +69,4 @@
 - [x] Overview: full-bleed hero filling the first screen below the header and banner, aligned content, desktop actions on one row
 - [ ] Scenarios crash ("This page could not be shown"): not reproducible in the current build — needs the user's console error or the exact scenario and browser state
 - [x] How it works: simplify deployment options into one grid
+- [x] Logo: use the supplied white transparent logo only in dark mode

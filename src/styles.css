@@ -2208,3 +2208,8 @@ body { overflow-x: clip; }
   .deployment-grid > .deployment-grid-row:nth-child(2) { border-top: 1px solid var(--border); }
   .deployment-grid-row > span[data-label]::before { content: none; }
 }
+
+/* Dark mode uses the supplied white logo. */
+.logo-dark { display: none !important; }
+.dark .logo-light { display: none !important; }
+.dark .logo-dark { display: block !important; }
