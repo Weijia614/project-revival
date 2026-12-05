@@ -241,8 +241,8 @@ const out = {
   claim: {
     claim_id: signedClaim.body.claim_id,
     claim_version: signedClaim.body.claim_version,
-    plain_language: "Citizen records go only to approved EU destinations; the analytics service gets anonymised statistics only.",
-    scope_note: "Checked against observed egress during test runs only (within witnessed scope).",
+    plain_language: "Citizen records go only to approved EU destinations; the analytics service gets anonymised statistics only; and the witnessed record of those transfers is not altered.",
+    scope_note: "Checked against observed egress during test runs only (within witnessed scope). Tampering checks cover the witnessed record, not data the vendor holds.",
   },
   run_metadata: { seed: 4242, commit_hash: commit, generated_by: "scripts/claim-checker/simulate.ts", claim_signature: "valid" },
   runs,

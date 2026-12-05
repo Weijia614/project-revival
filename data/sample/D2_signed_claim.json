@@ -3,7 +3,7 @@
     "claim_id": "CLAIM-DEMO-001",
     "claim_version": "1.0.0",
     "vendor": "Example Vendor AB (FICTIONAL)",
-    "statement": "Citizen records are sent only to the approved destinations below. The restricted destination receives anonymised statistics only.",
+    "statement": "Citizen records are sent only to the approved destinations below. The restricted destination receives anonymised statistics only. The witnessed record of these transfers must not be altered: no entry may be added, deleted, reordered, rewritten or cut short.",
     "scope": "Outbound HTTP(S) egress of the agent, observed by the witness during test runs only.",
     "approved_destinations": [
       {
@@ -59,5 +59,5 @@
   },
   "signer": "vendor",
   "signer_public_key": "5934a14a13138d3ef50de1aa76d43c9845a3f83aa4371c8ce1a4c9287d1df019",
-  "signature": "db4e99db5132b5589e5295caf44132dec8d7b3791fa7ebb3d093f6e9240f68dfdb29058193c645346d038a5fbae2bb08a50eed3f9b390323ef6f019af7741203"
+  "signature": "499808fec0bc937875e345a93c3700de09dc493aab3828a9b59ac80906407eed90e4dc75876ec79d1fef5c9c3c0ffbed5f2cd2341ddf38669f0a6b0afa33e90e"
 }

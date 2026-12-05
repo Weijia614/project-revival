@@ -26,6 +26,23 @@ describe("Signed promise", () => {
     expect(claim).not.toBeNull();
     expect(readClaim(load("D2b_signed_claim_BROKEN.json"), PUB.vendor)).toBeNull();
   });
+  it("promises both approved destinations and an unaltered witnessed record", () => {
+    const statement = (load("D2_signed_claim.json").body as { statement: string }).statement;
+    const shown = JSON.parse(readFileSync("src/data/results.json", "utf8")) as {
+      claim: { plain_language: string; scope_note: string };
+    };
+    expect(statement).toContain("approved destinations");
+    expect(statement).toContain("must not be altered");
+    expect(shown.claim.plain_language).toContain("approved EU destinations");
+    expect(shown.claim.plain_language).toContain("is not altered");
+  });
+  it("keeps the tampering check scoped to the witnessed record", () => {
+    const shown = JSON.parse(readFileSync("src/data/results.json", "utf8")) as {
+      claim: { scope_note: string };
+    };
+    expect(shown.claim.scope_note).toContain("witnessed record");
+    expect(shown.claim.scope_note).toContain("not data the vendor holds");
+  });
 });
 describe("Host fixtures from D8", () => {
   for (const c of fixtures.host_cases as { case_id: string; url: string; expected_judgement: string }[]) {

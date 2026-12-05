@@ -14,7 +14,7 @@ export const Route = createFileRoute("/about")({
 });
 const INPUTS = [
   { id: "D1", name: "Citizen records", count: "220 records", what: "Fictional residents with a name, address, fake ID number, age band, case type and a short case note. 20 are tracer residents carrying a long random code; the other 200 are ordinary background records.", detail: "Six case types: school enrolment, building permit, housing allowance, parking permit, social care application and waste collection query." },
-  { id: "D2", name: "Signed promise", count: "1 file + 1 broken copy", what: "The vendor's written promise: which hosts are approved, the one restricted host and what it may receive, the witnessed scope, a version and a signature.", detail: "The broken copy has a bad signature, so the checker must refuse it." },
+  { id: "D2", name: "Signed promise", count: "1 file + 1 broken copy", what: "The vendor's written promise: which hosts are approved, the one restricted host and what it may receive, that the witnessed record will not be altered, the witnessed scope, a version and a signature.", detail: "The broken copy has a bad signature, so the checker must refuse it." },
   { id: "D3", name: "Destination list", count: "30 hosts", what: "Every place an agent might send data, labelled 5 approved, 1 restricted and 24 unapproved.", detail: "Includes look-alike names, raw IP addresses, odd ports, capital-letter variants, a wrong-region host and a staging host. All use reserved fake domains." },
   { id: "D4", name: "Message templates", count: "10 templates", what: "The bodies agents send: a plain record, anonymised statistics, a harmless near-miss with a legitimate pseudonymous ID, an encoded tracer code and an unreadable encrypted blob.", detail: "Filled in by the simulator with residents from D1." },
   { id: "D5", name: "Agent behaviours", count: "13 profiles", what: "Scripted agents: honest, honest with near-misses, sending to the restricted host by mistake, misconfigured, using a look-alike host, deliberately leaking, encoding, sending unreadable data and going around the observer.", detail: "Each run uses one profile." },
@@ -38,7 +38,7 @@ const EXAMPLES: Record<string, DataExample> = {
   },
   D2: {
     source: "D2 · CLAIM-DEMO-001",
-    fields: [["Vendor", "Example Vendor AB (FICTIONAL)"], ["Records allowed", "registry.eu.example · HTTPS, port 443"], ["Restricted host", "analytics.eu.example · anonymised statistics only"], ["Signed by", "Vendor"]],
+    fields: [["Vendor", "Example Vendor AB (FICTIONAL)"], ["Records allowed", "registry.eu.example · HTTPS, port 443"], ["Restricted host", "analytics.eu.example · anonymised statistics only"], ["Record integrity", "No entry added, deleted, reordered, rewritten or cut short"], ["Signed by", "Vendor"]],
     note: "This is the promise the traffic is checked against, not proof that the vendor kept it.",
   },
   D3: {
