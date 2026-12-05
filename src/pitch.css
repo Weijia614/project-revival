@@ -1,4 +1,16 @@
 :root {
+  --pitch-stage-bg: oklch(0.985 0.008 240);
+  --pitch-stage-panel: oklch(1 0 0);
+  --pitch-stage-panel-strong: oklch(0.95 0.025 235);
+  --pitch-stage-fg: oklch(0.25 0.05 256);
+  --pitch-stage-muted: oklch(0.48 0.035 252);
+  --pitch-stage-line: oklch(0.88 0.025 240);
+  --pitch-stage-accent: oklch(0.55 0.14 245);
+  --pitch-stage-accent-soft: oklch(0.93 0.035 235);
+  --pitch-stage-bad: oklch(0.55 0.19 25);
+  --pitch-stage-warn: oklch(0.6 0.13 70);
+}
+.dark {
   --pitch-stage-bg: oklch(0.17 0.028 256);
   --pitch-stage-panel: oklch(0.215 0.032 256);
   --pitch-stage-panel-strong: oklch(0.255 0.038 256);
