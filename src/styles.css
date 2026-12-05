@@ -1375,3 +1375,15 @@ a.demo-card:hover, button.demo-card:hover { border-color: color-mix(in oklab, va
 .assumption-id { flex: none; font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.02em; color: var(--foreground); background: var(--brand-soft); border-radius: 999px; padding: 0.2rem 0.6rem; margin-top: 0.1rem; }
 .assumption-text { margin: 0; }
 .assumption .table-note { margin: 0.4rem 0 0; }
+
+/* Pointer note under a section group */
+.section-note {
+  margin: 1.1rem 0 0;
+  padding: 0.85rem 1.05rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.85rem;
+  background: var(--brand-pale);
+  color: var(--muted-foreground);
+  font-size: 0.92rem;
+}
+.section-note a { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }

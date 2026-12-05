@@ -154,7 +154,7 @@ function TrustLimits() {
       <Section
         eyebrow="THE ASSUMPTIONS"
         title="Assumptions"
-        lead="What this demo takes as given. If one of them is wrong, the answers above change."
+        lead="What this demo takes as given, in one place. If one of them is wrong, the answers above change."
       >
         <AssumptionsList />
       </Section>

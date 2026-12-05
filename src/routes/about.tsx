@@ -1,13 +1,13 @@
 // OWNER: P4
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead, TEAM } from "@/config/app.config";
 import { IS_MOCK } from "@/data/results";
-import { PageHeader, Card, Section, AssumptionsList, ToConfirm } from "@/components/demo/ui";
+import { PageHeader, Card, Section, ToConfirm } from "@/components/demo/ui";
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
       "About",
-      "Meet the Claim Checker team and explore fictional examples of every input and simulated output, with the assumptions behind the prototype.",
+      "Meet the Claim Checker team and explore fictional examples of every input and simulated output.",
     ),
   component: About,
 });
@@ -179,13 +179,10 @@ function About() {
           ))}
         </div>
       </Section>
-      <Section
-        eyebrow="WHAT WE ASSUMED"
-        title="Assumptions"
-        lead="The things this demo rests on. If one of them is wrong, the results next to it change."
-      >
-        <AssumptionsList />
-      </Section>
+      <p className="section-note">
+        The assumptions this demo rests on are listed on{" "}
+        <Link to="/trust-limits">Trust &amp; limits</Link>.
+      </p>
     </>
   );
 }
