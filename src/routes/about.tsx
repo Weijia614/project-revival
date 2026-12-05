@@ -2,7 +2,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead, TEAM } from "@/config/app.config";
 import { IS_MOCK } from "@/data/results";
-import { PageHeader, Card, Section, ToConfirm } from "@/components/demo/ui";
+import { PageHeader, Card, Section, DecisionsTable, ToConfirm } from "@/components/demo/ui";
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
@@ -90,6 +90,12 @@ function About() {
             </Card>
           ))}
         </div>
+      </Section>
+      <Section
+        title="All decisions"
+        lead="The assumptions we agreed, and the items that remain open."
+      >
+        <DecisionsTable />
       </Section>
     </>
   );
